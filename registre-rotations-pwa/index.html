@@ -908,6 +908,14 @@
   .known-main small{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .known-forget{border:none;background:transparent;color:var(--ink-soft);cursor:pointer;font-size:13px;padding:4px 6px;border-radius:6px;}
   .known-forget:hover{color:var(--rust);}
+  .field .radio-row{display:flex;gap:22px;margin-top:6px;}
+  .field .radio-opt{display:flex;align-items:center;gap:7px;margin:0;font-family:inherit;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer;}
+  .field .radio-opt input{margin:0;width:auto;}
+  .field-hint{font-size:12px;color:var(--ink-soft);margin:6px 0 0;}
+  .account-link{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .account-link select{max-width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);font:inherit;font-size:13px;}
+  .me-tag{font-family:var(--font-mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;background:var(--teal);color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap;}
+  .me-tag.linked{background:var(--line);color:var(--ink-soft);}
 </style>
 </head>
 <body>
@@ -948,6 +956,14 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div class="field"><label data-i18n="firstNameLabel">Prénom</label><input type="text" id="signUpFirstName" autocomplete="given-name" placeholder="ex. Andry" required></div>
         <div class="field"><label data-i18n="lastNameLabel">Nom</label><input type="text" id="signUpLastName" autocomplete="family-name" placeholder="ex. Rakoto" required></div>
+      </div>
+      <div class="field">
+        <label data-i18n="participatesLabel">Participes-tu aux rotations ?</label>
+        <div class="radio-row">
+          <label class="radio-opt"><input type="radio" name="signUpParticipates" value="yes" required><span data-i18n="participatesYes">Oui</span></label>
+          <label class="radio-opt"><input type="radio" name="signUpParticipates" value="no"><span data-i18n="participatesNo">Non</span></label>
+        </div>
+        <p class="field-hint" data-i18n="participatesHint">Un administrateur reliera ton compte à ta fiche dans la liste des personnes.</p>
       </div>
       <div class="field"><label data-i18n="emailLabel">Adresse e-mail</label><input type="email" id="signUpEmail" autocomplete="email" placeholder="ex. nom@domaine.com" required></div>
       <div class="field"><label data-i18n="passwordLabel">Mot de passe</label><input type="password" id="signUpPassword" autocomplete="new-password" required></div>
@@ -1379,7 +1395,7 @@
       menuChangePassword:'Changer mon mot de passe',
       noPhoto:'Aucune photo', roleBadgeAdmin:'Administrateur', roleBadgeUser:'Utilisateur',
       promoteBtn:'Désigner admin', demoteBtn:'Rétrograder utilisateur', editBtnShort:'Modifier',
-      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
+      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', participatesLabel:'Participes-tu aux rotations ?', participatesYes:'Oui', participatesNo:'Non', participatesHint:'Un administrateur reliera ton compte à ta fiche dans la liste des personnes.', participatesBadgeYes:'Participe', participatesBadgeNo:'Ne participe pas', linkPersonLabel:'Affilié à', noPerson:'— Aucune personne —', createPersonOpt:'➕ Créer la personne', alreadyLinked:'(déjà lié)', linkSaved:'Affiliation enregistrée.', linkedAccountBadge:'Compte lié', meTag:'Moi', notLinkedLabel:'Non affilié', affilSqlHint:'Affiliation indisponible : exécute le SQL d’affiliation dans Supabase.', participatesRequired:'Indique si tu participes aux rotations.', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
     },
     en: {
       eyebrow:'REGISTRY', appTitle:'Rotation Register',
@@ -1416,7 +1432,7 @@
       menuChangePassword:'Change my password',
       noPhoto:'No photo', roleBadgeAdmin:'Administrator', roleBadgeUser:'User',
       promoteBtn:'Promote to admin', demoteBtn:'Demote to user', editBtnShort:'Edit',
-      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
+      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', participatesLabel:'Do you take part in the rotations?', participatesYes:'Yes', participatesNo:'No', participatesHint:'An administrator will link your account to your entry in the people list.', participatesBadgeYes:'Takes part', participatesBadgeNo:'Does not take part', linkPersonLabel:'Linked to', noPerson:'— No person —', createPersonOpt:'➕ Create the person', alreadyLinked:'(already linked)', linkSaved:'Link saved.', linkedAccountBadge:'Linked account', meTag:'Me', notLinkedLabel:'Not linked', affilSqlHint:'Linking unavailable: run the linking SQL in Supabase.', participatesRequired:'Please say whether you take part in the rotations.', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
     },
     mg: {
       eyebrow:'BOKY', appTitle:'Bokin’ny Fizarana Anjara',
@@ -1453,7 +1469,7 @@
       menuChangePassword:'Ovay ny teny miafina',
       noPhoto:'Tsy misy sary', roleBadgeAdmin:'Admin', roleBadgeUser:'Mpampiasa',
       promoteBtn:'Anondroy ho admin', demoteBtn:'Avereno ho mpampiasa', editBtnShort:'Ovay',
-      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
+      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', participatesLabel:'Mandray anjara amin’ny fihodinana ve ianao?', participatesYes:'Eny', participatesNo:'Tsia', participatesHint:'Hampifandraisin’ny administratera amin’ny fanampiny ao amin’ny lisitry ny olona ny kaontinao.', participatesBadgeYes:'Mandray anjara', participatesBadgeNo:'Tsy mandray anjara', linkPersonLabel:'Mifandray amin’i', noPerson:'— Tsy misy olona —', createPersonOpt:'➕ Forony ny olona', alreadyLinked:'(efa mifandray)', linkSaved:'Voatahiry ny fifandraisana.', linkedAccountBadge:'Kaonty mifandray', meTag:'Aho', notLinkedLabel:'Tsy mifandray', affilSqlHint:'Tsy azo ampiasaina ny fifandraisana: ampidiro ny SQL ao Supabase.', participatesRequired:'Lazao raha mandray anjara ianao.', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
     }
   };
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
@@ -1732,6 +1748,9 @@
     errEl.textContent = '';
 
     if(!firstName || !lastName){ return; }
+    var partEl = document.querySelector('input[name="signUpParticipates"]:checked');
+    if(!partEl){ errEl.textContent = t('participatesRequired'); return; }
+    var participates = partEl.value === 'yes';
     if(pw.length < 6){ errEl.textContent = t('loginErrShort'); return; }
     if(pw !== pwc){ errEl.textContent = t('loginErrMismatch'); return; }
 
@@ -1742,7 +1761,7 @@
       res = await sb.auth.signUp({
         email: email,
         password: pw,
-        options: { data: { display_name: name, first_name: firstName, last_name: lastName } }
+        options: { data: { display_name: name, first_name: firstName, last_name: lastName, participates: participates } }
       });
     }catch(err){ res = { error: err }; }
     btn.disabled = false;
@@ -1793,6 +1812,13 @@
     if(res.error) throw res.error;
     if(!res.data) return 'pending';
     var st = res.data.status;
+    // Reporte la réponse « participes-tu ? » donnée à l'inscription (métadonnées) vers le profil
+    if('participates' in res.data && res.data.participates === null){
+      var meta = currentUser.user_metadata || {};
+      if(typeof meta.participates === 'boolean'){
+        sb.from('profiles').update({ participates: meta.participates }).eq('id', currentUser.id).then(function(){}, function(){});
+      }
+    }
     return (st === undefined || st === null) ? 'approved' : st;
   }
 
@@ -1987,13 +2013,86 @@
 
   function accountStatus(a){ return a.status || 'approved'; }
 
+  // --- Affiliation compte <-> personne ---------------------------------------
+  function affiliationReady(){ return profiles.some(function(p){ return 'person_id' in p; }); }
+  function profileLinkedTo(personId, exceptProfileId){
+    return profiles.find(function(p){ return p.person_id === personId && p.id !== exceptProfileId; });
+  }
+  function myPersonId(){ return (currentProfile && currentProfile.person_id) || null; }
+  function meTag(personId){ return (personId && personId === myPersonId()) ? '<span class="me-tag">' + t('meTag') + '</span>' : ''; }
+  function meTagAny(ids){ var m = myPersonId(); return (m && ids.indexOf(m) !== -1) ? '<span class="me-tag">' + t('meTag') + '</span>' : ''; }
+  function linkedBadge(personId){
+    var pr = profiles.find(function(p){ return p.person_id === personId; });
+    if(!pr) return '';
+    if(currentUser && pr.id === currentUser.id){ return '<span class="me-tag">' + t('meTag') + '</span>'; }
+    return '<span class="me-tag linked" title="' + escapeHtml(pr.display_name || '') + '">' + t('linkedAccountBadge') + '</span>';
+  }
+  function normWords(str){
+    return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+  }
+  // Propose la personne la plus probable pour un compte (même nom, ou nom contenu dans celui du compte)
+  function guessPersonFor(a){
+    var at = normWords(a.display_name);
+    if(!at.length) return null;
+    var free = people.filter(function(p){ return !profileLinkedTo(p.id, a.id); });
+    var key = at.slice().sort().join(' ');
+    var exact = free.filter(function(p){ return normWords(p.name).sort().join(' ') === key; });
+    if(exact.length === 1) return exact[0];
+    var subset = free.filter(function(p){ var pt = normWords(p.name); return pt.length && pt.every(function(w){ return at.indexOf(w) !== -1; }); });
+    return subset.length === 1 ? subset[0] : null;
+  }
+  // '' -> null (aucune), '__new__' -> crée la personne, sinon id existant. Retourne undefined en cas d'échec.
+  async function resolvePersonValue(value, profile){
+    if(!value) return null;
+    if(value !== '__new__') return value;
+    var firstStatus = STATUS_OPTIONS[0];
+    var ins = await sb.from('people').insert({
+      full_name: profile.display_name,
+      photo_url: profile.avatar_url || '',
+      group_status: firstStatus,
+      status_history: [{ status: firstStatus, date: todayStr() }],
+      can_baladeurs: true,
+      can_principal: true
+    }).select().single();
+    if(dbFail(ins)) return undefined;
+    await logActivity('PERSON', 'person', ins.data && ins.data.id, 'Ajout de la personne : ' + profile.display_name);
+    return ins.data.id;
+  }
+  async function saveAccountLink(profileId, value){
+    if(!requireAdmin()) return;
+    var target = profiles.find(function(x){ return x.id === profileId; });
+    if(!target) return;
+    var personId = await resolvePersonValue(value, target);
+    if(personId === undefined){ renderAccountsList(); return; }
+    var res = await sb.from('profiles').update({ person_id: personId, updated_at: new Date().toISOString() }).eq('id', profileId).select('id');
+    if(res.error){
+      if(res.error.code === '23505'){ showToast(t('alreadyLinked')); } else { dbFail(res); }
+      await syncFromSupabase(); renderAccountsList(); return;
+    }
+    if(!res.data || res.data.length === 0){
+      showToast('Aucune modification : vérifie les policies RLS de la table profiles.');
+      renderAccountsList(); return;
+    }
+    var pname = personId ? personName(personId) : '';
+    if(value === '__new__'){ pname = target.display_name; }
+    await logActivity('ACCOUNT', 'profile', profileId, personId ? ('Affiliation de ' + target.display_name + ' à ' + pname) : ('Affiliation retirée : ' + target.display_name));
+    await syncFromSupabase();
+    renderAll();
+    renderAccountsList();
+    showToast(t('linkSaved'));
+  }
+
   function renderAccountsList(){
     var container = document.getElementById('accountsList');
     var order = { pending:0, rejected:1, approved:2 };
+    var affil = affiliationReady();
     var list = profiles.slice().sort(function(x, y){
       return (order[accountStatus(x)] === undefined ? 2 : order[accountStatus(x)]) - (order[accountStatus(y)] === undefined ? 2 : order[accountStatus(y)]);
     });
-    container.innerHTML = list.map(function(a){
+    var sortedPeople = people.slice().sort(function(x, y){ return x.name.localeCompare(y.name); });
+    var note = (isAdmin && !affil) ? '<p class="person-meta" style="margin:0 0 10px;color:var(--rust);">' + t('affilSqlHint') + '</p>' : '';
+
+    container.innerHTML = note + list.map(function(a){
       var isSelf = a.id === currentUser.id;
       var st = accountStatus(a);
       var safePhotoUrl = safeCssUrl(a.avatar_url);
@@ -2003,6 +2102,29 @@
       var badge = '';
       if(st === 'pending'){ badge = ' <span class="status-badge status-tier2">' + t('statusPending') + '</span>'; }
       else if(st === 'rejected'){ badge = ' <span class="status-badge" style="background:var(--line);color:var(--rust);">' + t('statusRejected') + '</span>'; }
+      if(a.participates === true){ badge += ' <span class="status-badge status-tier1">' + t('participatesBadgeYes') + '</span>'; }
+      else if(a.participates === false){ badge += ' <span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('participatesBadgeNo') + '</span>'; }
+
+      var linkHtml = '';
+      if(affil){
+        var lp = a.person_id ? people.find(function(pp){ return pp.id === a.person_id; }) : null;
+        if(isAdmin && (st === 'pending' || st === 'approved')){
+          var guess = (!a.person_id && st === 'pending' && a.participates !== false) ? guessPersonFor(a) : null;
+          var opts = '<option value="">' + t('noPerson') + '</option>';
+          sortedPeople.forEach(function(pp){
+            var other = profileLinkedTo(pp.id, a.id);
+            var selected = (a.person_id === pp.id) || (guess && guess.id === pp.id);
+            opts += '<option value="' + pp.id + '"' + (selected ? ' selected' : '') + (other ? ' disabled' : '') + '>' + escapeHtml(pp.name) + (other ? ' ' + t('alreadyLinked') : '') + '</option>';
+          });
+          if(!a.person_id){ opts += '<option value="__new__">' + escapeHtml(t('createPersonOpt')) + ' « ' + escapeHtml(a.display_name || '') + ' »</option>'; }
+          linkHtml = '<div class="account-link"><span class="person-meta">' + t('linkPersonLabel') + '</span><select class="link-select" data-id="' + a.id + '" data-st="' + st + '">' + opts + '</select></div>';
+        } else if(lp){
+          linkHtml = '<div class="person-meta">' + t('linkPersonLabel') + ' : ' + escapeHtml(lp.name) + '</div>';
+        } else if(st === 'approved'){
+          linkHtml = '<div class="person-meta">' + t('notLinkedLabel') + '</div>';
+        }
+      }
+
       var btns = '';
       if(isAdmin && !isSelf){
         if(st === 'pending'){
@@ -2016,7 +2138,7 @@
             : '<button class="btn btn-small" data-act="promote" data-id="' + a.id + '">' + t('promoteBtn') + '</button>';
         }
       }
-      return '<div class="account-row"><div class="account-row-main">' + av + '<div><strong>' + escapeHtml(a.display_name) + '</strong>' + (isSelf ? ' (Moi)' : '') + badge + '<div class="person-meta">' + escapeHtml(a.email) + ' · ' + t(a.role==='admin'?'roleBadgeAdmin':'roleBadgeUser') + '</div></div></div><div class="account-row-actions">' + btns + '</div></div>';
+      return '<div class="account-row"><div class="account-row-main">' + av + '<div><strong>' + escapeHtml(a.display_name) + '</strong>' + (isSelf ? ' (Moi)' : '') + badge + '<div class="person-meta">' + escapeHtml(a.email) + ' · ' + t(a.role==='admin'?'roleBadgeAdmin':'roleBadgeUser') + '</div>' + linkHtml + '</div></div><div class="account-row-actions">' + btns + '</div></div>';
     }).join('');
 
     var actions = {
@@ -2029,25 +2151,43 @@
       btn.addEventListener('click', async function(){
         if(!requireAdmin()) return;
         var id = btn.getAttribute('data-id');
-        var act = actions[btn.getAttribute('data-act')];
+        var actKey = btn.getAttribute('data-act');
+        var act = actions[actKey];
         var target = profiles.find(function(x){ return x.id === id; });
         if(!act || !target) return;
         btn.disabled = true;
         try{
           var patch = Object.assign({ updated_at: new Date().toISOString() }, act.patch);
+          // À la validation, on enregistre aussi l'affiliation choisie dans la liste
+          if(actKey === 'approve'){
+            var sel = container.querySelector('.link-select[data-id="' + id + '"]');
+            if(sel){
+              var pid = await resolvePersonValue(sel.value, target);
+              if(pid === undefined) return;
+              patch.person_id = pid;
+            }
+          }
           var res = await sb.from('profiles').update(patch).eq('id', id).select('id');
+          if(res.error && res.error.code === '23505'){ showToast(t('alreadyLinked')); return; }
           if(dbFail(res)) return;
           if(!res.data || res.data.length === 0){ showToast('Aucune modification : vérifie les policies RLS de la table profiles.'); return; }
-          await logActivity('ACCOUNT', 'profile', id, act.log + target.display_name);
+          var extra = (patch.person_id ? ' (affilié à ' + personName(patch.person_id) + ')' : '');
+          await logActivity('ACCOUNT', 'profile', id, act.log + target.display_name + extra);
           await syncFromSupabase();
+          renderAll();
           renderAccountsList();
-          renderActivityLogs();
-          updatePendingBadge();
           showToast(t('accountUpdated'));
         }finally{ btn.disabled = false; }
       });
     });
+    container.querySelectorAll('.link-select').forEach(function(sel){
+      sel.addEventListener('change', function(){
+        if(sel.getAttribute('data-st') !== 'approved') return;  // en attente : enregistré à la validation
+        saveAccountLink(sel.getAttribute('data-id'), sel.value);
+      });
+    });
   }
+
   document.getElementById('accountsClose').addEventListener('click', function(){ document.getElementById('accountsOverlay').classList.remove('open'); });
 
   // Upload photo vers Supabase Storage
@@ -2710,7 +2850,7 @@
     var ownerId = rec.slotOwners[idx];
     var performerId = rec.performedBy[idx];
     var isSub = rec.substituted[idx];
-    var html = '<div class="slot-row"><span class="slot-name">' + escapeHtml(personName(performerId)) + '</span>';
+    var html = '<div class="slot-row"><span class="slot-name">' + escapeHtml(personName(performerId)) + meTag(performerId) + '</span>';
     if(isSub){ html += '<span class="slot-sub">↔ ' + escapeHtml(personName(ownerId)) + '</span>'; }
     html += '</div>';
     return html;
@@ -2936,7 +3076,7 @@
       var tierClass = STATUS_TIER_CLASS[p.status] || 'status-tier1';
       html += '<div class="person-row">';
       html += '<div class="person-main">' + avatarHtml + '<div>';
-      html += '<p class="person-name">' + escapeHtml(p.name) + (p.paused ? ' <span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('pauseBtn') + '</span>' : '') + '<span class="status-badge ' + tierClass + '">' + escapeHtml(p.status || STATUS_OPTIONS[0]) + '</span></p>';
+      html += '<p class="person-name">' + escapeHtml(p.name) + linkedBadge(p.id) + (p.paused ? ' <span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('pauseBtn') + '</span>' : '') + '<span class="status-badge ' + tierClass + '">' + escapeHtml(p.status || STATUS_OPTIONS[0]) + '</span></p>';
       html += '<p class="person-meta">' + t('colBaladeurs') + ': ' + taskCount(p,'baladeurs') + ' · ' + t('colPrincipal') + ': ' + taskCount(p,'principal') + '</p>';
       if(p.paused && p.pauseReason){ html += '<p class="pause-note">' + escapeHtml(p.pauseReason) + '</p>'; }
       var links = renderDebtLinks(p.id);
@@ -3451,7 +3591,7 @@
           rec.slotOwners.forEach(function(ownerId, idx){
             var perfId = rec.performedBy[idx];
             var isSub = rec.substituted[idx];
-            html += '<div class="meeting-expand-line">' + escapeHtml(personName(perfId));
+            html += '<div class="meeting-expand-line">' + escapeHtml(personName(perfId)) + meTag(perfId);
             if(isSub){ html += '<span class="meeting-expand-sub">↔ ' + escapeHtml(personName(ownerId)) + '</span>'; }
             html += '</div>';
           });
@@ -3473,7 +3613,7 @@
             if(rec.substituted[1]) origs.push(personName(rec.slotOwners[1]));
             subNote = '<span class="meeting-expand-sub">↔ ' + escapeHtml(origs.join(', ')) + '</span>';
           }
-          html += '<div class="meeting-expand-line">' + escapeHtml(p0 + ' & ' + p1) + subNote + '</div>';
+          html += '<div class="meeting-expand-line">' + escapeHtml(p0 + ' & ' + p1) + meTagAny(rec.performedBy) + subNote + '</div>';
         });
       } else {
         html += '<div class="meeting-expand-line" style="color:var(--ink-soft);">—</div>';
