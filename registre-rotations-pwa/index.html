@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1F2D3D">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -925,6 +925,12 @@
   .account-row-main .person-meta{overflow-wrap:anywhere;}
   .account-row-actions:empty{display:none;}
   .account-link select{flex:1 1 170px;min-width:0;width:100%;max-width:100%;text-overflow:ellipsis;}
+  /* Pas de zoom (pincement, double-tap) */
+  html, body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  /* iOS zoome automatiquement sur les champs dont la police est < 16px : on évite ça sur mobile */
+  @media (max-width:768px){
+    input, select, textarea{font-size:16px !important;}
+  }
 </style>
 </head>
 <body>
@@ -3705,6 +3711,14 @@
 <script>
 // PWA : le Service Worker ne met en cache que les ressources de cette application.
 // Les appels Supabase (authentification, tables et stockage) restent toujours réseau.
+// iOS Safari ignore user-scalable=no : on bloque aussi les gestes de pincement.
+['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) {
+  document.addEventListener(ev, function (e) { e.preventDefault(); });
+});
+document.addEventListener('touchmove', function (e) {
+  if (e.touches && e.touches.length > 1) { e.preventDefault(); }
+}, { passive: false });
+
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('./sw.js', { scope: './' })
