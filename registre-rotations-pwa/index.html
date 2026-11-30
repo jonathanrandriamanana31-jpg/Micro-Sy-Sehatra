@@ -1,0 +1,3567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1F2D3D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Registre rotations">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Registre des rotations — Supabase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1A1A; --ink-soft:#5C6570; --paper:#F4F5F6; --card:#FFFFFF; --line:#E1E3E5;
+    --teal:#4A6FA5; --teal-dark:#35547D; --amber:#B08D57; --amber-dark:#8C6E3F;
+    --rust:#C0392B; --rust-dark:#96281C; --navy:#1F2D3D; --navy-dark:#141E2A;
+    --radius:3px; --font-display:'Inter', sans-serif; --font-body:'Inter', sans-serif; --font-mono:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  .site{font-family:var(--font-body);color:var(--ink);background:var(--paper);min-height:100vh;padding:0 0 5rem;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  header.top{
+    padding:0;
+    border-bottom:1px solid var(--line);
+    margin-bottom:0;
+    background:linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+    box-shadow:0 4px 18px rgba(31, 45, 61, 0.045);
+  }
+  .top-bar{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    align-items:center;
+    padding:10px 24px;
+    border-bottom:1px solid rgba(225, 227, 229, 0.7);
+    flex-wrap:nowrap;
+    background:rgba(244, 245, 246, 0.55);
+    backdrop-filter:blur(8px);
+    border-radius:12px 12px 0 0;
+  }
+  .top-right{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0;}
+  .brand-row{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    padding:18px 24px 20px;
+    background:radial-gradient(circle at top right, rgba(74, 111, 165, 0.07), transparent 55%);
+  }
+  .jw-mark{
+    width:52px;height:52px;flex-shrink:0;
+    background:linear-gradient(145deg, #25374B 0%, var(--navy) 100%);
+    color:#fff;border-radius:12px;
+    box-shadow:0 6px 14px rgba(31, 45, 61, 0.18), inset 0 1px 0 rgba(255,255,255,0.18);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+  }
+  .jw-mark .jw-top{font-size:18px;font-weight:800;letter-spacing:.03em;}
+  .jw-mark .jw-bottom{font-size:8.5px;font-weight:700;letter-spacing:.08em;margin-top:2px;opacity:.9;}
+  .lang-switch{
+    display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;
+    padding:2px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,0.03);
+  }
+  .lang-switch button{
+    font-family:var(--font-mono);font-size:11px;font-weight:700;padding:4px 10px;
+    border:none;border-radius:999px;background:transparent;color:var(--ink-soft);
+    cursor:pointer;transition:background-color .18s ease, color .18s ease;
+  }
+  .lang-switch button:hover{color:var(--ink);}
+  .lang-switch button.active{background:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(74,111,165,0.28);}
+
+  .eyebrow{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:5px;font-weight:700;
+  }
+  .eyebrow-line{flex:1;height:1px;background:linear-gradient(90deg, var(--line), transparent);}
+  h1.title{
+    font-family:var(--font-display);font-weight:800;font-size:25px;margin:0;
+    color:var(--ink);letter-spacing:-.02em;line-height:1.2;
+  }
+  .subtitle{
+    color:var(--ink-soft);font-size:13.5px;max-width:600px;line-height:1.55;margin:5px 0 0;
+  }
+  .profile-btn{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:3px 11px 3px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+    box-shadow:0 1px 2px rgba(0,0,0,0.03);transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .profile-btn:hover{border-color:var(--teal);box-shadow:0 2px 8px rgba(74,111,165,0.12);}
+
+  nav.tabs{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    margin:14px 0 24px;
+    padding:5px;
+    background:var(--navy);
+    border-radius:10px;
+    flex-wrap:wrap;
+    box-shadow:0 4px 14px rgba(31,45,61,0.12);
+  }
+  nav.tabs button{
+    font-family:var(--font-body);
+    font-size:12px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    font-weight:700;
+    background:none;
+    border:none;
+    border-radius:7px;
+    padding:10px 14px;
+    color:#C9D2DC;
+    cursor:pointer;
+    transition:background-color .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  nav.tabs button:hover{color:#fff;background:rgba(255,255,255,0.08);}
+  nav.tabs button.active{
+    color:#fff;
+    background:var(--teal);
+    box-shadow:0 2px 8px rgba(74,111,165,0.35);
+  }
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  .home-top-utility{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px 0 6px;
+  }
+  .home-lang-trigger{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+  }
+  .home-lang-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 13px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(31,45,61,0.05);
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .home-lang-btn:hover{border-color:var(--teal);box-shadow:0 4px 12px rgba(74,111,165,0.12);}
+  .home-lang-popover{
+    display:none;
+    position:absolute;
+    top:calc(100% + 6px);
+    left:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:4px;
+    box-shadow:0 8px 20px rgba(31,45,61,0.14);
+    z-index:80;
+    min-width:110px;
+  }
+  .home-lang-popover.open{display:flex;flex-direction:column;gap:2px;}
+  .home-lang-popover button{
+    border:none;
+    background:transparent;
+    padding:7px 12px;
+    border-radius:7px;
+    text-align:left;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .home-lang-popover button:hover{background:var(--paper);}
+  .home-lang-popover button.active{background:var(--teal);color:#fff;}
+
+  .home-greeting-hero{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    padding:10px 0 18px;
+  }
+  .home-greeting-title{
+    font-family:var(--font-display);
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:-.025em;
+    color:var(--navy);
+    margin:0;
+    line-height:1.15;
+  }
+  .home-greeting-sub{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:5px 0 0;
+  }
+  .home-section-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 12px;
+  }
+
+  .meetings-square-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .meeting-square-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:12px;
+    min-height:196px;
+    box-shadow:0 3px 12px rgba(31,45,61,0.045);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .meeting-square-card:hover{
+    transform:translateY(-2px);
+    border-color:#C5D0DC;
+    box-shadow:0 8px 20px rgba(31,45,61,0.08);
+  }
+  .meeting-square-card.skipped-square{
+    opacity:0.72;
+    background:#FAFBFD;
+  }
+  .square-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .square-tag{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:5px 10px;
+    border-radius:8px;
+    background:#EAF1F9;
+    color:var(--teal-dark);
+    font-family:var(--font-mono);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.04em;
+  }
+  .square-title{
+    font-family:var(--font-display);
+    font-size:15px;
+    font-weight:800;
+    color:var(--ink);
+    margin:8px 0 3px;
+    line-height:1.25;
+  }
+  .square-date{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .square-slots-summary{
+    border-top:1px solid var(--line);
+    padding-top:10px;
+    font-size:12px;
+    line-height:1.45;
+    color:var(--ink);
+  }
+  .square-slot-line{
+    display:flex;
+    justify-content:space-between;
+    gap:6px;
+    margin-bottom:4px;
+  }
+  .square-slot-key{
+    font-family:var(--font-mono);
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    flex-shrink:0;
+  }
+  .square-slot-val{
+    font-weight:600;
+    text-align:right;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .square-footer-actions{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-top:auto;
+  }
+  .square-footer-actions .btn{
+    flex:1 1 auto;
+    text-align:center;
+  }
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(31,45,61,0.035);transition:border-color .18s ease, box-shadow .18s ease;}
+  .card:hover{border-color:#CBD4DE;box-shadow:0 4px 16px rgba(31,45,61,0.06);}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .meeting-title{font-family:var(--font-display);font-weight:700;font-size:18px;margin:0;color:var(--ink);}
+  .meeting-date{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);margin:2px 0 0;}
+  .badge{font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;}
+  .badge-skip{background:#ECEEF1;color:var(--ink-soft);}
+  .badge-done{background:#E4EBF3;color:var(--teal-dark);}
+  .badge-pending{background:#F7EBDA;color:var(--amber-dark);}
+
+  .task-block{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;}
+  .task-label{font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin:0 0 8px;}
+  .slot-row{display:flex;align-items:center;gap:8px;padding:4px 0;flex-wrap:wrap;}
+  .slot-name{font-weight:600;font-size:14px;color:var(--ink);}
+  .slot-sub{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--amber-dark);background:#FDF4E7;padding:2px 7px;border-radius:999px;}
+  .pair-group{display:grid;grid-template-columns:repeat(auto-fit, minmax(175px, 1fr));gap:10px;margin-bottom:4px;}
+  .pair{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#FAFBFD;}
+  .principal-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .principal-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#FAFBFD;border-radius:8px;padding:6px 12px;}
+
+  .meeting-card-compact{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:14px 18px;
+  }
+  .meeting-card-compact .card-head{
+    margin-bottom:0;
+    flex:1 1 auto;
+    min-width:0;
+  }
+  .meeting-card-compact .generate-btn{
+    flex-shrink:0;
+    border-radius:8px;
+    padding:9px 15px;
+    white-space:nowrap;
+  }
+  .meeting-type-pill{
+    width:38px;height:38px;border-radius:10px;flex-shrink:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:12px;font-weight:800;
+  }
+  .meeting-type-pill.midweek{background:#EAF2F8;color:var(--teal-dark);border:1px solid rgba(74,111,165,0.2);}
+  .meeting-type-pill.weekend{background:#F7EBDA;color:var(--amber-dark);border:1px solid rgba(176,141,87,0.25);}
+  .meeting-type-pill.skipped{background:#ECEEF1;color:var(--ink-soft);}
+
+  .btn{font-family:var(--font-mono);font-size:12.5px;font-weight:700;letter-spacing:.02em;padding:8px 14px;
+    border-radius:var(--radius);cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);}
+  .btn:hover{border-color:var(--ink-soft);}
+  .btn-primary{background:var(--teal);border-color:var(--teal-dark);color:#fff;}
+  .btn-primary:hover{background:var(--teal-dark);}
+  .btn-danger{color:var(--rust);border-color:var(--rust);}
+  .icon-action-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;}
+  .icon-action-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+  .btn-primary.icon-action-btn{color:#fff;}
+  .btn-danger:hover{background:rgba(179,77,60,0.08);}
+  .btn-small{padding:4px 10px;font-size:11px;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--ink-soft);}
+  .empty h2{font-family:var(--font-display);font-weight:600;font-size:19px;margin:0 0 6px;color:var(--ink);}
+  .empty p{margin:0;font-size:14px;}
+
+  .toolbar{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap;}
+
+  table.data-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  table.data-table th{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--ink-soft);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:#FAFBFB;}
+  table.data-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;}
+  table.data-table tr:last-child td{border-bottom:none;}
+  table.data-table tr.highlight{background:rgba(59,110,92,0.08);}
+
+  .tally-wrap{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;}
+  .tally-group line, .tally-single line{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;fill:none;}
+  .tally-extra{font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);margin-left:2px;}
+  .tally-zero{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);}
+
+  .debt-link{font-family:var(--font-mono);font-size:11px;color:var(--navy);text-decoration:underline;cursor:pointer;
+    margin-right:10px;background:none;border:none;padding:0;}
+
+  .person-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding:12px 0;}
+  .person-row:last-child{border-bottom:none;}
+  .person-name{font-weight:600;font-size:15px;margin:0;}
+  .person-main{display:flex;align-items:center;gap:12px;flex:1;min-width:220px;}
+  .person-meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);margin-top:3px;}
+  .person-flags{display:flex;gap:14px;font-size:12.5px;align-items:center;flex-wrap:wrap;}
+  .person-flags label{display:flex;align-items:center;gap:5px;cursor:pointer;}
+  .pause-note{font-family:var(--font-mono);font-size:11px;color:var(--rust-dark);margin-top:2px;}
+
+  .status-badge{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;
+    padding:3px 9px;border-radius:99px;display:inline-block;margin-left:8px;}
+  .status-tier1{background:#E4EBF3;color:var(--teal-dark);}
+  .status-tier2{background:#F5E8D3;color:var(--amber-dark);}
+  .status-tier3{background:#E6E9ED;color:var(--navy-dark);}
+
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--line) center/cover no-repeat;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--ink-soft);border:1px solid var(--line);}
+  .avatar-sm{width:28px;height:28px;font-size:11px;}
+  .subst-person-cell{display:inline-flex;align-items:center;gap:8px;}
+
+  .avatar-picker{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .avatar-preview{width:72px;height:72px;border-radius:50%;background:var(--card) center/cover no-repeat;
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .avatar-preview span{font-family:var(--font-mono);font-size:9px;color:var(--ink-soft);text-align:center;}
+  .avatar-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+  .file-btn{display:inline-block;cursor:pointer;}
+
+  .status-history{margin-top:10px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);}
+  .status-history div{padding:3px 0;}
+
+  .modal.wide{max-width:540px;}
+
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.04em;color:var(--ink-soft);margin-bottom:6px;}
+  .field input[type=text], .field input[type=email], .field input[type=password], .field input[type=date], .field select, .field textarea{
+    width:100%;font-family:var(--font-body);font-size:14px;padding:9px 12px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);border-radius:var(--radius);}
+  .inline-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;background:var(--card);
+    border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:18px;}
+  .inline-form .field{margin-bottom:0;min-width:140px;flex:1;}
+
+  .overlay{position:fixed;inset:0;background:rgba(30,35,32,0.55);display:none;align-items:flex-start;
+    justify-content:center;padding:6vh 16px;overflow-y:auto;z-index:50;}
+  .overlay.open{display:flex;}
+  .modal{background:var(--paper);border:1px solid var(--line);border-radius:8px;width:100%;max-width:440px;padding:24px;position:relative;}
+  .modal h3{font-family:var(--font-display);font-weight:600;font-size:19px;margin:0 0 16px;}
+  .close-x{position:absolute;top:16px;right:16px;background:none;border:none;font-family:var(--font-mono);
+    font-size:16px;color:var(--ink-soft);cursor:pointer;}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);
+    color:var(--paper);font-family:var(--font-mono);font-size:13px;padding:11px 20px;border-radius:var(--radius);
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:250;max-width:80vw;text-align:center;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .rule-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;
+    border-bottom:1px solid var(--line);font-size:13.5px;}
+  .rule-row:last-child{border-bottom:none;}
+  .section-title{font-family:var(--font-display);font-weight:600;font-size:17px;margin:24px 0 12px;}
+
+  .unavail-list{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;}
+  .unavail-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--card);cursor:pointer;}
+  .unavail-item:hover{border-color:var(--ink-soft);}
+  .unavail-item .u-task{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);}
+
+  .avatar-scroll{display:flex;gap:12px;overflow-x:auto;padding:10px 2px 14px;}
+  .avatar-choice{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;width:76px;cursor:pointer;
+    border:2px solid transparent;border-radius:8px;padding:6px 4px;}
+  .avatar-choice:hover{background:var(--card);}
+  .avatar-choice.selected{border-color:var(--teal);background:rgba(59,110,92,0.08);}
+  .avatar-choice .avatar{width:52px;height:52px;}
+  .avatar-choice span{font-size:11px;text-align:center;line-height:1.2;}
+
+  .subst-filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);}
+
+  .login-screen{
+    position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;
+    padding:24px;z-index:200;overflow-y:auto;
+  }
+  .login-card{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;}
+  .auth-tabs{display:flex;gap:6px;margin-bottom:20px;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--paper);}
+  .auth-tabs button{
+    flex:1;font-family:var(--font-mono);font-size:12px;padding:8px 10px;border:none;border-radius:99px;
+    background:transparent;color:var(--ink-soft);cursor:pointer;font-weight:600;
+  }
+  .auth-tabs button.active{background:var(--teal);color:#fff;}
+  .login-error{font-family:var(--font-mono);font-size:12px;color:var(--rust);min-height:16px;margin:-4px 0 12px;}
+
+  .profile-btn{background:none;border:none;padding:0;cursor:pointer;display:flex;align-items:center;gap:8px;}
+  .profile-menu{
+    display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--card);
+    border:1px solid var(--line);border-radius:8px;min-width:230px;padding:6px;z-index:60;
+    box-shadow:0 6px 18px rgba(30,35,32,0.12);
+  }
+  .profile-menu.open{display:block;}
+  .profile-menu button{
+    display:block;width:100%;text-align:left;font-family:var(--font-mono);font-size:12px;
+    padding:9px 10px;border:none;background:none;color:var(--ink);cursor:pointer;border-radius:4px;
+  }
+  .profile-menu button:hover{background:var(--paper);}
+
+  .account-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;
+    border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .account-row:last-child{border-bottom:none;}
+  .account-row-main{display:flex;align-items:center;gap:12px;}
+  .account-row-actions{display:flex;gap:6px;flex-wrap:wrap;}
+
+  .log-action-badge{
+    font-family:var(--font-mono);font-size:10px;text-transform:uppercase;padding:3px 8px;
+    border-radius:99px;background:#E4EBF3;color:var(--teal-dark);font-weight:700;
+  }
+  .config-banner{
+    background:#FFF8E7;border:1px solid #E6C87A;color:#6E5111;border-radius:6px;padding:12px 14px;
+    font-size:12.5px;margin-bottom:18px;line-height:1.5;
+  }
+
+  /* MOBILE RESPONSIVE & FLOATING PILL TAB BAR (<= 768px) */
+  @media (max-width: 768px) {
+    .site {
+      padding: 0 0 6.5rem;
+    }
+    .wrap {
+      padding: 0 14px;
+    }
+    header.top {
+      border-radius: 0 0 18px 18px;
+      overflow: visible;
+    }
+    .top-bar {
+      padding: 8px 14px;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      border-radius: 18px 18px 0 0;
+    }
+    .top-right {
+      gap: 6px;
+      justify-content: flex-end;
+    }
+    .lang-switch button {
+      padding: 3px 7px;
+      font-size: 10px;
+    }
+    .profile-btn {
+      padding: 2px 7px 2px 2px;
+      gap: 5px;
+    }
+    .brand-row {
+      align-items: flex-start;
+      padding: 14px 14px 16px;
+      gap: 12px;
+      border-radius: 0 0 18px 18px;
+    }
+    .jw-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+    .jw-mark .jw-top {
+      font-size: 16px;
+    }
+    h1.title {
+      font-size: 19px;
+    }
+    .subtitle {
+      font-size: 12.5px;
+    }
+    #profileAvatar {
+      width: 30px !important;
+      height: 30px !important;
+      font-size: 11px !important;
+    }
+    #profileHeaderName {
+      max-width: 68px;
+      font-size: 10.5px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hide top nav tabs on mobile and replace with bottom floating pill bar */
+    nav.tabs {
+      display: none;
+    }
+
+    .mobile-tabbar-wrap {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      padding: 0 12px;
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    .mobile-tabbar {
+      pointer-events: auto;
+      max-width: 520px;
+      margin: 0 auto;
+      background: #14121D;
+      border-radius: 999px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      box-shadow: 0 10px 28px rgba(20, 18, 29, 0.28);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mobile-tabbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mobile-tab-btn {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      background: transparent;
+      color: #9A95AD;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, padding 0.2s ease;
+    }
+
+    .mobile-tab-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mobile-tab-btn .m-tab-label {
+      display: none;
+    }
+
+    .mobile-tab-btn.active {
+      background: #FFFFFF;
+      color: #14121D;
+      padding: 0 14px;
+    }
+
+    .mobile-tab-btn.active svg {
+      stroke: #14121D;
+      stroke-width: 2.2;
+    }
+
+    .mobile-tab-btn.active .m-tab-label {
+      display: inline;
+    }
+
+    .meetings-square-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .meeting-square-card {
+      padding: 12px;
+      min-height: 174px;
+      border-radius: 14px;
+    }
+    .square-title {
+      font-size: 13.5px;
+    }
+    .card {
+      padding: 14px;
+    }
+    .meeting-card-compact {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 14px;
+    }
+    .meeting-card-compact .card-head {
+      justify-content: space-between;
+    }
+    .meeting-card-compact .generate-btn {
+      width: 100%;
+    }
+    #panel-reunions .toolbar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px;
+      width: auto;
+      flex-wrap: nowrap;
+    }
+    #panel-reunions .toolbar .icon-action-btn {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-soft);
+    }
+    #panel-reunions .toolbar .icon-action-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #panel-reunions .toolbar #selectAllGenerated {
+      color: var(--ink);
+      background: var(--paper);
+    }
+    #panel-reunions .toolbar #clearMeetingSelection {
+      color: var(--ink-soft);
+    }
+    #panel-reunions .toolbar #exportScheduleBtn {
+      background: var(--teal);
+      border-color: var(--teal-dark);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(74, 111, 165, 0.22);
+    }
+    .toolbar {
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .toolbar .btn {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+    .inline-form {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 12px;
+    }
+    .inline-form .field {
+      min-width: 0;
+      width: 100%;
+    }
+    .person-row {
+      align-items: flex-start;
+    }
+    .person-flags {
+      width: 100%;
+      justify-content: flex-start;
+      gap: 8px 12px;
+    }
+    table.data-table {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+    }
+    .modal {
+      padding: 18px 16px;
+      margin: auto 0;
+    }
+    .toast {
+      bottom: 74px;
+      max-width: 92vw;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .mobile-tabbar-wrap {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .wrap {
+      overflow-x: hidden;
+    }
+    .panel {
+      display: block;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      will-change: transform, opacity;
+    }
+    .panel:not(.active) {
+      display: none;
+    }
+  }
+
+
+  .meeting-square-card {
+    cursor: pointer;
+  }
+  .meeting-expand-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 29, 0.52);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 160;
+  }
+  .meeting-expand-backdrop.open {
+    display: flex;
+  }
+  .meeting-expand-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 20px 48px rgba(20, 18, 29, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: cardStretchIn 0.18s ease-out;
+  }
+  @keyframes cardStretchIn {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .meeting-expand-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .meeting-expand-close {
+    border: none;
+    background: var(--paper);
+    color: var(--ink);
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .meeting-expand-close:hover {
+    background: var(--line);
+  }
+  .meeting-expand-block {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .meeting-expand-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+  }
+  .meeting-expand-line {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 4px 0;
+    line-height: 1.45;
+  }
+  .meeting-expand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber-dark);
+    background: #FDF4E7;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+
+  .known-accounts{margin:0 0 16px;}
+  .known-title{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px;}
+  .known-chip{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);cursor:pointer;margin-bottom:6px;}
+  .known-chip:hover{border-color:var(--teal);}
+  .known-main{display:flex;flex-direction:column;min-width:0;flex:1;text-align:left;}
+  .known-main strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .known-main small{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .known-forget{border:none;background:transparent;color:var(--ink-soft);cursor:pointer;font-size:13px;padding:4px 6px;border-radius:6px;}
+  .known-forget:hover{color:var(--rust);}
+</style>
+</head>
+<body>
+
+<!-- ÉCRAN D'AUTHENTIFICATION SUPABASE -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="lang-switch" id="langSwitchLogin" style="margin:0 auto 18px;width:fit-content;">
+      <button data-lang="mg">MG</button>
+      <button data-lang="fr" class="active">FR</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <div class="jw-mark" style="margin:0 auto 14px;"><span class="jw-top">JW</span><span class="jw-bottom">.ORG</span></div>
+    <div class="eyebrow" data-i18n="eyebrow" style="justify-content:center;">REGISTRE</div>
+    <h1 class="title" data-i18n="appTitle" style="text-align:center;font-size:24px;">Registre des rotations</h1>
+    <p class="subtitle" data-i18n="loginSubtitle" style="text-align:center;margin:4px auto 18px;">Connecte-toi avec ton compte Supabase pour accéder au registre.</p>
+
+    <div id="supabaseConfigWarning" class="config-banner" style="display:none;">
+      <strong>Configuration Supabase requise :</strong> renseigne <code>SUPABASE_URL</code> et <code>SUPABASE_ANON_KEY</code> en haut du script pour activer la base de données.
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" id="tabSignIn" class="active" data-i18n="loginBtnEnter">Se connecter</button>
+      <button type="button" id="tabSignUp" data-i18n="loginBtnCreate">Créer un compte</button>
+    </div>
+
+    <!-- Formulaire Connexion -->
+    <form id="signInForm">
+      <div id="knownAccounts" class="known-accounts" style="display:none;"></div>
+      <div class="field"><label data-i18n="emailLabel">Adresse e-mail</label><input type="email" id="signInEmail" name="email" autocomplete="username" placeholder="ex. nom@domaine.com" required></div>
+      <div class="field"><label data-i18n="passwordLabel">Mot de passe</label><input type="password" id="signInPassword" name="password" autocomplete="current-password" required></div>
+      <p class="login-error" id="signInError"></p>
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="signInSubmitBtn" data-i18n="loginBtnEnter">Se connecter</button>
+    </form>
+
+    <!-- Formulaire Inscription -->
+    <form id="signUpForm" style="display:none;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field"><label data-i18n="firstNameLabel">Prénom</label><input type="text" id="signUpFirstName" autocomplete="given-name" placeholder="ex. Andry" required></div>
+        <div class="field"><label data-i18n="lastNameLabel">Nom</label><input type="text" id="signUpLastName" autocomplete="family-name" placeholder="ex. Rakoto" required></div>
+      </div>
+      <div class="field"><label data-i18n="emailLabel">Adresse e-mail</label><input type="email" id="signUpEmail" autocomplete="email" placeholder="ex. nom@domaine.com" required></div>
+      <div class="field"><label data-i18n="passwordLabel">Mot de passe</label><input type="password" id="signUpPassword" autocomplete="new-password" required></div>
+      <div class="field"><label data-i18n="passwordConfirmLabel">Confirme le mot de passe</label><input type="password" id="signUpPasswordConfirm" autocomplete="new-password" required></div>
+      <p class="login-error" id="signUpError"></p>
+      <button type="submit" class="btn btn-primary" style="width:100%;" id="signUpSubmitBtn" data-i18n="loginBtnCreate">Créer le compte</button>
+    </form>
+  </div>
+</div>
+
+<!-- ÉCRAN D'ATTENTE DE VALIDATION -->
+<div class="login-screen" id="pendingScreen" style="display:none;">
+  <div class="login-card" style="text-align:center;">
+    <div class="jw-mark" style="margin:0 auto 14px;"><span class="jw-top">JW</span><span class="jw-bottom">.ORG</span></div>
+    <h1 class="title" data-i18n="pendingTitle" style="font-size:22px;">Compte en attente de validation</h1>
+    <p class="subtitle" id="pendingText" data-i18n="pendingText" style="margin:10px auto 18px;">Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.</p>
+    <p class="subtitle" id="rejectedText" data-i18n="rejectedText" style="margin:10px auto 18px;display:none;color:var(--rust);">Ta demande d’accès a été refusée. Contacte un administrateur.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" id="pendingRecheckBtn" data-i18n="recheckBtn">Vérifier à nouveau</button>
+      <button type="button" class="btn" id="pendingLogoutBtn" data-i18n="logoutBtn">Déconnexion</button>
+    </div>
+  </div>
+</div>
+
+<!-- APPLICATION PRINCIPALE -->
+<div class="site" id="appRoot" style="display:none;">
+  <div class="wrap">
+    <div class="home-top-utility">
+      <div class="home-lang-trigger">
+        <button type="button" class="home-lang-btn" id="homeLangBtn" aria-expanded="false">
+          <span id="homeLangCode">FR</span>
+          <span style="font-size:10px;opacity:.75;">▾</span>
+        </button>
+        <div class="home-lang-popover" id="homeLangPopover">
+          <button type="button" data-lang="mg">MG — Malagasy</button>
+          <button type="button" data-lang="fr" class="active">FR — Français</button>
+          <button type="button" data-lang="en">EN — English</button>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <button type="button" class="profile-btn" id="profileBtn" aria-label="Profil" style="padding:0;border:none;background:none;box-shadow:none;">
+          <span class="avatar" id="profileAvatar" style="width:40px;height:40px;font-size:14px;box-shadow:0 3px 10px rgba(31,45,61,0.14);"></span>
+        </button>
+        <div class="profile-menu" id="profileMenu">
+          <div id="profileMenuIdentity" style="padding:8px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);"></div>
+          <button data-action="accounts"><span data-i18n="menuViewAccounts">Voir les comptes</span> <span id="pendingCountBadge" class="status-badge status-tier2" style="display:none;margin-left:6px;"></span></button>
+          <button data-action="editself" data-i18n="menuEditSelf">Modifier mon profil</button>
+          <button data-action="password" data-i18n="menuChangePassword">Changer mon mot de passe</button>
+          <button data-action="deleteaccount" style="color:var(--rust);" data-i18n="menuDeleteAccount">Supprimer mon compte</button>
+          <button data-action="logout" style="color:var(--rust);" data-i18n="logoutBtn">Déconnexion</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="home-greeting-hero" id="homeGreetingHero">
+      <div>
+        <div class="eyebrow"><span data-i18n="eyebrow">REGISTRE</span><span class="eyebrow-line"></span></div>
+        <h1 class="home-greeting-title" id="homeGreetingTitle">Bonjour !</h1>
+        <p class="home-greeting-sub" id="homeGreetingSub" data-i18n="appSubtitle">Répartition équitable des tâches de service entre la réunion de semaine et celle du dimanche.</p>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button data-tab="reunions" class="active" data-i18n="tabReunions">Réunions</button>
+      <button data-tab="personnes" data-i18n="tabPersonnes">Personnes</button>
+      <button data-tab="equite" data-i18n="tabEquite">Équité</button>
+      <button data-tab="substitutions" data-i18n="tabSubstitutions">Substitutions</button>
+      <button data-tab="parametres" data-i18n="tabParametres">Semaines sans réunion</button>
+      <button data-tab="activites" data-i18n="tabActivites">Activités</button>
+    </nav>
+
+    <section class="panel active" id="panel-reunions">
+      <div class="toolbar">
+        <button class="btn icon-action-btn" id="selectAllGenerated" data-i18n-title="btnSelectGenerated" title="Sélectionner les réunions générées" aria-label="Sélectionner les réunions générées">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        </button>
+        <button class="btn icon-action-btn" id="clearMeetingSelection" data-i18n-title="btnClearSelection" title="Désélectionner" aria-label="Désélectionner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <button class="btn btn-primary icon-action-btn" id="exportScheduleBtn" data-i18n-title="btnExportPdf" title="Exporter en PDF" aria-label="Exporter en PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 20h14"></path></svg>
+        </button>
+      </div>
+      <div id="reunionsList"></div>
+    </section>
+
+    <section class="panel" id="panel-personnes">
+      <div class="toolbar">
+        <button class="btn btn-primary" id="openAddPerson" data-i18n="btnNewPerson">＋ Nouvelle personne</button>
+      </div>
+      <div class="card" id="personsCard"></div>
+    </section>
+
+    <section class="panel" id="panel-equite">
+      <div class="toolbar">
+        <button class="btn btn-danger" id="refreshEquiteBtn" data-i18n="btnResetTours">Réinitialiser les tours</button>
+        <button class="btn btn-danger" id="refreshSubsBtn" data-i18n="btnResetSubs">Réinitialiser les substitutions</button>
+      </div>
+      <div id="equiteTable"></div>
+    </section>
+
+    <section class="panel" id="panel-substitutions">
+      <div class="subst-filter-bar" id="substFilterBar" style="display:none;"></div>
+      <div id="substitutionsTable"></div>
+    </section>
+
+    <section class="panel" id="panel-parametres">
+      <p class="section-title" style="margin-top:0;" data-i18n="excSectionTitle">Ajouter une exception</p>
+      <div class="inline-form">
+        <div class="field">
+          <label for="excType" data-i18n="excTypeLabel">Type</label>
+          <select id="excType">
+            <option value="skip" data-i18n="excTypeSkip">Semaine sans réunion</option>
+            <option value="weekday" data-i18n="excTypeWeekday">Jour différent cette semaine-là</option>
+            <option value="pairs" data-i18n="excTypePairs">Nombre de paires différent</option>
+          </select>
+        </div>
+        <div class="field" id="excScopeField">
+          <label for="excScope" data-i18n="excScopeLabel">Portée</label>
+          <select id="excScope">
+            <option value="once" data-i18n="excScopeOnce">Une semaine précise</option>
+            <option value="recurring" data-i18n="excScopeRecurring">Règle récurrente (chaque mois)</option>
+          </select>
+        </div>
+        <div class="field" id="excDateField">
+          <label for="excDate" data-i18n="excDateLabel">Une date de la semaine concernée</label>
+          <input type="date" id="excDate">
+        </div>
+        <div class="field" id="excNthField">
+          <label for="excNth" data-i18n="recNthLabel">Occurrence du mois</label>
+          <select id="excNth">
+            <option value="1">1re</option><option value="2">2e</option><option value="3">3e</option>
+            <option value="4">4e</option><option value="5">5e</option><option value="last">Dernière</option>
+          </select>
+        </div>
+        <div class="field" id="excAppliesField">
+          <label for="excApplies" data-i18n="appliesLabel">Concerne</label>
+          <select id="excApplies">
+            <option value="both" data-i18n="appliesBoth">Les deux réunions</option>
+            <option value="midweek" data-i18n="appliesMidweek">Réunion de semaine seulement</option>
+            <option value="weekend" data-i18n="appliesWeekend">Réunion du dimanche seulement</option>
+          </select>
+        </div>
+        <div class="field" id="excWeekdayField">
+          <label for="excWeekday" data-i18n="ovDayLabel">Jour ce mois-là</label>
+          <select id="excWeekday">
+            <option value="lundi">Lundi</option><option value="mardi">Mardi</option>
+            <option value="mercredi" selected>Mercredi</option><option value="jeudi">Jeudi</option>
+            <option value="vendredi">Vendredi</option>
+          </select>
+        </div>
+        <div class="field" id="excPairsField">
+          <label for="excPairs" data-i18n="pairOvCountLabel">Nombre de paires</label>
+          <input type="text" inputmode="numeric" id="excPairs" placeholder="ex. 4" style="max-width:80px;">
+        </div>
+        <div class="field"><label for="excLabel" data-i18n="reasonLabel">Raison (optionnel)</label><input type="text" id="excLabel" placeholder="ex. Assemblée spéciale"></div>
+        <button class="btn btn-primary" id="addExceptionBtn" data-i18n="addBtn">Ajouter</button>
+      </div>
+      <div class="card" id="exceptionsCard"></div>
+    </section>
+
+    <!-- NOUVEL ONGLET : JOURNAL D'ACTIVITÉS -->
+    <section class="panel" id="panel-activites">
+      <div class="toolbar">
+        <select id="logFilterAction" style="padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);font-family:var(--font-mono);font-size:12px;">
+          <option value="">Toutes les actions</option>
+          <option value="AUTH">Connexions</option>
+          <option value="GENERATE">Générations</option>
+          <option value="UNDO">Annulations</option>
+          <option value="SUBSTITUTE">Substitutions</option>
+          <option value="PERSON">Personnes</option>
+          <option value="CONFIG">Exceptions</option>
+          <option value="ACCOUNT">Comptes</option>
+          <option value="EXPORT">Exports PDF</option>
+        </select>
+        <button class="btn" id="refreshLogsBtn">Actualiser le journal</button>
+        <button class="btn btn-danger" id="clearLogsBtn">Vider le journal</button>
+      </div>
+      <div id="activityLogsTable"></div>
+    </section>
+  </div>
+
+    <!-- BARRE DE NAVIGATION MOBILE FLOTTANTE EN BAS -->
+    <div class="mobile-tabbar-wrap" id="mobileTabBarWrap">
+      <nav class="mobile-tabbar" id="mobileTabBar" aria-label="Navigation mobile">
+        <button type="button" class="mobile-tab-btn active" data-tab="reunions">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span class="m-tab-label" data-i18n="tabReunions">Réunions</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="personnes">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span class="m-tab-label" data-i18n="tabPersonnes">Personnes</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="equite">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span class="m-tab-label" data-i18n="tabEquite">Équité</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="substitutions">
+          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+          <span class="m-tab-label" data-i18n="tabSubstitutions">Substitutions</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="parametres">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span class="m-tab-label" data-i18n="tabParametres">Semaines sans réunion</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="activites">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span class="m-tab-label" data-i18n="tabActivites">Activités</span>
+        </button>
+      </nav>
+    </div>
+</div>
+
+<!-- MODALE PERSONNE -->
+<div class="overlay" id="personOverlay">
+  <div class="modal wide">
+    <button class="close-x" id="personClose">✕</button>
+    <h3 id="personModalTitle">Nouvelle personne</h3>
+    <form id="personForm">
+      <div class="avatar-picker">
+        <div class="avatar-preview" id="avatarPreview"><span id="avatarPreviewEmpty">Aucune<br>photo</span></div>
+        <div class="avatar-actions">
+          <label class="btn file-btn" for="pPhotoFile" data-i18n="choosePhoto">Choisir une photo</label>
+          <input type="file" id="pPhotoFile" accept="image/*" style="display:none;">
+          <button type="button" class="btn btn-small btn-danger" id="removePhotoBtn" style="display:none;" data-i18n="removePhoto">Retirer</button>
+        </div>
+      </div>
+      <div class="field"><label for="pName" data-i18n="nameLabel">Nom</label><input type="text" id="pName" placeholder="ex. Rakoto Andry" required></div>
+      <div class="field">
+        <label for="pStatus" data-i18n="statusLabel">Statut dans le groupe</label>
+        <select id="pStatus">
+          <option value="Mpitory tsotra / Vita Batisa">Mpitory tsotra / Vita Batisa</option>
+          <option value="Mpikarakara fiangonana">Mpikarakara fiangonana</option>
+          <option value="Anti-panahy">Anti-panahy</option>
+        </select>
+        <div class="status-history" id="statusHistoryView"></div>
+      </div>
+      <div class="field">
+        <label data-i18n="tasksLabel">Tâches</label>
+        <div class="person-flags">
+          <label><input type="checkbox" id="pCanBal" checked> <span data-i18n="capBaladeurs">Baladeurs</span></label>
+          <label><input type="checkbox" id="pCanPrin" checked> <span data-i18n="capPrincipal">Principal</span></label>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+        <button type="button" class="btn" id="personCancelBtn" data-i18n="cancelBtn">Annuler</button>
+        <button type="submit" class="btn btn-primary" id="personSaveBtn" data-i18n="saveBtn">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODALE PAUSE -->
+<div class="overlay" id="pauseOverlay">
+  <div class="modal">
+    <button class="close-x" id="pauseClose">✕</button>
+    <h3 id="pauseTitle">Mettre en pause</h3>
+    <div class="field"><label for="pauseReason" data-i18n="reasonLabel">Raison (optionnel)</label><input type="text" id="pauseReason" placeholder="ex. Absence prolongée"></div>
+    <button class="btn btn-primary" id="pauseConfirm" data-i18n="confirmBtn">Confirmer</button>
+  </div>
+</div>
+
+<!-- MODALE INDISPONIBILITÉ -->
+<div class="overlay" id="unavailOverlay">
+  <div class="modal wide">
+    <button class="close-x" id="unavailClose">✕</button>
+    <h3 id="unavailTitle" data-i18n="unavailTitle1">Qui est indisponible ?</h3>
+    <div id="unavailStep1"></div>
+    <div id="unavailStep2" style="display:none;">
+      <p style="font-size:12.5px;color:var(--ink-soft);margin:0 0 6px;" data-i18n="unavailPickReplacement">Choisis la personne qui remplace :</p>
+      <div class="avatar-scroll" id="avatarScroll"></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+        <button type="button" class="btn" id="unavailBack" data-i18n="backBtn">Retour</button>
+        <button type="button" class="btn btn-primary" id="unavailConfirm" data-i18n="confirmBtn">Confirmer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE LISTE DES COMPTES -->
+<div class="overlay" id="accountsOverlay">
+  <div class="modal wide">
+    <button class="close-x" id="accountsClose">✕</button>
+    <h3 data-i18n="menuViewAccounts">Voir les comptes</h3>
+    <div id="accountsList"></div>
+  </div>
+</div>
+
+<!-- MODALE ÉDITION PROFIL -->
+<div class="overlay" id="acctEditOverlay">
+  <div class="modal">
+    <button type="button" class="close-x" id="editAcctClose">✕</button>
+    <h3 data-i18n="menuEditSelf">Modifier mon profil</h3>
+    <div class="avatar-picker">
+      <div class="avatar-preview" id="editAvatarPreview"><span id="editAvatarPreviewEmpty" data-i18n="noPhoto">Aucune<br>photo</span></div>
+      <div class="avatar-actions">
+        <label class="btn file-btn" for="editPhotoFile" data-i18n="choosePhoto">Choisir une photo</label>
+        <input type="file" id="editPhotoFile" accept="image/*" style="display:none;">
+        <button type="button" class="btn btn-small btn-danger" id="editRemovePhotoBtn" style="display:none;" data-i18n="removePhoto">Retirer</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="field"><label data-i18n="firstNameLabel">Prénom</label><input type="text" id="editAcctFirstName"></div>
+      <div class="field"><label data-i18n="lastNameLabel">Nom</label><input type="text" id="editAcctLastName"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+      <button type="button" class="btn" id="editAcctCancel" data-i18n="cancelBtn">Annuler</button>
+      <button type="button" class="btn btn-primary" id="editAcctSave" data-i18n="saveBtn">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE MOT DE PASSE -->
+<div class="overlay" id="acctPwOverlay">
+  <div class="modal">
+    <button class="close-x" id="acctPwClose">✕</button>
+    <h3 data-i18n="menuChangePassword">Changer mon mot de passe</h3>
+    <div class="field"><label data-i18n="newPasswordLabel">Nouveau mot de passe</label><input type="password" id="newAcctPw"></div>
+    <div class="field"><label data-i18n="passwordConfirmLabel">Confirme le mot de passe</label><input type="password" id="newAcctPwConfirm"></div>
+    <p class="login-error" id="acctPwError"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+      <button type="button" class="btn" id="acctPwCancel" data-i18n="cancelBtn">Annuler</button>
+      <button type="button" class="btn btn-primary" id="acctPwSave" data-i18n="saveBtn">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE SUPPRESSION DE COMPTE -->
+<div class="overlay" id="deleteAcctOverlay">
+  <div class="modal">
+    <button type="button" class="close-x" id="deleteAcctClose">✕</button>
+    <h3 data-i18n="deleteAccountTitle">Supprimer mon compte</h3>
+    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 14px;" data-i18n="deleteAccountWarn">Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.</p>
+    <div class="field"><label id="deleteAcctLabel" for="deleteAcctInput"></label><input type="text" id="deleteAcctInput" autocomplete="off"></div>
+    <p class="login-error" id="deleteAcctError"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+      <button type="button" class="btn" id="deleteAcctCancel" data-i18n="cancelBtn">Annuler</button>
+      <button type="button" class="btn btn-danger" id="deleteAcctConfirm" data-i18n="deleteAccountBtn">Supprimer définitivement</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE AGRANDIE D'UNE RÉUNION -->
+<div class="meeting-expand-backdrop" id="meetingExpandBackdrop" role="dialog" aria-modal="true">
+  <div class="meeting-expand-card" id="meetingExpandCard"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  // =========================================================================
+  // CONFIGURATION SUPABASE — REMPLACE CES DEUX VALEURS PAR LES TIENNES
+  // =========================================================================
+  var SUPABASE_URL = 'https://nkknemgijsswfztnidhx.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_ZQ4PgN3r7ye2-zXEwZA9ZQ_aUDAqL-Z';
+
+  var isConfigured = SUPABASE_URL.indexOf('VOTRE-PROJET') === -1 && SUPABASE_ANON_KEY.indexOf('VOTRE-CLE') === -1;
+  if(!isConfigured){
+    document.getElementById('supabaseConfigWarning').style.display = 'block';
+  }
+  var sb = (isConfigured && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  if(isConfigured && !window.supabase){
+    var warnEl = document.getElementById('supabaseConfigWarning');
+    warnEl.innerHTML = '<strong>Bibliothèque Supabase non chargée :</strong> vérifie ta connexion internet puis recharge la page.';
+    warnEl.style.display = 'block';
+  }
+  // Session expirée / déconnexion depuis un autre onglet
+  if(sb){
+    sb.auth.onAuthStateChange(function(event){
+      if(event === 'SIGNED_OUT' && currentUser){ resetToLogin(); }
+    });
+  }
+
+  // État global en mémoire (synchronisé avec Supabase)
+  var currentUser = null;
+  var currentProfile = null;
+  var profiles = [];
+  var people = [];
+  var assignments = [];
+  var debts = [];
+  var activityLogs = [];
+  var config = { weekdayOverrides:{}, manualSkips:[], recurringSkips:[], pairOverrides:[] };
+
+  var loaded = false;
+  var pauseTargetId = null;
+  var currentLang = localStorage.getItem('registre_lang') || 'fr';
+  var isAdmin = false;
+  var selectedMeetingDates = new Set();
+  var substFilterPersonId = null;
+  var unavailContext = { dateStr:null, chosen:null, replacementId:null };
+
+  var I18N = {
+    fr: {
+      eyebrow:'REGISTRE', appTitle:'Registre des rotations',
+      appSubtitle:"Répartition équitable des tâches de service entre la réunion de semaine et celle du dimanche.",
+      greetingPrefix:'Bonjour', firstNameLabel:'Prénom', lastNameLabel:'Nom', meetingsSectionTitle:'Réunions à venir',
+      tabReunions:'Réunions', tabPersonnes:'Personnes', tabEquite:'Équité', tabSubstitutions:'Substitutions', tabParametres:'Semaines sans réunion', tabActivites:'Activités',
+      btnSelectGenerated:'Sélectionner les réunions générées', btnClearSelection:'Désélectionner', btnExportPdf:'Exporter en PDF',
+      btnNewPerson:'＋ Nouvelle personne', btnResetTours:'Réinitialiser les tours', btnResetSubs:'Réinitialiser les substitutions',
+      generateBtn:'Générer les assignations', undoBtn:'Annuler cette génération', unavailBtn:'Indisponibilité',
+      noMeeting:'Pas de réunion', assignedBadge:'Assigné', pendingBadge:'À générer',
+      meetingMidweek:'Réunion de semaine', meetingWeekend:'Réunion du dimanche',
+      colPerson:'Personne', colBaladeurs:'Baladeurs', colLast:'Dernier tour', colPrincipal:'Principal', colStatus:'Statut',
+      emptyPersons:'Aucune personne enregistrée', emptyPersonsHint:'Ajoute la première personne ci-dessus pour démarrer le registre.',
+      emptyEquite:'Rien à afficher', emptyEquiteHint:"Ajoute des personnes dans l'onglet Personnes.",
+      choosePhoto:'Choisir une photo', removePhoto:'Retirer', nameLabel:'Nom', emailLabel:'Adresse e-mail', statusLabel:'Statut dans le groupe',
+      tasksLabel:'Tâches', capBaladeurs:'Baladeurs', capPrincipal:'Principal', cancelBtn:'Annuler', saveBtn:'Enregistrer', confirmBtn:'Confirmer', backBtn:'Retour',
+      reasonLabel:'Raison (optionnel)', editBtn:'Modifier', pauseBtn:'Mettre en pause', reactivateBtn:'Réactiver', deleteBtn:'Supprimer',
+      wasReplacedLink:'A été remplacé', replacedSomeoneLink:'A remplacé quelqu’un',
+      substDate:'Date', substTask:'Tâche', substReplaced:'A été remplacé', substReplacer:'A remplacé', substStatus:'Statut', substResolved:'Réglé', substPending:'En attente',
+      substResolveBtn:'Marquer réglé', substReopenBtn:'Rouvrir', emptySubst:'Aucune substitution enregistrée', filterShowingFor:'Filtré pour', clearFilter:'Voir tout',
+      ovDayLabel:'Jour ce mois-là', appliesLabel:'Concerne',
+      appliesBoth:'Les deux réunions', appliesMidweek:'Réunion de semaine seulement', appliesWeekend:'Réunion du dimanche seulement', addBtn:'Ajouter',
+      recNthLabel:'Occurrence du mois', pairOvCountLabel:'Nombre de paires',
+      excSectionTitle:'Ajouter une exception', excTypeLabel:'Type', excTypeSkip:'Semaine sans réunion', excTypeWeekday:'Jour différent cette semaine-là', excTypePairs:'Nombre de paires différent',
+      excScopeLabel:'Portée', excScopeOnce:'Une semaine précise', excScopeRecurring:'Règle récurrente (chaque mois)', excDateLabel:'Une date de la semaine concernée',
+      emptyExceptions:'Aucune exception ajoutée pour l’instant.', excKindSkip:'Sans réunion', excKindWeekday:'Jour changé', excKindPairs:'Paires',
+      unavailTitle1:'Qui est indisponible ?', unavailPickReplacement:'Choisis la personne qui remplace :',
+      adminRequired:'Action réservée aux administrateurs.',
+      loginSubtitle:'Connecte-toi avec ton compte Supabase pour accéder au registre.',
+      passwordLabel:'Mot de passe', newPasswordLabel:'Nouveau mot de passe', passwordConfirmLabel:'Confirme le mot de passe',
+      loginBtnCreate:'Créer le compte', loginBtnEnter:'Se connecter', logoutBtn:'Déconnexion',
+      loginErrMismatch:'Les mots de passe ne correspondent pas.', loginErrShort:'6 caractères minimum.',
+      menuViewAccounts:'Voir les comptes', menuEditSelf:'Modifier mon profil',
+      menuChangePassword:'Changer mon mot de passe',
+      noPhoto:'Aucune photo', roleBadgeAdmin:'Administrateur', roleBadgeUser:'Utilisateur',
+      promoteBtn:'Désigner admin', demoteBtn:'Rétrograder utilisateur', editBtnShort:'Modifier',
+      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
+    },
+    en: {
+      eyebrow:'REGISTRY', appTitle:'Rotation Register',
+      appSubtitle:'Fair distribution of duty tasks between the midweek meeting and the Sunday meeting.',
+      greetingPrefix:'Hello', firstNameLabel:'First name', lastNameLabel:'Last name', meetingsSectionTitle:'Upcoming meetings',
+      tabReunions:'Meetings', tabPersonnes:'People', tabEquite:'Fairness', tabSubstitutions:'Substitutions', tabParametres:'Weeks without meeting', tabActivites:'Activity log',
+      btnSelectGenerated:'Select generated meetings', btnClearSelection:'Clear selection', btnExportPdf:'Export as PDF',
+      btnNewPerson:'＋ New person', btnResetTours:'Reset turn counts', btnResetSubs:'Reset substitutions',
+      generateBtn:'Generate assignments', undoBtn:'Undo this generation', unavailBtn:'Unavailability',
+      noMeeting:'No meeting', assignedBadge:'Assigned', pendingBadge:'To generate',
+      meetingMidweek:'Midweek meeting', meetingWeekend:'Sunday meeting',
+      colPerson:'Person', colBaladeurs:'Mics (pairs)', colLast:'Last turn', colPrincipal:'Main mic', colStatus:'Status',
+      emptyPersons:'No one registered yet', emptyPersonsHint:'Add the first person above to start the register.',
+      emptyEquite:'Nothing to show', emptyEquiteHint:'Add people in the People tab.',
+      choosePhoto:'Choose a photo', removePhoto:'Remove', nameLabel:'Name', emailLabel:'Email address', statusLabel:'Status in the group',
+      tasksLabel:'Tasks', capBaladeurs:'Wireless mics', capPrincipal:'Main mic', cancelBtn:'Cancel', saveBtn:'Save', confirmBtn:'Confirm', backBtn:'Back',
+      reasonLabel:'Reason (optional)', editBtn:'Edit', pauseBtn:'Pause', reactivateBtn:'Reactivate', deleteBtn:'Delete',
+      wasReplacedLink:'Was replaced', replacedSomeoneLink:'Replaced someone',
+      substDate:'Date', substTask:'Task', substReplaced:'Was replaced', substReplacer:'Replaced by', substStatus:'Status', substResolved:'Settled', substPending:'Pending',
+      substResolveBtn:'Mark settled', substReopenBtn:'Reopen', emptySubst:'No substitutions recorded', filterShowingFor:'Filtered for', clearFilter:'Show all',
+      ovDayLabel:'Day that week', appliesLabel:'Applies to',
+      appliesBoth:'Both meetings', appliesMidweek:'Midweek meeting only', appliesWeekend:'Sunday meeting only', addBtn:'Add',
+      recNthLabel:'Occurrence of the month', pairOvCountLabel:'Number of pairs',
+      excSectionTitle:'Add an exception', excTypeLabel:'Type', excTypeSkip:'Week without meeting', excTypeWeekday:'Different day that week', excTypePairs:'Different number of pairs',
+      excScopeLabel:'Scope', excScopeOnce:'A specific week', excScopeRecurring:'Recurring rule (every month)', excDateLabel:'A date in the affected week',
+      emptyExceptions:'No exception added yet.', excKindSkip:'No meeting', excKindWeekday:'Day changed', excKindPairs:'Pairs',
+      unavailTitle1:'Who is unavailable?', unavailPickReplacement:'Pick who is replacing them:',
+      adminRequired:'Administrator privileges required.',
+      loginSubtitle:'Log in with your Supabase account to access the register.',
+      passwordLabel:'Password', newPasswordLabel:'New password', passwordConfirmLabel:'Confirm password',
+      loginBtnCreate:'Create account', loginBtnEnter:'Log in', logoutBtn:'Log out',
+      loginErrMismatch:'Passwords do not match.', loginErrShort:'6 characters minimum.',
+      menuViewAccounts:'View accounts', menuEditSelf:'Edit my profile',
+      menuChangePassword:'Change my password',
+      noPhoto:'No photo', roleBadgeAdmin:'Administrator', roleBadgeUser:'User',
+      promoteBtn:'Promote to admin', demoteBtn:'Demote to user', editBtnShort:'Edit',
+      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
+    },
+    mg: {
+      eyebrow:'BOKY', appTitle:'Bokin’ny Fizarana Anjara',
+      appSubtitle:'Fizarana ara-drariny ny adidy amin’ny fivoriana anivon’ny herinandro sy ny fivoriana amin’ny alahady.',
+      greetingPrefix:'Miarahaba', firstNameLabel:'Fanampin’anarana', lastNameLabel:'Anarana', meetingsSectionTitle:'Fivoriana manaraka',
+      tabReunions:'Fivoriana', tabPersonnes:'Olona', tabEquite:'Fahamarinana', tabSubstitutions:'Fisoloana', tabParametres:'Herinandro tsy misy fivoriana', tabActivites:'Hetsika',
+      btnSelectGenerated:'Safidio ny fivoriana efa voatokana', btnClearSelection:'Esory ny safidy', btnExportPdf:'Avoahy ho PDF',
+      btnNewPerson:'＋ Olona vaovao', btnResetTours:'Averivery ny isan’ny anjara', btnResetSubs:'Averivery ny fisoloana',
+      generateBtn:'Tokano ny anjara', undoBtn:'Foano ity fitokanana ity', unavailBtn:'Tsy fahazoana manatanteraka',
+      noMeeting:'Tsy misy fivoriana', assignedBadge:'Voatokana', pendingBadge:'Mbola hotokanana',
+      meetingMidweek:'Fivoriana anivon’ny herinandro', meetingWeekend:'Fivoriana amin’ny alahady',
+      colPerson:'Olona', colBaladeurs:'Baladeurs', colLast:'Anjara farany', colPrincipal:'Sehatra', colStatus:'Sata',
+      emptyPersons:'Tsy mbola misy olona voasoratra', emptyPersonsHint:'Ampio ny olona voalohany etsy ambony mba hanombohana.',
+      emptyEquite:'Tsy misy aseho', emptyEquiteHint:'Ampio olona ao amin’ny fizarana Olona.',
+      choosePhoto:'Misafidiana sary', removePhoto:'Esory', nameLabel:'Anarana', emailLabel:'Adiresy mailaka', statusLabel:'Sata ao amin’ny vondrona',
+      tasksLabel:'Adidy', capBaladeurs:'Baladeurs', capPrincipal:'Sehatra', cancelBtn:'Aoka', saveBtn:'Tehirizo', confirmBtn:'Ekeo', backBtn:'Miverina',
+      reasonLabel:'Antony (tsy voatery)', editBtn:'Ovay', pauseBtn:'Ajanony vonjimaika', reactivateBtn:'Averina', deleteBtn:'Fafao',
+      wasReplacedLink:'Nosoloina', replacedSomeoneLink:'Nisolo olona',
+      substDate:'Daty', substTask:'Adidy', substReplaced:'Nosoloina', substReplacer:'Nisolo', substStatus:'Sata', substResolved:'Vita', substPending:'Mbola miandry',
+      substResolveBtn:'Marihina ho vita', substReopenBtn:'Hisokatra indray', emptySubst:'Tsy misy fisoloana voarakitra', filterShowingFor:'Voasivana ho an’i', clearFilter:'Asehoy daholo',
+      ovDayLabel:'Andro amin’io herinandro io', appliesLabel:'Mikasika',
+      appliesBoth:'Ny fivoriana roa', appliesMidweek:'Ny fivoriana anivon’ny herinandro ihany', appliesWeekend:'Ny fivoriana alahady ihany', addBtn:'Ampio',
+      recNthLabel:'Fanintelony amin’ny volana', pairOvCountLabel:'Isan’ny tsangan’olona',
+      excSectionTitle:'Ampio ny fanavahana', excTypeLabel:'Karazana', excTypeSkip:'Herinandro tsy misy fivoriana', excTypeWeekday:'Andro hafa amin’io herinandro io', excTypePairs:'Isa hafa amin’ny tsangan’olona',
+      excScopeLabel:'Sakana', excScopeOnce:'Herinandro voafaritra', excScopeRecurring:'Fitsipika miverimberina (isam-bolana)', excDateLabel:'Daty iray amin’ny herinandro voakasika',
+      emptyExceptions:'Mbola tsy misy fanavahana voarakitra.', excKindSkip:'Tsy misy fivoriana', excKindWeekday:'Andro novaina', excKindPairs:'Tsangan’olona',
+      unavailTitle1:'Iza no tsy afaka manatanteraka?', unavailPickReplacement:'Safidio ny olona misolo azy:',
+      adminRequired:'Admin ihany no afaka manao izany.',
+      loginSubtitle:'Midira amin’ny kaontinao Supabase mba hidirana amin’ny boky.',
+      passwordLabel:'Teny miafina', newPasswordLabel:'Teny miafina vaovao', passwordConfirmLabel:'Avereno ny teny miafina',
+      loginBtnCreate:'Mamorona kaonty', loginBtnEnter:'Miditra', logoutBtn:'Mivoaka',
+      loginErrMismatch:'Tsy mitovy ny teny miafina.', loginErrShort:'6 tarehintsoratra farafahakeliny.',
+      menuViewAccounts:'Jereo ny kaonty', menuEditSelf:'Ovay ny mombamomba ahy',
+      menuChangePassword:'Ovay ny teny miafina',
+      noPhoto:'Tsy misy sary', roleBadgeAdmin:'Admin', roleBadgeUser:'Mpampiasa',
+      promoteBtn:'Anondroy ho admin', demoteBtn:'Avereno ho mpampiasa', editBtnShort:'Ovay',
+      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
+    }
+  };
+  function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
+
+  var weekdayNameToOffset = { lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4 };
+  var frWeekdayNames = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var frMonthNames = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var mgWeekdayNames = ['ALAHADY','ALATSINAINY','TALATA','ALAROBIA','ALAKAMISY','ZOMA','SABOTSY'];
+  var mgMonthNames = ['JANOARY','FEBROARY','MARTSA','APRILY','MEY','JONA','JOLAY','AOGOSITRA','SEPTAMBRA','OKTOBRA','NOVAMBRA','DESAMBRA'];
+  function mgDateLabel(d){ return mgWeekdayNames[d.getDay()] + ' ' + d.getDate() + ' ' + mgMonthNames[d.getMonth()] + ' ' + d.getFullYear(); }
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function isoDateStr(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function addDays(d, n){ var r = new Date(d); r.setDate(r.getDate()+n); return r; }
+  function getMonday(d){ var day = d.getDay(); var diff = (day===0?-6:1-day); var m = new Date(d); m.setDate(d.getDate()+diff); m.setHours(0,0,0,0); return m; }
+  function weekKeyOf(d){ return isoDateStr(getMonday(d)); }
+  function frDate(d){ return frWeekdayNames[d.getDay()] + ' ' + d.getDate() + ' ' + frMonthNames[d.getMonth()]; }
+  function todayStr(){ return isoDateStr(new Date()); }
+
+  function showToast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function(){ el.classList.remove('show'); }, 2800);
+  }
+  function escapeHtml(str){ var d = document.createElement('div'); d.textContent = str || ''; return d.innerHTML; }
+  function safeCssUrl(url){
+    if(!url) return '';
+    var encoded = encodeURI(url).replace(/'/g, "%27");
+    return encoded.replace(/"/g, "%22");
+  }
+  function renderSmallAvatar(personId, fallbackName){
+    var p = people.find(function(pp){ return pp.id === personId; });
+    var displayName = (p && p.name) || fallbackName || '—';
+    var url = p && p.photo ? safeCssUrl(p.photo) : '';
+    if(url){
+      return '<span class="avatar avatar-sm" style="background-image:url(\'' + url + '\');"></span>';
+    }
+    return '<span class="avatar avatar-sm">' + escapeHtml(displayName.charAt(0).toUpperCase()) + '</span>';
+  }
+
+  // =========================================================================
+  // JOURNAL D'ACTIVITÉS SUPABASE
+  // =========================================================================
+  // =========================================================================
+  // COMPTES RÉCENTS (e-mail, nom et photo seulement — jamais le mot de passe)
+  // =========================================================================
+  var KNOWN_KEY = 'registre_known_accounts';
+  function loadKnown(){
+    try{ var a = JSON.parse(localStorage.getItem(KNOWN_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function saveKnown(list){ try{ localStorage.setItem(KNOWN_KEY, JSON.stringify(list.slice(0, 5))); }catch(e){} }
+  function rememberAccount(email, name, avatar){
+    if(!email) return;
+    var em = String(email).trim().toLowerCase();
+    var list = loadKnown();
+    var prev = list.find(function(x){ return x.email === em; });
+    list = list.filter(function(x){ return x.email !== em; });
+    list.unshift({
+      email: em,
+      name: name || (prev && prev.name) || '',
+      avatar: avatar !== undefined ? (avatar || '') : ((prev && prev.avatar) || '')
+    });
+    saveKnown(list);
+  }
+  function forgetAccount(email){
+    var em = String(email || '').trim().toLowerCase();
+    saveKnown(loadKnown().filter(function(x){ return x.email !== em; }));
+    renderKnownAccounts();
+  }
+  function renderKnownAccounts(){
+    var box = document.getElementById('knownAccounts');
+    if(!box) return;
+    var list = loadKnown();
+    if(!list.length){ box.style.display = 'none'; box.innerHTML = ''; return; }
+    box.style.display = '';
+    box.innerHTML = '<p class="known-title">' + t('knownAccountsTitle') + '</p>' + list.map(function(a, i){
+      var label = a.name || a.email;
+      var url = safeCssUrl(a.avatar);
+      var av = url
+        ? '<span class="avatar avatar-sm" style="background-image:url(\'' + url + '\');"></span>'
+        : '<span class="avatar avatar-sm">' + escapeHtml((label || '?').charAt(0).toUpperCase()) + '</span>';
+      return '<div class="known-chip" data-i="' + i + '">' + av +
+        '<span class="known-main"><strong>' + escapeHtml(label) + '</strong><small>' + escapeHtml(a.email) + '</small></span>' +
+        '<button type="button" class="known-forget" data-i="' + i + '" title="' + escapeHtml(t('forgetAccount')) + '" aria-label="' + escapeHtml(t('forgetAccount')) + '">✕</button></div>';
+    }).join('');
+    var emailInput = document.getElementById('signInEmail');
+    if(emailInput && !emailInput.value){ emailInput.value = list[0].email; }
+  }
+  document.getElementById('knownAccounts').addEventListener('click', function(e){
+    var list = loadKnown();
+    var forget = e.target.closest('.known-forget');
+    if(forget){
+      e.stopPropagation();
+      var acc = list[Number(forget.getAttribute('data-i'))];
+      if(acc){
+        var emailInput = document.getElementById('signInEmail');
+        if(emailInput.value.trim().toLowerCase() === acc.email){ emailInput.value = ''; }
+        forgetAccount(acc.email);
+      }
+      return;
+    }
+    var chip = e.target.closest('.known-chip');
+    if(chip){
+      var a = list[Number(chip.getAttribute('data-i'))];
+      if(a){
+        document.getElementById('signInEmail').value = a.email;
+        document.getElementById('signInPassword').focus();
+      }
+    }
+  });
+
+  function dbFail(res){
+    if(res && res.error){
+      console.error('Supabase error:', res.error);
+      showToast('Erreur : ' + (res.error.message || 'opération impossible'));
+      return true;
+    }
+    return false;
+  }
+  async function logActivity(action, entityType, entityId, summary, metadata){
+    if(!sb || !currentUser) return;
+    try{
+      var actorName = (currentProfile && currentProfile.display_name) || currentUser.email || 'Utilisateur';
+      var r = await sb.from('activity_logs').insert({
+        actor_id: currentUser.id,
+        actor_name: actorName,
+        action: action,
+        entity_type: entityType,
+        entity_id: entityId ? String(entityId) : null,
+        summary: summary,
+        metadata: metadata || {}
+      });
+      if(r && r.error){ console.warn('Journal non enregistré:', r.error); showToast('Journal : ' + r.error.message); }
+    }catch(err){ console.warn('Journal non enregistré:', err); showToast('Journal : ' + (err && err.message ? err.message : 'erreur')); }
+  }
+
+  // =========================================================================
+  // CHARGEMENT DES DONNÉES DEPUIS SUPABASE
+  // =========================================================================
+  async function syncFromSupabase(){
+    if(!sb || !currentUser) return;
+
+    var [profRes, pplRes, assRes, debtRes, cfgRes, logRes] = await Promise.all([
+      sb.from('profiles').select('*').order('created_at', { ascending: true }),
+      sb.from('people').select('*').order('full_name', { ascending: true }),
+      sb.from('assignments').select('*').order('meeting_date', { ascending: true }),
+      sb.from('debts').select('*').order('created_date', { ascending: false }),
+      sb.from('meetings_config').select('*').order('created_at', { ascending: true }),
+      sb.from('activity_logs').select('*').order('created_at', { ascending: false }).limit(150)
+    ]);
+
+    var firstErr = profRes.error || pplRes.error || assRes.error || debtRes.error || cfgRes.error || logRes.error;
+    if(firstErr){
+      console.error('Supabase sync error:', firstErr);
+      throw firstErr;
+    }
+
+    if(profRes.data){
+      profiles = profRes.data;
+      currentProfile = profiles.find(function(p){ return p.id === currentUser.id; }) || null;
+      isAdmin = !!(currentProfile && currentProfile.role === 'admin');
+      if(currentProfile && currentUser.email){ rememberAccount(currentUser.email, currentProfile.display_name, currentProfile.avatar_url); }
+    }
+
+    people = (pplRes.data || []).map(function(r){
+      return {
+        id: r.id,
+        name: r.full_name,
+        photo: r.photo_url || '',
+        status: r.group_status || 'Mpitory tsotra / Vita Batisa',
+        statusHistory: r.status_history || [],
+        canBaladeurs: !!r.can_baladeurs,
+        canPrincipal: !!r.can_principal,
+        paused: !!r.paused,
+        pauseReason: r.pause_reason || '',
+        baladeursDates: r.baladeurs_dates || [],
+        principalDates: r.principal_dates || []
+      };
+    });
+
+    assignments = (assRes.data || []).map(function(r){
+      return {
+        id: r.id,
+        date: r.meeting_date,
+        meetingType: r.meeting_type,
+        taskType: r.task_type,
+        slotOwners: r.slot_owners || [],
+        performedBy: r.performed_by || [],
+        substituted: r.substituted || [],
+        debtCreatedIds: r.debt_created_ids || [],
+        debtFulfilledIds: r.debt_fulfilled_ids || []
+      };
+    });
+
+    debts = (debtRes.data || []).map(function(r){
+      return {
+        id: r.id,
+        debtorId: r.debtor_id,
+        creditorId: r.creditor_id,
+        taskType: r.task_type,
+        createdDate: r.created_date,
+        resolved: !!r.resolved,
+        resolvedDate: r.resolved_date || null
+      };
+    });
+
+    config = { weekdayOverrides:{}, manualSkips:[], recurringSkips:[], pairOverrides:[] };
+    (cfgRes.data || []).forEach(function(r){
+      if(r.kind === 'weekday' && r.week_key){
+        config.weekdayOverrides[r.week_key] = { id: r.id, day: r.weekday_name };
+      } else if(r.kind === 'skip_once'){
+        config.manualSkips.push({ id: r.id, weekKey: r.week_key, appliesTo: r.applies_to, label: r.label || '' });
+      } else if(r.kind === 'skip_recurring'){
+        config.recurringSkips.push({ id: r.id, appliesTo: r.applies_to, nth: r.nth_occurrence, label: r.label || '' });
+      } else if(r.kind === 'pairs'){
+        config.pairOverrides.push({ id: r.id, weekKey: r.week_key, appliesTo: r.applies_to, pairs: r.pairs_count, label: r.label || '' });
+      }
+    });
+
+    activityLogs = logRes.data || [];
+    loaded = true;
+    applyStaticI18n();
+  }
+
+  // =========================================================================
+  // AUTHENTIFICATION SUPABASE
+  // =========================================================================
+  document.getElementById('tabSignIn').addEventListener('click', function(){
+    this.classList.add('active');
+    document.getElementById('tabSignUp').classList.remove('active');
+    document.getElementById('signInForm').style.display = '';
+    document.getElementById('signUpForm').style.display = 'none';
+  });
+  document.getElementById('tabSignUp').addEventListener('click', function(){
+    this.classList.add('active');
+    document.getElementById('tabSignIn').classList.remove('active');
+    document.getElementById('signUpForm').style.display = '';
+    document.getElementById('signInForm').style.display = 'none';
+  });
+
+  document.getElementById('signInForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    if(!sb){ showToast('Configure Supabase'); return; }
+    var email = document.getElementById('signInEmail').value.trim();
+    var password = document.getElementById('signInPassword').value;
+    var errEl = document.getElementById('signInError');
+    errEl.textContent = '';
+    var btn = document.getElementById('signInSubmitBtn');
+    btn.disabled = true;
+
+    var res;
+    try{ res = await sb.auth.signInWithPassword({ email: email, password: password }); }
+    catch(err){ res = { error: err }; }
+    btn.disabled = false;
+    if(res.error){
+      errEl.textContent = res.error.message || String(res.error);
+      return;
+    }
+    currentUser = res.data.user;
+    rememberAccount(email);
+    await enterApp(true);
+  });
+
+  document.getElementById('signUpForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    if(!sb){ showToast('Configure Supabase'); return; }
+    var firstName = document.getElementById('signUpFirstName').value.trim();
+    var lastName = document.getElementById('signUpLastName').value.trim();
+    var name = (lastName + ' ' + firstName).trim();
+    var email = document.getElementById('signUpEmail').value.trim();
+    var pw = document.getElementById('signUpPassword').value;
+    var pwc = document.getElementById('signUpPasswordConfirm').value;
+    var errEl = document.getElementById('signUpError');
+    errEl.textContent = '';
+
+    if(!firstName || !lastName){ return; }
+    if(pw.length < 6){ errEl.textContent = t('loginErrShort'); return; }
+    if(pw !== pwc){ errEl.textContent = t('loginErrMismatch'); return; }
+
+    var btn = document.getElementById('signUpSubmitBtn');
+    btn.disabled = true;
+    var res;
+    try{
+      res = await sb.auth.signUp({
+        email: email,
+        password: pw,
+        options: { data: { display_name: name, first_name: firstName, last_name: lastName } }
+      });
+    }catch(err){ res = { error: err }; }
+    btn.disabled = false;
+    if(res.error){
+      errEl.textContent = res.error.message || String(res.error);
+      return;
+    }
+    if(res.data.session){
+      currentUser = res.data.user;
+      rememberAccount(email, name);
+      await enterApp(true);
+    } else {
+      showToast('Vérifie ta boîte e-mail pour confirmer ton compte.');
+    }
+  });
+
+  function resetToLogin(){
+    currentUser = null; currentProfile = null; isAdmin = false; loaded = false;
+    profiles = []; people = []; assignments = []; debts = []; activityLogs = [];
+    config = { weekdayOverrides:{}, manualSkips:[], recurringSkips:[], pairOverrides:[] };
+    selectedMeetingDates.clear();
+    substFilterPersonId = null;
+    ['signInPassword','signUpPassword','signUpPasswordConfirm'].forEach(function(id){ document.getElementById(id).value = ''; });
+    closeExpandedMeeting();
+    document.querySelectorAll('.overlay.open').forEach(function(o){ o.classList.remove('open'); });
+    document.getElementById('appRoot').style.display = 'none';
+    document.getElementById('pendingScreen').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+    renderKnownAccounts();
+  }
+
+  document.getElementById('pendingRecheckBtn').addEventListener('click', async function(){
+    var btn = this;
+    btn.disabled = true;
+    try{
+      await enterApp(false);
+      if(document.getElementById('pendingScreen').style.display !== 'none'){ showToast(t('stillPending')); }
+    }finally{ btn.disabled = false; }
+  });
+  document.getElementById('pendingLogoutBtn').addEventListener('click', async function(){
+    try{ await sb.auth.signOut(); }catch(e){}
+    resetToLogin();
+  });
+
+  // Retourne 'approved', 'pending' ou 'rejected'. Si la colonne status n'existe pas encore, on considère le compte validé.
+  async function checkApproval(){
+    var res = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+    if(res.error) throw res.error;
+    if(!res.data) return 'pending';
+    var st = res.data.status;
+    return (st === undefined || st === null) ? 'approved' : st;
+  }
+
+  function showPendingScreen(status){
+    document.getElementById('appRoot').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('pendingText').style.display = status === 'rejected' ? 'none' : '';
+    document.getElementById('rejectedText').style.display = status === 'rejected' ? '' : 'none';
+    document.getElementById('pendingScreen').style.display = 'flex';
+    applyStaticI18n();
+  }
+
+  function pendingAccountsCount(){
+    return isAdmin ? profiles.filter(function(p){ return p.status === 'pending'; }).length : 0;
+  }
+  function updatePendingBadge(){
+    var el = document.getElementById('pendingCountBadge');
+    if(!el) return;
+    var n = pendingAccountsCount();
+    el.style.display = n ? 'inline-block' : 'none';
+    el.textContent = n;
+  }
+
+  async function enterApp(logLogin){
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('pendingScreen').style.display = 'none';
+    document.getElementById('appRoot').style.display = 'block';
+    try{
+      var gate = await checkApproval();
+      if(gate !== 'approved'){ showPendingScreen(gate); return; }
+      await syncFromSupabase();
+      if(logLogin){
+        await logActivity('AUTH', 'profile', currentUser.id, 'Connexion au registre');
+        await syncFromSupabase();
+      }
+      var undone = await reconcileSkippedAssignments();
+      renderAll();
+      if(undone > 0){ showToast(undone + ' — ' + t('pendingBadge')); }
+      else if(pendingAccountsCount() > 0){ showToast(pendingAccountsCount() + ' ' + t('pendingAccountsToast')); }
+    }catch(err){
+      console.error('enterApp error:', err);
+      showToast('Erreur : ' + (err && err.message ? err.message : 'chargement impossible'));
+      document.getElementById('appRoot').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+  }
+
+  // Restauration de session au rechargement
+  (async function initAuth(){
+    applyStaticI18n();
+    renderKnownAccounts();
+    if(!sb) return;
+    var { data } = await sb.auth.getSession();
+    if(data && data.session && data.session.user){
+      currentUser = data.session.user;
+      await enterApp(false);
+    }
+  })();
+
+  // =========================================================================
+  // LANGUE & PROFIL UTILISATEUR
+  // =========================================================================
+  function applyStaticI18n(){
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function(el){
+      var txt = t(el.getAttribute('data-i18n-title'));
+      el.setAttribute('title', txt);
+      el.setAttribute('aria-label', txt);
+    });
+    document.querySelectorAll('.lang-switch').forEach(function(sw){
+      sw.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang') === currentLang); });
+    });
+    var langCodeEl = document.getElementById('homeLangCode');
+    if(langCodeEl) langCodeEl.textContent = currentLang.toUpperCase();
+    document.querySelectorAll('#homeLangPopover button[data-lang]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === currentLang);
+    });
+
+    if(currentProfile){
+      var pa = document.getElementById('profileAvatar');
+      setAvatarEl(pa, currentProfile.avatar_url, currentProfile.display_name);
+      var metaFirst = (currentUser && currentUser.user_metadata && currentUser.user_metadata.first_name) || '';
+      var parts = (currentProfile.display_name || '').trim().split(/\s+/);
+      var greetingName = metaFirst || (parts.length > 1 ? parts[parts.length - 1] : parts[0]) || currentProfile.display_name || '';
+      var greetEl = document.getElementById('homeGreetingTitle');
+      if(greetEl){
+        greetEl.textContent = t('greetingPrefix') + (greetingName ? ' ' + greetingName : '') + ' !';
+      }
+      var menuIdEl = document.getElementById('profileMenuIdentity');
+      if(menuIdEl){
+        menuIdEl.textContent = currentProfile.display_name + (isAdmin ? ' · Admin' : '');
+      }
+    }
+  }
+
+  function handleLangClick(e){
+    var btn = e.target.closest('button[data-lang]');
+    if(!btn) return;
+    currentLang = btn.getAttribute('data-lang');
+    localStorage.setItem('registre_lang', currentLang);
+    var pop = document.getElementById('homeLangPopover');
+    if(pop) pop.classList.remove('open');
+    applyStaticI18n();
+    renderKnownAccounts();
+    if(loaded && currentUser){ renderAll(); }
+  }
+  document.getElementById('homeLangPopover').addEventListener('click', handleLangClick);
+  document.getElementById('langSwitchLogin').addEventListener('click', handleLangClick);
+  document.getElementById('homeLangBtn').addEventListener('click', function(e){
+    e.stopPropagation();
+    var pop = document.getElementById('homeLangPopover');
+    var willOpen = !pop.classList.contains('open');
+    document.getElementById('profileMenu').classList.remove('open');
+    pop.classList.toggle('open', willOpen);
+    this.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(){
+    var pop = document.getElementById('homeLangPopover');
+    if(pop) pop.classList.remove('open');
+  });
+
+  function requireAdmin(){
+    if(!isAdmin){ showToast(t('adminRequired')); return false; }
+    return true;
+  }
+
+  function setAvatarEl(el, photo, name){
+    var url = safeCssUrl(photo);
+    if(url){ el.style.backgroundImage = "url('" + url + "')"; el.textContent = ''; }
+    else { el.style.backgroundImage = 'none'; el.textContent = (name||'?').charAt(0).toUpperCase(); }
+  }
+
+  // Menu profil
+  document.getElementById('profileBtn').addEventListener('click', function(e){
+    e.stopPropagation();
+    var langPop = document.getElementById('homeLangPopover');
+    if(langPop) langPop.classList.remove('open');
+    document.getElementById('profileMenu').classList.toggle('open');
+  });
+  document.addEventListener('click', function(){ document.getElementById('profileMenu').classList.remove('open'); });
+
+  var editSelfPhotoData = '';
+  document.getElementById('profileMenu').addEventListener('click', async function(e){
+    var btn = e.target.closest('button[data-action]');
+    if(!btn) return;
+    var action = btn.getAttribute('data-action');
+    document.getElementById('profileMenu').classList.remove('open');
+
+    if(action === 'logout'){
+      await logActivity('AUTH', 'profile', currentUser.id, 'Déconnexion du registre');
+      await sb.auth.signOut();
+      resetToLogin();
+    } else if(action === 'accounts'){
+      renderAccountsList();
+      document.getElementById('accountsOverlay').classList.add('open');
+    } else if(action === 'editself'){
+      editSelfPhotoData = (currentProfile && currentProfile.avatar_url) || '';
+      var fullName = ((currentProfile && currentProfile.display_name) || '').trim();
+      var metaFirst = (currentUser && currentUser.user_metadata && currentUser.user_metadata.first_name) || '';
+      var metaLast = (currentUser && currentUser.user_metadata && currentUser.user_metadata.last_name) || '';
+      var firstVal = metaFirst;
+      var lastVal = metaLast;
+      if(!firstVal && !lastVal && fullName){
+        var nameParts = fullName.split(/\s+/);
+        if(nameParts.length === 1){
+          firstVal = nameParts[0];
+        } else {
+          lastVal = nameParts[0];
+          firstVal = nameParts.slice(1).join(' ');
+        }
+      }
+      document.getElementById('editAcctFirstName').value = firstVal;
+      document.getElementById('editAcctLastName').value = lastVal;
+      setAvatarPreviewGeneric('editAvatarPreview', 'editAvatarPreviewEmpty', editSelfPhotoData);
+      document.getElementById('acctEditOverlay').classList.add('open');
+    } else if(action === 'deleteaccount'){
+      var adminCount = profiles.filter(function(p){ return p.role === 'admin' && (p.status || 'approved') === 'approved'; }).length;
+      if(isAdmin && adminCount <= 1){ showToast(t('lastAdminWarning')); return; }
+      document.getElementById('deleteAcctLabel').textContent = t('deleteTypePrompt') + ' « ' + t('deleteWord') + ' »';
+      document.getElementById('deleteAcctInput').value = '';
+      document.getElementById('deleteAcctError').textContent = '';
+      document.getElementById('deleteAcctOverlay').classList.add('open');
+    } else if(action === 'password'){
+      document.getElementById('newAcctPw').value = '';
+      document.getElementById('newAcctPwConfirm').value = '';
+      document.getElementById('acctPwError').textContent = '';
+      document.getElementById('acctPwOverlay').classList.add('open');
+    }
+  });
+
+  function accountStatus(a){ return a.status || 'approved'; }
+
+  function renderAccountsList(){
+    var container = document.getElementById('accountsList');
+    var order = { pending:0, rejected:1, approved:2 };
+    var list = profiles.slice().sort(function(x, y){
+      return (order[accountStatus(x)] === undefined ? 2 : order[accountStatus(x)]) - (order[accountStatus(y)] === undefined ? 2 : order[accountStatus(y)]);
+    });
+    container.innerHTML = list.map(function(a){
+      var isSelf = a.id === currentUser.id;
+      var st = accountStatus(a);
+      var safePhotoUrl = safeCssUrl(a.avatar_url);
+      var av = safePhotoUrl
+        ? '<span class="avatar" style="background-image:url(\'' + safePhotoUrl + '\');"></span>'
+        : '<span class="avatar">' + escapeHtml((a.display_name||'?').charAt(0).toUpperCase()) + '</span>';
+      var badge = '';
+      if(st === 'pending'){ badge = ' <span class="status-badge status-tier2">' + t('statusPending') + '</span>'; }
+      else if(st === 'rejected'){ badge = ' <span class="status-badge" style="background:var(--line);color:var(--rust);">' + t('statusRejected') + '</span>'; }
+      var btns = '';
+      if(isAdmin && !isSelf){
+        if(st === 'pending'){
+          btns = '<button class="btn btn-small btn-primary" data-act="approve" data-id="' + a.id + '">' + t('approveBtn') + '</button>' +
+                 '<button class="btn btn-small btn-danger" data-act="reject" data-id="' + a.id + '">' + t('rejectBtn') + '</button>';
+        } else if(st === 'rejected'){
+          btns = '<button class="btn btn-small btn-primary" data-act="approve" data-id="' + a.id + '">' + t('approveBtn') + '</button>';
+        } else {
+          btns = a.role === 'admin'
+            ? '<button class="btn btn-small" data-act="demote" data-id="' + a.id + '">' + t('demoteBtn') + '</button>'
+            : '<button class="btn btn-small" data-act="promote" data-id="' + a.id + '">' + t('promoteBtn') + '</button>';
+        }
+      }
+      return '<div class="account-row"><div class="account-row-main">' + av + '<div><strong>' + escapeHtml(a.display_name) + '</strong>' + (isSelf ? ' (Moi)' : '') + badge + '<div class="person-meta">' + escapeHtml(a.email) + ' · ' + t(a.role==='admin'?'roleBadgeAdmin':'roleBadgeUser') + '</div></div></div><div class="account-row-actions">' + btns + '</div></div>';
+    }).join('');
+
+    var actions = {
+      approve: { patch:{ status:'approved' }, log:'Validation du compte : ' },
+      reject:  { patch:{ status:'rejected' }, log:'Refus du compte : ' },
+      promote: { patch:{ role:'admin' },      log:'Promotion administrateur : ' },
+      demote:  { patch:{ role:'user' },       log:'Rétrogradation utilisateur : ' }
+    };
+    container.querySelectorAll('button[data-act]').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        var id = btn.getAttribute('data-id');
+        var act = actions[btn.getAttribute('data-act')];
+        var target = profiles.find(function(x){ return x.id === id; });
+        if(!act || !target) return;
+        btn.disabled = true;
+        try{
+          var patch = Object.assign({ updated_at: new Date().toISOString() }, act.patch);
+          var res = await sb.from('profiles').update(patch).eq('id', id).select('id');
+          if(dbFail(res)) return;
+          if(!res.data || res.data.length === 0){ showToast('Aucune modification : vérifie les policies RLS de la table profiles.'); return; }
+          await logActivity('ACCOUNT', 'profile', id, act.log + target.display_name);
+          await syncFromSupabase();
+          renderAccountsList();
+          renderActivityLogs();
+          updatePendingBadge();
+          showToast(t('accountUpdated'));
+        }finally{ btn.disabled = false; }
+      });
+    });
+  }
+  document.getElementById('accountsClose').addEventListener('click', function(){ document.getElementById('accountsOverlay').classList.remove('open'); });
+
+  // Upload photo vers Supabase Storage
+  async function uploadAvatarToStorage(file, folder){
+    var resizedDataUrl = await resizeImageFile(file, 400);
+    var blob = await (await fetch(resizedDataUrl)).blob();
+    var filePath = folder + '/' + Date.now() + '_' + Math.random().toString(36).slice(2,7) + '.jpg';
+    var up = await sb.storage.from('avatars').upload(filePath, blob, { contentType: 'image/jpeg', upsert: true });
+    if(up.error) throw up.error;
+    var pub = sb.storage.from('avatars').getPublicUrl(filePath);
+    return pub.data.publicUrl;
+  }
+
+  document.getElementById('editPhotoFile').addEventListener('change', async function(){
+    var file = this.files && this.files[0];
+    if(!file || !file.type.startsWith('image/')) return;
+    try{
+      editSelfPhotoData = await uploadAvatarToStorage(file, 'profiles');
+      setAvatarPreviewGeneric('editAvatarPreview', 'editAvatarPreviewEmpty', editSelfPhotoData);
+    }catch(e){ showToast(e.message); }
+  });
+  document.getElementById('editRemovePhotoBtn').addEventListener('click', function(){
+    editSelfPhotoData = '';
+    setAvatarPreviewGeneric('editAvatarPreview', 'editAvatarPreviewEmpty', '');
+  });
+  document.getElementById('editAcctClose').addEventListener('click', function(){ document.getElementById('acctEditOverlay').classList.remove('open'); });
+  document.getElementById('editAcctCancel').addEventListener('click', function(){ document.getElementById('acctEditOverlay').classList.remove('open'); });
+  document.getElementById('editAcctSave').addEventListener('click', async function(){
+    var firstName = document.getElementById('editAcctFirstName').value.trim();
+    var lastName = document.getElementById('editAcctLastName').value.trim();
+    var name = ((lastName ? lastName + ' ' : '') + firstName).trim();
+    if(!name) return;
+    var res = await sb.from('profiles').update({
+      display_name: name,
+      avatar_url: editSelfPhotoData,
+      updated_at: new Date().toISOString()
+    }).eq('id', currentUser.id);
+    if(res.error){ showToast(res.error.message); return; }
+    await sb.auth.updateUser({ data: { first_name: firstName, last_name: lastName, display_name: name } });
+    if(currentUser){
+      currentUser.user_metadata = Object.assign({}, currentUser.user_metadata, {
+        first_name: firstName,
+        last_name: lastName,
+        display_name: name
+      });
+    }
+    await logActivity('ACCOUNT', 'profile', currentUser.id, 'Mise à jour du profil : ' + name);
+    document.getElementById('acctEditOverlay').classList.remove('open');
+    await syncFromSupabase();
+    renderAll();
+    showToast(t('accountUpdated'));
+  });
+
+  document.getElementById('deleteAcctClose').addEventListener('click', function(){ document.getElementById('deleteAcctOverlay').classList.remove('open'); });
+  document.getElementById('deleteAcctCancel').addEventListener('click', function(){ document.getElementById('deleteAcctOverlay').classList.remove('open'); });
+  document.getElementById('deleteAcctConfirm').addEventListener('click', async function(){
+    var btn = this;
+    var errEl = document.getElementById('deleteAcctError');
+    errEl.textContent = '';
+    if(document.getElementById('deleteAcctInput').value.trim().toUpperCase() !== t('deleteWord').toUpperCase()){
+      errEl.textContent = t('deleteWordMismatch');
+      return;
+    }
+    btn.disabled = true;
+    try{
+      var res = await sb.rpc('delete_own_account');
+      if(res.error){
+        var msg = res.error.message || 'Erreur';
+        errEl.textContent = msg.indexOf('last_admin') !== -1 ? t('lastAdminWarning') : msg;
+        return;
+      }
+      try{ await sb.auth.signOut({ scope: 'local' }); }catch(e){}
+      document.getElementById('deleteAcctOverlay').classList.remove('open');
+      if(currentUser && currentUser.email){ forgetAccount(currentUser.email); }
+      resetToLogin();
+      showToast(t('accountDeleted'));
+    }catch(err){
+      errEl.textContent = (err && err.message) ? err.message : 'Erreur';
+    }finally{
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('acctPwClose').addEventListener('click', function(){ document.getElementById('acctPwOverlay').classList.remove('open'); });
+  document.getElementById('acctPwCancel').addEventListener('click', function(){ document.getElementById('acctPwOverlay').classList.remove('open'); });
+  document.getElementById('acctPwSave').addEventListener('click', async function(){
+    var pw = document.getElementById('newAcctPw').value;
+    var pwc = document.getElementById('newAcctPwConfirm').value;
+    var errEl = document.getElementById('acctPwError');
+    if(pw.length < 6){ errEl.textContent = t('loginErrShort'); return; }
+    if(pw !== pwc){ errEl.textContent = t('loginErrMismatch'); return; }
+    var res = await sb.auth.updateUser({ password: pw });
+    if(res.error){ errEl.textContent = res.error.message; return; }
+    await logActivity('ACCOUNT', 'profile', currentUser.id, 'Modification du mot de passe');
+    document.getElementById('acctPwOverlay').classList.remove('open');
+    showToast(t('passwordUpdated'));
+  });
+
+  function setAvatarPreviewGeneric(previewId, emptyId, src){
+    var preview = document.getElementById(previewId), empty = document.getElementById(emptyId);
+    var url = safeCssUrl(src);
+    if(url){ preview.style.backgroundImage = "url('" + url + "')"; empty.style.display = 'none'; }
+    else { preview.style.backgroundImage = 'none'; empty.style.display = 'block'; }
+  }
+  function resizeImageFile(file, maxDim){
+    return new Promise(function(resolve, reject){
+      var reader = new FileReader();
+      reader.onload = function(e){
+        var img = new Image();
+        img.onload = function(){
+          var w = img.width, h = img.height;
+          if(w > h && w > maxDim){ h = Math.round(h*(maxDim/w)); w = maxDim; }
+          else if(h > maxDim){ w = Math.round(w*(maxDim/h)); h = maxDim; }
+          var canvas = document.createElement('canvas'); canvas.width=w; canvas.height=h;
+          canvas.getContext('2d').drawImage(img,0,0,w,h);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        };
+        img.onerror = function(){ reject(new Error('image')); };
+        img.src = e.target.result;
+      };
+      reader.onerror = function(){ reject(reader.error); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // =========================================================================
+  // LOGIQUE MÉTIER : ÉQUITÉ, ROTATIONS, CALENDRIER & DETTES
+  // =========================================================================
+  function tallyGroupSVG(){
+    return '<svg width="14" height="16" viewBox="0 0 14 16" class="tally-group"><line x1="1" y1="1" x2="1" y2="15"></line><line x1="4" y1="1" x2="4" y2="15"></line><line x1="7" y1="1" x2="7" y2="15"></line><line x1="10" y1="1" x2="10" y2="15"></line><line x1="0" y1="15" x2="12" y2="1"></line></svg>';
+  }
+  function tallySingleSVG(){ return '<svg width="4" height="16" viewBox="0 0 4 16" class="tally-single"><line x1="1" y1="1" x2="1" y2="15"></line></svg>'; }
+  function renderTally(n){
+    if(!n || n <= 0) return '<span class="tally-zero">—</span>';
+    var groups = Math.floor(n/5), rem = n%5, shown = Math.min(groups, 6);
+    var html = '<span class="tally-wrap">';
+    for(var i=0;i<shown;i++){ html += tallyGroupSVG(); }
+    if(groups > shown){ html += '<span class="tally-extra">+' + (groups - shown) + '×5</span>'; }
+    for(var j=0;j<rem;j++){ html += tallySingleSVG(); }
+    html += '</span>';
+    return html;
+  }
+
+  function taskCount(person, taskType){ return (person[taskType+'Dates'] || []).length; }
+  function taskLast(person, taskType){ var arr = person[taskType+'Dates'] || []; return arr.length ? arr[arr.length-1] : null; }
+
+  function eligibleFor(taskType, excludeIds){
+    excludeIds = excludeIds || [];
+    var capKey = taskType === 'baladeurs' ? 'canBaladeurs' : 'canPrincipal';
+    return people.filter(function(p){ return !p.paused && p[capKey] && excludeIds.indexOf(p.id) === -1; })
+      .sort(function(a, b){
+        var ca = taskCount(a, taskType), cb = taskCount(b, taskType);
+        if(ca !== cb) return ca - cb;
+        var la = taskLast(a, taskType), lb = taskLast(b, taskType);
+        if(la !== lb){ if(!la) return -1; if(!lb) return 1; return la < lb ? -1 : 1; }
+        return a.name.localeCompare(b.name);
+      });
+  }
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; }
+    return a;
+  }
+
+  function findDebtFor(personId, taskType){
+    return debts.find(function(d){ return d.creditorId === personId && d.taskType === taskType && !d.resolved; });
+  }
+  function isDebtActive(d){ return !d.resolved || d.resolvedDate === todayStr(); }
+
+  function computeSkipInfo(date, type, weekKey){
+    var manual = config.manualSkips.find(function(s){ return s.weekKey === weekKey && (s.appliesTo === 'both' || s.appliesTo === type); });
+    if(manual){ return { skipped:true, reason: manual.label || '—' }; }
+    var dom = date.getDate();
+    var nth = Math.ceil(dom/7);
+    var daysInMonth = new Date(date.getFullYear(), date.getMonth()+1, 0).getDate();
+    var isLast = (dom + 7) > daysInMonth;
+    var rec = config.recurringSkips.find(function(r){
+      if(r.appliesTo !== 'both' && r.appliesTo !== type) return false;
+      if(r.nth === 'last') return isLast;
+      return Number(r.nth) === nth;
+    });
+    if(rec){ return { skipped:true, reason: rec.label || '—' }; }
+    return { skipped:false, reason:null };
+  }
+  function buildOccurrence(date, type, weekKey){
+    var skip = computeSkipInfo(date, type, weekKey);
+    return { date:date, dateStr: isoDateStr(date), type:type, weekKey:weekKey, skipped: skip.skipped, reason: skip.reason };
+  }
+  function computeOccurrences(fromDate, weeks){
+    var list = [];
+    var monday = getMonday(fromDate);
+    for(var i = 0; i < weeks; i++){
+      var wMonday = addDays(monday, i*7);
+      var wk = isoDateStr(wMonday);
+      var ovObj = config.weekdayOverrides[wk];
+      var overrideName = ovObj ? ovObj.day : 'mercredi';
+      var offset = weekdayNameToOffset[overrideName] !== undefined ? weekdayNameToOffset[overrideName] : 2;
+      var midDate = addDays(wMonday, offset);
+      var weekendDate = addDays(wMonday, 6);
+      list.push(buildOccurrence(midDate, 'midweek', wk));
+      list.push(buildOccurrence(weekendDate, 'weekend', wk));
+    }
+    return list;
+  }
+  function getUpcomingOccurrences(count){
+    var ts = todayStr();
+    return computeOccurrences(new Date(), count + 2).filter(function(o){ return o.dateStr >= ts; }).slice(0, count);
+  }
+  function assignmentsForDate(dateStr, taskType){
+    return assignments.filter(function(a){ return a.date === dateStr && a.taskType === taskType; });
+  }
+
+  // Une assignation est valide si sa date correspond bien à la réunion attendue cette semaine-là
+  function isValidMeetingDate(a){
+    if(a.meetingType !== 'weekend' && a.meetingType !== 'midweek') return true;
+    var d = new Date(a.date + 'T00:00:00');
+    var wk = weekKeyOf(d);
+    var monday = new Date(wk + 'T00:00:00');
+    var expected;
+    if(a.meetingType === 'weekend'){ expected = addDays(monday, 6); }
+    else {
+      var ov = config.weekdayOverrides[wk];
+      var off = (ov && weekdayNameToOffset[ov.day] !== undefined) ? weekdayNameToOffset[ov.day] : 2;
+      expected = addDays(monday, off);
+    }
+    return isoDateStr(expected) === a.date;
+  }
+
+  async function reconcileSkippedAssignments(){
+    var ts = todayStr();
+    // On ne touche jamais à l'historique : seulement aux réunions d'aujourd'hui et à venir
+    var toUndo = assignments.filter(function(a){
+      if(a.date < ts) return false;
+      var d = new Date(a.date + 'T00:00:00');
+      if(computeSkipInfo(d, a.meetingType, weekKeyOf(d)).skipped) return true;
+      return !isValidMeetingDate(a);
+    });
+    for(var i = 0; i < toUndo.length; i++){ await undoAssignment(toUndo[i], true); }
+    if(toUndo.length > 0){ await syncFromSupabase(); }
+    return toUndo.length;
+  }
+
+  function getPairsNeeded(occ){
+    var override = config.pairOverrides.find(function(o){ return o.weekKey === occ.weekKey && o.appliesTo === occ.type; });
+    if(override){ return override.pairs; }
+    return occ.type === 'midweek' ? 3 : 2;
+  }
+
+  async function generateForOccurrence(occ){
+    if(!requireAdmin()) return;
+    if(!occ) return;
+    if(assignmentsForDate(occ.dateStr, 'baladeurs').length || assignmentsForDate(occ.dateStr, 'principal').length) return;
+    var pairsNeeded = getPairsNeeded(occ);
+    var prinPool = eligibleFor('principal');
+    var shortPrin = prinPool.length < 1;
+    var prinPerson = prinPool.length > 0 ? prinPool[0] : null;
+
+    var balPool = eligibleFor('baladeurs', prinPerson ? [prinPerson.id] : []);
+    var balPicked = balPool.slice(0, pairsNeeded * 2);
+    var shortBal = balPicked.length < pairsNeeded * 2;
+    var shuffled = shuffle(balPicked);
+    var pairs = [];
+    for(var i = 0; i < shuffled.length; i += 2){ if(shuffled[i+1]) pairs.push([shuffled[i], shuffled[i+1]]); }
+
+    try{
+      for(var p = 0; p < pairs.length; p++){ await createAssignment(occ, 'baladeurs', [pairs[p][0].id, pairs[p][1].id]); }
+      if(prinPerson){ await createAssignment(occ, 'principal', [prinPerson.id]); }
+    }catch(err){
+      console.error('generate error:', err);
+      showToast('Erreur : ' + (err && err.message ? err.message : 'génération impossible'));
+      await syncFromSupabase();
+      return;
+    }
+
+    await logActivity('GENERATE', 'meeting', occ.dateStr, 'Génération des assignations pour le ' + occ.dateStr + ' (' + meetingLabel(occ) + ')');
+    await syncFromSupabase();
+    showToast(shortBal || shortPrin ? '⚠' : '✓');
+  }
+
+  async function createAssignment(occ, taskType, slotOwnerIds){
+    var performedBy = [], substituted = [], debtCreatedIds = [], debtFulfilledIds = [], debtsToResolve = [];
+    for(var i = 0; i < slotOwnerIds.length; i++){
+      var ownerId = slotOwnerIds[i];
+      var debt = findDebtFor(ownerId, taskType);
+      if(debt){
+        performedBy.push(debt.debtorId);
+        substituted.push(true);
+        debtFulfilledIds.push(debt.id);
+        debtsToResolve.push(debt);
+        debt.resolved = true;
+        debt.resolvedDate = occ.dateStr;
+      } else {
+        performedBy.push(ownerId);
+        substituted.push(false);
+        debtFulfilledIds.push(null);
+      }
+      debtCreatedIds.push(null);
+    }
+
+    // On enregistre d'abord l'assignation : si elle échoue, rien d'autre n'est modifié
+    var ins = await sb.from('assignments').insert({
+      meeting_date: occ.dateStr,
+      meeting_type: occ.type,
+      task_type: taskType,
+      slot_owners: slotOwnerIds,
+      performed_by: performedBy,
+      substituted: substituted,
+      debt_created_ids: debtCreatedIds,
+      debt_fulfilled_ids: debtFulfilledIds
+    });
+    if(ins.error){
+      debtsToResolve.forEach(function(d){ d.resolved = false; d.resolvedDate = null; });
+      throw ins.error;
+    }
+
+    for(var k = 0; k < debtsToResolve.length; k++){
+      var r1 = await sb.from('debts').update({ resolved: true, resolved_date: occ.dateStr }).eq('id', debtsToResolve[k].id);
+      if(r1.error) throw r1.error;
+    }
+    for(var j = 0; j < slotOwnerIds.length; j++){
+      var person = people.find(function(pp){ return pp.id === slotOwnerIds[j]; });
+      if(person){
+        var key = taskType + 'Dates';
+        var dbCol = taskType === 'baladeurs' ? 'baladeurs_dates' : 'principal_dates';
+        person[key] = (person[key] || []).concat([occ.dateStr]).sort();
+        var upd = { updated_at: new Date().toISOString() };
+        upd[dbCol] = person[key];
+        var r2 = await sb.from('people').update(upd).eq('id', slotOwnerIds[j]);
+        if(r2.error) throw r2.error;
+      }
+    }
+  }
+
+  async function undoAssignment(record, silent){
+    for(var i = 0; i < record.slotOwners.length; i++){
+      var ownerId = record.slotOwners[i];
+      var person = people.find(function(pp){ return pp.id === ownerId; });
+      if(person){
+        var key = record.taskType + 'Dates';
+        var dbCol = record.taskType === 'baladeurs' ? 'baladeurs_dates' : 'principal_dates';
+        var idx = (person[key] || []).lastIndexOf(record.date);
+        if(idx !== -1){ person[key].splice(idx, 1); }
+        var upd = { updated_at: new Date().toISOString() };
+        upd[dbCol] = person[key];
+        await sb.from('people').update(upd).eq('id', ownerId);
+      }
+      if(record.debtCreatedIds[i]){
+        await sb.from('debts').delete().eq('id', record.debtCreatedIds[i]);
+      }
+      if(record.debtFulfilledIds[i]){
+        await sb.from('debts').update({ resolved: false, resolved_date: null }).eq('id', record.debtFulfilledIds[i]);
+      }
+    }
+    await sb.from('assignments').delete().eq('id', record.id);
+    if(!silent){
+      await logActivity('UNDO', 'meeting', record.date, 'Annulation assignation (' + record.taskType + ') du ' + record.date);
+    }
+  }
+
+  async function substitute(record, slotIndex, replacementId){
+    var ownerId = record.slotOwners[slotIndex];
+    if(record.debtCreatedIds[slotIndex]){
+      await sb.from('debts').delete().eq('id', record.debtCreatedIds[slotIndex]);
+    }
+    var insDebt = await sb.from('debts').insert({
+      debtor_id: ownerId,
+      creditor_id: replacementId,
+      task_type: record.taskType,
+      created_date: record.date,
+      resolved: false,
+      resolved_date: null
+    }).select().single();
+
+    if(insDebt.error || !insDebt.data){ throw (insDebt.error || new Error('Substitution impossible')); }
+    var newDebtId = insDebt.data.id;
+    record.performedBy[slotIndex] = replacementId;
+    record.substituted[slotIndex] = true;
+    record.debtCreatedIds[slotIndex] = newDebtId;
+
+    var updRes = await sb.from('assignments').update({
+      performed_by: record.performedBy,
+      substituted: record.substituted,
+      debt_created_ids: record.debtCreatedIds
+    }).eq('id', record.id);
+    if(updRes.error){ throw updRes.error; }
+
+    await logActivity('SUBSTITUTE', 'assignment', record.id,
+      personName(replacementId) + ' remplace ' + personName(ownerId) + ' le ' + record.date + ' (' + record.taskType + ')');
+    await syncFromSupabase();
+  }
+
+  function personName(id){ var p = people.find(function(pp){ return pp.id === id; }); return p ? p.name : '—'; }
+  function meetingLabel(occ){ return occ.type === 'weekend' ? t('meetingWeekend') : t('meetingMidweek'); }
+
+  var TAB_ORDER = ['reunions', 'personnes', 'equite', 'substitutions', 'parametres', 'activites'];
+
+  function switchTab(name){
+    if(TAB_ORDER.indexOf(name) === -1) return;
+    document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === name); });
+    document.querySelectorAll('.mobile-tabbar button').forEach(function(b){
+      var isAct = b.getAttribute('data-tab') === name;
+      b.classList.toggle('active', isAct);
+      if(isAct){ b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
+    });
+    document.querySelectorAll('.panel').forEach(function(p){
+      p.style.transform = '';
+      p.style.opacity = '';
+      p.classList.toggle('active', p.id === 'panel-' + name);
+    });
+  }
+
+  (function initMobileSwipeNavigation(){
+    var startX = 0;
+    var startY = 0;
+    var deltaX = 0;
+    var deltaY = 0;
+    var isSwiping = false;
+    var gestureLocked = false;
+    var activePanel = null;
+
+    function isMobileViewport(){
+      return window.innerWidth <= 768;
+    }
+
+    function hasOpenOverlayOrModal(){
+      if(document.querySelector('.overlay.open')) return true;
+      var expandBackdrop = document.getElementById('meetingExpandBackdrop');
+      if(expandBackdrop && expandBackdrop.classList.contains('open')) return true;
+      var loginScreen = document.getElementById('loginScreen');
+      if(loginScreen && loginScreen.style.display !== 'none') return true;
+      var pendingScr = document.getElementById('pendingScreen');
+      if(pendingScr && pendingScr.style.display !== 'none') return true;
+      return false;
+    }
+
+    function isInsideHorizontalScrollable(target){
+      var el = target;
+      while(el && el !== document.body){
+        if(el.classList && (el.classList.contains('data-table') || el.classList.contains('avatar-scroll') || el.classList.contains('mobile-tabbar'))){
+          if(el.scrollWidth > el.clientWidth + 2) return true;
+        }
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    document.addEventListener('touchstart', function(e){
+      if(!isMobileViewport() || hasOpenOverlayOrModal()) return;
+      if(!e.touches || e.touches.length !== 1) return;
+      if(isInsideHorizontalScrollable(e.target)) return;
+
+      var curPanel = document.querySelector('.panel.active');
+      if(!curPanel) return;
+
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      deltaX = 0;
+      deltaY = 0;
+      isSwiping = false;
+      gestureLocked = false;
+      activePanel = curPanel;
+      activePanel.style.transition = 'none';
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function(e){
+      if(!isSwiping && gestureLocked) return;
+      if(!activePanel || !e.touches || e.touches.length !== 1) return;
+
+      deltaX = e.touches[0].clientX - startX;
+      deltaY = e.touches[0].clientY - startY;
+
+      if(!gestureLocked){
+        if(Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) return;
+        gestureLocked = true;
+        if(Math.abs(deltaX) > Math.abs(deltaY) * 1.25){
+          isSwiping = true;
+        } else {
+          isSwiping = false;
+          activePanel.style.transition = '';
+          activePanel.style.transform = '';
+          activePanel.style.opacity = '';
+          activePanel = null;
+          return;
+        }
+      }
+
+      if(isSwiping){
+        var currentTabId = activePanel.id.replace('panel-', '');
+        var curIdx = TAB_ORDER.indexOf(currentTabId);
+        var atStart = curIdx === 0 && deltaX > 0;
+        var atEnd = curIdx === TAB_ORDER.length - 1 && deltaX < 0;
+        var dampened = (atStart || atEnd) ? deltaX * 0.25 : deltaX * 0.45;
+        activePanel.style.transform = 'translate3d(' + dampened + 'px, 0, 0)';
+        activePanel.style.opacity = String(Math.max(0.75, 1 - Math.abs(dampened) / 420));
+      }
+    }, { passive: true });
+
+    function finishSwipe(){
+      if(!activePanel) return;
+      var panel = activePanel;
+      panel.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+
+      if(isSwiping && Math.abs(deltaX) > 68 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2){
+        var currentTabId = panel.id.replace('panel-', '');
+        var curIdx = TAB_ORDER.indexOf(currentTabId);
+        var nextIdx = deltaX < 0 ? curIdx + 1 : curIdx - 1;
+
+        if(nextIdx >= 0 && nextIdx < TAB_ORDER.length){
+          var exitOffset = deltaX < 0 ? '-28%' : '28%';
+          panel.style.transform = 'translate3d(' + exitOffset + ', 0, 0)';
+          panel.style.opacity = '0';
+          var nextTab = TAB_ORDER[nextIdx];
+          setTimeout(function(){
+            switchTab(nextTab);
+            var entered = document.getElementById('panel-' + nextTab);
+            if(entered){
+              entered.style.transition = 'none';
+              entered.style.transform = 'translate3d(' + (deltaX < 0 ? '24%' : '-24%') + ', 0, 0)';
+              entered.style.opacity = '0.35';
+              entered.getBoundingClientRect();
+              entered.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
+              entered.style.transform = 'translate3d(0, 0, 0)';
+              entered.style.opacity = '1';
+            }
+          }, 130);
+          activePanel = null;
+          isSwiping = false;
+          gestureLocked = false;
+          return;
+        }
+      }
+
+      panel.style.transform = 'translate3d(0, 0, 0)';
+      panel.style.opacity = '1';
+      setTimeout(function(){
+        panel.style.transition = '';
+        panel.style.transform = '';
+        panel.style.opacity = '';
+      }, 220);
+
+      activePanel = null;
+      isSwiping = false;
+      gestureLocked = false;
+    }
+
+    document.addEventListener('touchend', finishSwipe, { passive: true });
+    document.addEventListener('touchcancel', finishSwipe, { passive: true });
+  })();
+
+  // =========================================================================
+  // RENDU DES ONGLETS
+  // =========================================================================
+  function renderReunions(){
+    var container = document.getElementById('reunionsList');
+    if(!loaded){ container.innerHTML = ''; return; }
+    var occs = getUpcomingOccurrences(8);
+    var html = '<p class="home-section-label">' + t('meetingsSectionTitle') + '</p><div class="meetings-square-grid">';
+    occs.forEach(function(occ){
+      var pillText = occ.type === 'weekend' ? 'DIM' : 'SEM';
+
+      if(occ.skipped){
+        html += '<div class="meeting-square-card skipped-square">';
+        html += '<div><div class="square-top"><span class="badge badge-skip">' + t('noMeeting') + '</span></div>';
+        html += '<p class="square-title">' + meetingLabel(occ) + '</p>';
+        html += '<p class="square-date">' + frDate(occ.date) + '</p></div>';
+        html += '<div class="square-slots-summary"><span style="color:var(--ink-soft);">' + (occ.reason ? escapeHtml(occ.reason) : '—') + '</span></div>';
+        html += '</div>';
+        return;
+      }
+
+      var balAssignments = assignmentsForDate(occ.dateStr, 'baladeurs');
+      var prinAssignments = assignmentsForDate(occ.dateStr, 'principal');
+      var generated = balAssignments.length > 0 || prinAssignments.length > 0;
+
+      if(!generated){
+        html += '<div class="meeting-square-card">';
+        html += '<div><div class="square-top" style="justify-content:flex-end;"><span class="badge badge-pending">' + t('pendingBadge') + '</span></div>';
+        html += '<p class="square-title">' + meetingLabel(occ) + '</p>';
+        html += '<p class="square-date">' + frDate(occ.date) + '</p></div>';
+        html += '<div class="square-footer-actions"><button class="btn btn-primary btn-small generate-btn" data-date="' + occ.dateStr + '" data-type="' + occ.type + '">' + t('generateBtn') + '</button></div>';
+        html += '</div>';
+        return;
+      }
+
+      var prinNames = prinAssignments.map(function(rec){
+        return rec.performedBy.map(function(pid){ return personName(pid); }).join(', ');
+      }).filter(Boolean).join(', ') || '—';
+
+      var balNames = balAssignments.map(function(rec){
+        return rec.performedBy.map(function(pid){ return personName(pid); }).join(' & ');
+      }).filter(Boolean).join(' · ') || '—';
+
+      html += '<div class="meeting-square-card">';
+      html += '<div><div class="square-top">';
+      html += '<span style="display:inline-flex;align-items:center;gap:6px;"><input type="checkbox" class="meeting-select" data-date="' + occ.dateStr + '" style="width:15px;height:15px;cursor:pointer;"></span>';
+      html += '<span class="badge badge-done">' + t('assignedBadge') + '</span></div>';
+      html += '<p class="square-title">' + meetingLabel(occ) + '</p>';
+      html += '<p class="square-date">' + frDate(occ.date) + '</p></div>';
+
+      html += '<div class="square-slots-summary">';
+      html += '<div class="square-slot-line"><span class="square-slot-key">' + t('capPrincipal') + '</span><span class="square-slot-val" title="' + escapeHtml(prinNames) + '">' + escapeHtml(prinNames) + '</span></div>';
+      html += '<div class="square-slot-line"><span class="square-slot-key">' + t('capBaladeurs') + '</span><span class="square-slot-val" title="' + escapeHtml(balNames) + '">' + escapeHtml(balNames) + '</span></div>';
+      html += '</div>';
+
+      html += '<div class="square-footer-actions">';
+      html += '<button class="btn btn-small unavail-open-btn" data-date="' + occ.dateStr + '">' + t('unavailBtn') + '</button>';
+      html += '<button class="btn btn-danger btn-small undo-btn" data-date="' + occ.dateStr + '">' + t('undoBtn') + '</button>';
+      html += '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+    container.innerHTML = occs.length ? html : '<div class="empty"><h2>—</h2></div>';
+
+    container.querySelectorAll('.meeting-square-card').forEach(function(cardEl, idx){
+      var occItem = occs[idx];
+      if(!occItem) return;
+      cardEl.addEventListener('click', function(e){
+        if(e.target.closest('button, input, label')) return;
+        openExpandedMeeting(occItem.dateStr);
+      });
+    });
+    container.querySelectorAll('.meeting-select').forEach(function(cb){
+      cb.checked = selectedMeetingDates.has(cb.getAttribute('data-date'));
+      cb.addEventListener('change', function(){
+        var d = cb.getAttribute('data-date');
+        if(cb.checked){ selectedMeetingDates.add(d); } else { selectedMeetingDates.delete(d); }
+      });
+    });
+    container.querySelectorAll('.generate-btn').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        var date = btn.getAttribute('data-date'), type = btn.getAttribute('data-type');
+        var occ = getUpcomingOccurrences(8).find(function(o){ return o.dateStr === date && o.type === type; });
+        btn.disabled = true;
+        await generateForOccurrence(occ);
+        renderAll();
+      });
+    });
+    container.querySelectorAll('.undo-btn').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        var date = btn.getAttribute('data-date');
+        if(!confirm('Annuler toutes les assignations du ' + date + ' ?')) return;
+        var recs = assignments.filter(function(a){ return a.date === date; });
+        for(var i = 0; i < recs.length; i++){ await undoAssignment(recs[i], false); }
+        await syncFromSupabase();
+        renderAll();
+      });
+    });
+    container.querySelectorAll('.unavail-open-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(!requireAdmin()) return;
+        openUnavailModal(btn.getAttribute('data-date'));
+      });
+    });
+  }
+
+  function renderSlot(rec, idx){
+    var ownerId = rec.slotOwners[idx];
+    var performerId = rec.performedBy[idx];
+    var isSub = rec.substituted[idx];
+    var html = '<div class="slot-row"><span class="slot-name">' + escapeHtml(personName(performerId)) + '</span>';
+    if(isSub){ html += '<span class="slot-sub">↔ ' + escapeHtml(personName(ownerId)) + '</span>'; }
+    html += '</div>';
+    return html;
+  }
+
+  // Indisponibilité
+  function openUnavailModal(dateStr){
+    unavailContext = { dateStr: dateStr, chosen:null, replacementId:null };
+    document.getElementById('unavailStep1').style.display = 'block';
+    document.getElementById('unavailStep2').style.display = 'none';
+    document.getElementById('unavailTitle').textContent = t('unavailTitle1');
+    var items = [];
+    ['baladeurs','principal'].forEach(function(taskType){
+      assignmentsForDate(dateStr, taskType).forEach(function(rec){
+        rec.slotOwners.forEach(function(ownerId, idx){
+          items.push({ rec: rec, idx: idx, ownerId: ownerId, performerId: rec.performedBy[idx], taskType: taskType });
+        });
+      });
+    });
+    var step1 = document.getElementById('unavailStep1');
+    step1.innerHTML = '<div class="unavail-list">' + items.map(function(it, i){
+      return '<div class="unavail-item" data-i="' + i + '"><span>' + escapeHtml(personName(it.performerId)) + '</span><span class="u-task">' + t(it.taskType === 'baladeurs' ? 'capBaladeurs' : 'capPrincipal') + '</span></div>';
+    }).join('') + '</div>';
+    step1.querySelectorAll('.unavail-item').forEach(function(el, i){
+      el.addEventListener('click', function(){ goToStep2(items[i]); });
+    });
+    document.getElementById('unavailOverlay').classList.add('open');
+  }
+
+  function goToStep2(item){
+    unavailContext.chosen = item;
+    unavailContext.replacementId = null;
+    document.getElementById('unavailStep1').style.display = 'none';
+    document.getElementById('unavailStep2').style.display = 'block';
+    document.getElementById('unavailTitle').textContent = personName(item.performerId);
+
+    var usedToday = [];
+    assignments.filter(function(a){ return a.date === unavailContext.dateStr; }).forEach(function(a){
+      a.performedBy.forEach(function(pid){ usedToday.push(pid); });
+      a.slotOwners.forEach(function(pid){ usedToday.push(pid); });
+    });
+    var candidates = eligibleFor(item.taskType, usedToday.concat([item.performerId]));
+    var scroll = document.getElementById('avatarScroll');
+    if(candidates.length === 0){
+      scroll.innerHTML = '<p style="font-size:12.5px;color:var(--ink-soft);">Aucun remplaçant disponible.</p>';
+    } else {
+      scroll.innerHTML = candidates.map(function(p){
+        var safeCandPhoto = safeCssUrl(p.photo);
+        var av = safeCandPhoto
+          ? '<div class="avatar" style="background-image:url(\'' + safeCandPhoto + '\');"></div>'
+          : '<div class="avatar">' + escapeHtml((p.name||'?').charAt(0).toUpperCase()) + '</div>';
+        return '<div class="avatar-choice" data-id="' + p.id + '">' + av + '<span>' + escapeHtml(p.name) + '</span></div>';
+      }).join('');
+    }
+    scroll.querySelectorAll('.avatar-choice').forEach(function(el){
+      el.addEventListener('click', function(){
+        scroll.querySelectorAll('.avatar-choice').forEach(function(x){ x.classList.remove('selected'); });
+        el.classList.add('selected');
+        unavailContext.replacementId = el.getAttribute('data-id');
+      });
+    });
+  }
+
+  document.getElementById('unavailBack').addEventListener('click', function(){
+    document.getElementById('unavailStep1').style.display = 'block';
+    document.getElementById('unavailStep2').style.display = 'none';
+    document.getElementById('unavailTitle').textContent = t('unavailTitle1');
+  });
+  document.getElementById('unavailClose').addEventListener('click', function(){ document.getElementById('unavailOverlay').classList.remove('open'); });
+  document.getElementById('unavailConfirm').addEventListener('click', async function(){
+    if(!requireAdmin()) return;
+    if(!unavailContext.chosen || !unavailContext.replacementId) return;
+    try{
+      await substitute(unavailContext.chosen.rec, unavailContext.chosen.idx, unavailContext.replacementId);
+    }catch(err){
+      console.error('substitute error:', err);
+      showToast('Erreur : ' + (err && err.message ? err.message : 'substitution impossible'));
+      await syncFromSupabase();
+    }
+    document.getElementById('unavailOverlay').classList.remove('open');
+    renderAll();
+  });
+
+  // Personnes
+  var STATUS_OPTIONS = ['Mpitory tsotra / Vita Batisa', 'Mpikarakara fiangonana', 'Anti-panahy'];
+  var STATUS_TIER_CLASS = { 'Mpitory tsotra / Vita Batisa':'status-tier1', 'Mpikarakara fiangonana':'status-tier2', 'Anti-panahy':'status-tier3' };
+  var editingPersonId = null;
+  var currentPhotoData = '';
+  var personOverlay = document.getElementById('personOverlay');
+  var personForm = document.getElementById('personForm');
+  var photoFileInput = document.getElementById('pPhotoFile');
+
+  function setAvatarPreview(src){
+    var preview = document.getElementById('avatarPreview');
+    var empty = document.getElementById('avatarPreviewEmpty');
+    var rem = document.getElementById('removePhotoBtn');
+    var url = safeCssUrl(src);
+    if(url){ preview.style.backgroundImage = "url('" + url + "')"; empty.style.display = 'none'; rem.style.display = 'inline-block'; }
+    else { preview.style.backgroundImage = 'none'; empty.style.display = 'block'; rem.style.display = 'none'; }
+  }
+
+  photoFileInput.addEventListener('change', async function(){
+    var file = photoFileInput.files && photoFileInput.files[0];
+    if(!file || !file.type.startsWith('image/')) return;
+    try{
+      currentPhotoData = await uploadAvatarToStorage(file, 'people');
+      setAvatarPreview(currentPhotoData);
+    }catch(e){ showToast(e.message); }
+  });
+  document.getElementById('removePhotoBtn').addEventListener('click', function(){ currentPhotoData=''; photoFileInput.value=''; setAvatarPreview(''); });
+
+  function renderStatusHistory(person){
+    var hist = (person && person.statusHistory) || [];
+    document.getElementById('statusHistoryView').innerHTML = hist.slice().reverse().map(function(h){ return '<div>' + h.date + ' — ' + escapeHtml(h.status) + '</div>'; }).join('');
+  }
+
+  document.getElementById('openAddPerson').addEventListener('click', function(){
+    if(!requireAdmin()) return;
+    editingPersonId = null; currentPhotoData = '';
+    document.getElementById('personModalTitle').textContent = t('btnNewPerson').replace('＋ ','');
+    personForm.reset();
+    document.getElementById('pStatus').value = STATUS_OPTIONS[0];
+    document.getElementById('pCanBal').checked = true;
+    document.getElementById('pCanPrin').checked = true;
+    setAvatarPreview('');
+    renderStatusHistory(null);
+    personOverlay.classList.add('open');
+  });
+
+  function openEditPerson(id){
+    if(!requireAdmin()) return;
+    var p = people.find(function(pp){ return pp.id === id; });
+    if(!p) return;
+    editingPersonId = id; currentPhotoData = p.photo || '';
+    document.getElementById('personModalTitle').textContent = t('editBtn') + ' — ' + p.name;
+    document.getElementById('pName').value = p.name;
+    document.getElementById('pStatus').value = p.status || STATUS_OPTIONS[0];
+    document.getElementById('pCanBal').checked = !!p.canBaladeurs;
+    document.getElementById('pCanPrin').checked = !!p.canPrincipal;
+    setAvatarPreview(p.photo || '');
+    renderStatusHistory(p);
+    personOverlay.classList.add('open');
+  }
+
+  document.getElementById('personClose').addEventListener('click', function(){ personOverlay.classList.remove('open'); });
+  document.getElementById('personCancelBtn').addEventListener('click', function(){ personOverlay.classList.remove('open'); });
+
+  personForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    if(!requireAdmin()) return;
+    var name = document.getElementById('pName').value.trim();
+    if(!name) return;
+    var newStatus = document.getElementById('pStatus').value;
+    var canBal = document.getElementById('pCanBal').checked;
+    var canPrin = document.getElementById('pCanPrin').checked;
+    var td = todayStr();
+
+    if(editingPersonId){
+      var person = people.find(function(pp){ return pp.id === editingPersonId; });
+      var hist = (person.statusHistory || []).slice();
+      if(person.status !== newStatus){ hist.push({ status: newStatus, date: td }); }
+      var upRes = await sb.from('people').update({
+        full_name: name,
+        photo_url: currentPhotoData,
+        group_status: newStatus,
+        status_history: hist,
+        can_baladeurs: canBal,
+        can_principal: canPrin,
+        updated_at: new Date().toISOString()
+      }).eq('id', editingPersonId);
+      if(dbFail(upRes)) return;
+      await logActivity('PERSON', 'person', editingPersonId, 'Modification de la fiche de ' + name);
+    } else {
+      var ins = await sb.from('people').insert({
+        full_name: name,
+        photo_url: currentPhotoData,
+        group_status: newStatus,
+        status_history: [{ status: newStatus, date: td }],
+        can_baladeurs: canBal,
+        can_principal: canPrin
+      }).select().single();
+      if(dbFail(ins)) return;
+      await logActivity('PERSON', 'person', ins.data && ins.data.id, 'Ajout de la personne : ' + name);
+    }
+    personOverlay.classList.remove('open');
+    await syncFromSupabase();
+    renderAll();
+  });
+
+  function renderDebtLinks(personId){
+    var owedByThis = debts.filter(function(d){ return d.debtorId === personId && isDebtActive(d); });
+    var owedToThis = debts.filter(function(d){ return d.creditorId === personId && isDebtActive(d); });
+    var html = '';
+    if(owedByThis.length > 0){ html += '<button type="button" class="debt-link goto-subst" data-person="' + personId + '">' + t('wasReplacedLink') + ' (' + owedByThis.length + ')</button>'; }
+    if(owedToThis.length > 0){ html += '<button type="button" class="debt-link goto-subst" data-person="' + personId + '">' + t('replacedSomeoneLink') + ' (' + owedToThis.length + ')</button>'; }
+    return html;
+  }
+
+  function attachGotoSubstListeners(container){
+    container.querySelectorAll('.goto-subst').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        substFilterPersonId = btn.getAttribute('data-person');
+        switchTab('substitutions');
+        renderSubstitutions();
+      });
+    });
+  }
+
+  function renderPersons(){
+    var container = document.getElementById('personsCard');
+    if(!loaded){ container.innerHTML = ''; return; }
+    if(people.length === 0){
+      container.innerHTML = '<div class="empty"><h2>' + t('emptyPersons') + '</h2><p>' + t('emptyPersonsHint') + '</p></div>';
+      return;
+    }
+    var sorted = people.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
+    var html = '';
+    sorted.forEach(function(p){
+      var safePersonPhoto = safeCssUrl(p.photo);
+      var avatarHtml = safePersonPhoto
+        ? '<div class="avatar" style="background-image:url(\'' + safePersonPhoto + '\');"></div>'
+        : '<div class="avatar">' + escapeHtml((p.name||'?').charAt(0).toUpperCase()) + '</div>';
+      var tierClass = STATUS_TIER_CLASS[p.status] || 'status-tier1';
+      html += '<div class="person-row">';
+      html += '<div class="person-main">' + avatarHtml + '<div>';
+      html += '<p class="person-name">' + escapeHtml(p.name) + (p.paused ? ' <span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('pauseBtn') + '</span>' : '') + '<span class="status-badge ' + tierClass + '">' + escapeHtml(p.status || STATUS_OPTIONS[0]) + '</span></p>';
+      html += '<p class="person-meta">' + t('colBaladeurs') + ': ' + taskCount(p,'baladeurs') + ' · ' + t('colPrincipal') + ': ' + taskCount(p,'principal') + '</p>';
+      if(p.paused && p.pauseReason){ html += '<p class="pause-note">' + escapeHtml(p.pauseReason) + '</p>'; }
+      var links = renderDebtLinks(p.id);
+      if(links){ html += '<p class="person-meta">' + links + '</p>'; }
+      html += '</div></div>';
+      html += '<div class="person-flags">';
+      html += '<label><input type="checkbox" class="cap-check" data-id="' + p.id + '" data-cap="can_baladeurs" ' + (p.canBaladeurs?'checked':'') + '> ' + t('capBaladeurs') + '</label>';
+      html += '<label><input type="checkbox" class="cap-check" data-id="' + p.id + '" data-cap="can_principal" ' + (p.canPrincipal?'checked':'') + '> ' + t('capPrincipal') + '</label>';
+      html += '<button class="btn btn-small edit-person-btn" data-id="' + p.id + '">' + t('editBtn') + '</button>';
+      html += '<button class="btn btn-small pause-toggle-btn" data-id="' + p.id + '">' + (p.paused ? t('reactivateBtn') : t('pauseBtn')) + '</button>';
+      html += '<button class="btn btn-small btn-danger delete-person-btn" data-id="' + p.id + '">' + t('deleteBtn') + '</button>';
+      html += '</div></div>';
+    });
+    container.innerHTML = html;
+    attachGotoSubstListeners(container);
+
+    container.querySelectorAll('.edit-person-btn').forEach(function(btn){ btn.addEventListener('click', function(){ openEditPerson(btn.getAttribute('data-id')); }); });
+    container.querySelectorAll('.cap-check').forEach(function(cb){
+      cb.addEventListener('change', async function(){
+        if(!requireAdmin()){ cb.checked = !cb.checked; return; }
+        var id = cb.getAttribute('data-id'), cap = cb.getAttribute('data-cap');
+        var person = people.find(function(pp){ return pp.id === id; });
+        var upd = { updated_at: new Date().toISOString() };
+        upd[cap] = cb.checked;
+        var capRes = await sb.from('people').update(upd).eq('id', id);
+        if(dbFail(capRes)){ cb.checked = !cb.checked; return; }
+        await logActivity('PERSON', 'person', id, 'Mise à jour tâche (' + cap + ') pour ' + person.name);
+        await syncFromSupabase();
+      });
+    });
+    container.querySelectorAll('.pause-toggle-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if(!requireAdmin()) return;
+        var id = btn.getAttribute('data-id');
+        var person = people.find(function(pp){ return pp.id === id; });
+        if(person.paused){ togglePause(person, false, ''); }
+        else {
+          pauseTargetId = id;
+          document.getElementById('pauseTitle').textContent = t('pauseBtn') + ' — ' + person.name;
+          document.getElementById('pauseReason').value = '';
+          document.getElementById('pauseOverlay').classList.add('open');
+        }
+      });
+    });
+    container.querySelectorAll('.delete-person-btn').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        var id = btn.getAttribute('data-id');
+        var person = people.find(function(pp){ return pp.id === id; });
+        if(!confirm('Supprimer ' + person.name + ' ?')) return;
+        var delRes = await sb.from('people').delete().eq('id', id);
+        if(dbFail(delRes)) return;
+        await logActivity('PERSON', 'person', id, 'Suppression de ' + person.name);
+        await syncFromSupabase();
+        renderAll();
+      });
+    });
+  }
+
+  async function togglePause(person, paused, reason){
+    var pauseRes = await sb.from('people').update({ paused: paused, pause_reason: paused ? reason : '', updated_at: new Date().toISOString() }).eq('id', person.id);
+    if(dbFail(pauseRes)) return;
+    await logActivity('PERSON', 'person', person.id, (paused ? 'Mise en pause de ' : 'Réactivation de ') + person.name);
+    await syncFromSupabase();
+    renderAll();
+  }
+  document.getElementById('pauseClose').addEventListener('click', function(){ document.getElementById('pauseOverlay').classList.remove('open'); });
+  document.getElementById('pauseConfirm').addEventListener('click', function(){
+    var person = people.find(function(pp){ return pp.id === pauseTargetId; });
+    var reason = document.getElementById('pauseReason').value.trim();
+    document.getElementById('pauseOverlay').classList.remove('open');
+    if(person){ togglePause(person, true, reason); }
+  });
+
+  // Équité
+  function renderEquite(){
+    var container = document.getElementById('equiteTable');
+    if(!loaded){ container.innerHTML = ''; return; }
+    if(people.length === 0){
+      container.innerHTML = '<div class="empty"><h2>' + t('emptyEquite') + '</h2><p>' + t('emptyEquiteHint') + '</p></div>';
+      return;
+    }
+    var sorted = people.slice().sort(function(a,b){ return (taskCount(a,'baladeurs')+taskCount(a,'principal')) - (taskCount(b,'baladeurs')+taskCount(b,'principal')); });
+    var html = '<table class="data-table"><thead><tr><th>' + t('colPerson') + '</th><th>' + t('colBaladeurs') + '</th><th>' + t('colLast') + '</th><th>' + t('colPrincipal') + '</th><th>' + t('colLast') + '</th><th>' + t('colStatus') + '</th></tr></thead><tbody>';
+    sorted.forEach(function(p){
+      var statusParts = [];
+      if(p.paused) statusParts.push('<span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('pauseBtn') + '</span>');
+      var links = renderDebtLinks(p.id);
+      if(links){ statusParts.push(links); }
+      html += '<tr><td><span class="subst-person-cell">' + renderSmallAvatar(p.id, p.name) + '<span>' + escapeHtml(p.name) + '</span></span></td>';
+      html += '<td>' + renderTally(taskCount(p,'baladeurs')) + '</td>';
+      html += '<td style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);">' + (taskLast(p,'baladeurs') || '—') + '</td>';
+      html += '<td>' + renderTally(taskCount(p,'principal')) + '</td>';
+      html += '<td style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);">' + (taskLast(p,'principal') || '—') + '</td>';
+      html += '<td>' + (statusParts.join(' ') || '—') + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    container.innerHTML = html;
+    attachGotoSubstListeners(container);
+  }
+
+  document.getElementById('refreshEquiteBtn').addEventListener('click', async function(){
+    if(!requireAdmin()) return;
+    if(!confirm('Réinitialiser tous les compteurs de tours ?')) return;
+    await sb.from('people').update({ baladeurs_dates: [], principal_dates: [], updated_at: new Date().toISOString() }).neq('id', '00000000-0000-0000-0000-000000000000');
+    await logActivity('PERSON', 'equite', null, 'Réinitialisation générale des compteurs de tours');
+    await syncFromSupabase();
+    renderAll();
+    showToast('✓');
+  });
+
+  document.getElementById('refreshSubsBtn').addEventListener('click', async function(){
+    if(!requireAdmin()) return;
+    if(!confirm('Réinitialiser toutes les substitutions ?')) return;
+    await sb.from('debts').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+    for(var j=0;j<assignments.length;j++){
+      var a = assignments[j];
+      await sb.from('assignments').update({
+        performed_by: a.slotOwners.slice(),
+        substituted: a.slotOwners.map(function(){ return false; }),
+        debt_created_ids: a.slotOwners.map(function(){ return null; }),
+        debt_fulfilled_ids: a.slotOwners.map(function(){ return null; })
+      }).eq('id', a.id);
+    }
+    await logActivity('SUBSTITUTE', 'debts', null, 'Réinitialisation de toutes les substitutions');
+    await syncFromSupabase();
+    renderAll();
+    showToast('✓');
+  });
+
+  // Substitutions
+  function renderSubstitutions(){
+    var container = document.getElementById('substitutionsTable');
+    var filterBar = document.getElementById('substFilterBar');
+    if(!loaded){ container.innerHTML = ''; return; }
+    if(substFilterPersonId){
+      filterBar.style.display = 'flex';
+      filterBar.innerHTML = '<span>' + t('filterShowingFor') + ' <span class="subst-person-cell">' + renderSmallAvatar(substFilterPersonId, personName(substFilterPersonId)) + '<strong>' + escapeHtml(personName(substFilterPersonId)) + '</strong></span></span><button class="btn btn-small" id="clearSubstFilter">' + t('clearFilter') + '</button>';
+      document.getElementById('clearSubstFilter').addEventListener('click', function(){ substFilterPersonId = null; renderSubstitutions(); });
+    } else { filterBar.style.display = 'none'; filterBar.innerHTML = ''; }
+
+    var list = debts.slice();
+    if(substFilterPersonId){ list = list.filter(function(d){ return d.debtorId === substFilterPersonId || d.creditorId === substFilterPersonId; }); }
+
+    if(list.length === 0){
+      container.innerHTML = '<div class="empty"><h2>' + t('emptySubst') + '</h2></div>';
+      return;
+    }
+    var html = '<table class="data-table"><thead><tr><th>' + t('substDate') + '</th><th>' + t('substTask') + '</th><th>' + t('substReplaced') + '</th><th>' + t('substReplacer') + '</th><th>' + t('substStatus') + '</th><th></th></tr></thead><tbody>';
+    list.forEach(function(d){
+      var debtorName = personName(d.debtorId);
+      var creditorName = personName(d.creditorId);
+      html += '<tr>';
+      html += '<td style="font-family:var(--font-mono);font-size:12px;">' + d.createdDate + '</td>';
+      html += '<td>' + t(d.taskType === 'baladeurs' ? 'capBaladeurs' : 'capPrincipal') + '</td>';
+      html += '<td><span class="subst-person-cell">' + renderSmallAvatar(d.debtorId, debtorName) + '<span>' + escapeHtml(debtorName) + '</span></span></td>';
+      html += '<td><span class="subst-person-cell">' + renderSmallAvatar(d.creditorId, creditorName) + '<span>' + escapeHtml(creditorName) + '</span></span></td>';
+      html += '<td>' + (d.resolved ? '<span class="status-badge status-tier1">' + t('substResolved') + (d.resolvedDate ? ' — ' + d.resolvedDate : '') + '</span>' : '<span class="status-badge status-tier2">' + t('substPending') + '</span>') + '</td>';
+      html += '<td><button class="btn btn-small toggle-resolve-btn" data-id="' + d.id + '">' + (d.resolved ? t('substReopenBtn') : t('substResolveBtn')) + '</button> <button class="btn btn-small btn-danger delete-debt-btn" data-id="' + d.id + '">' + t('deleteBtn') + '</button></td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    container.innerHTML = html;
+
+    container.querySelectorAll('.toggle-resolve-btn').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        var id = btn.getAttribute('data-id');
+        var d = debts.find(function(dd){ return dd.id === id; });
+        var nextResolved = !d.resolved;
+        var tgRes = await sb.from('debts').update({ resolved: nextResolved, resolved_date: nextResolved ? todayStr() : null }).eq('id', id);
+        if(dbFail(tgRes)) return;
+        await logActivity('SUBSTITUTE', 'debt', id, (nextResolved ? 'Dette marquée réglée : ' : 'Dette rouverte : ') + personName(d.debtorId) + ' ↔ ' + personName(d.creditorId));
+        await syncFromSupabase();
+        renderAll();
+      });
+    });
+    container.querySelectorAll('.delete-debt-btn').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        if(!confirm('Supprimer cette substitution ?')) return;
+        var id = btn.getAttribute('data-id');
+        var dgRes = await sb.from('debts').delete().eq('id', id);
+        if(dbFail(dgRes)) return;
+        await logActivity('SUBSTITUTE', 'debt', id, 'Suppression d’une entrée de substitution');
+        await syncFromSupabase();
+        renderAll();
+      });
+    });
+  }
+
+  // Exceptions / Paramètres
+  var nthLabelMap = { '1':'1re','2':'2e','3':'3e','4':'4e','5':'5e','last':'Dernière' };
+
+  function renderParametres(){
+    if(!loaded) return;
+    var container = document.getElementById('exceptionsCard');
+    var rows = [];
+
+    Object.keys(config.weekdayOverrides).forEach(function(k){
+      var ov = config.weekdayOverrides[k];
+      rows.push({ id: ov.id, kindKey:'excKindWeekday', text: k + ' → <strong>' + ov.day + '</strong>' });
+    });
+    config.manualSkips.forEach(function(s){
+      rows.push({ id: s.id, kindKey:'excKindSkip', text: s.weekKey + ' — ' + t(s.appliesTo==='both'?'appliesBoth':(s.appliesTo==='midweek'?'appliesMidweek':'appliesWeekend')) + (s.label ? ' — ' + escapeHtml(s.label) : '') });
+    });
+    config.recurringSkips.forEach(function(r){
+      rows.push({ id: r.id, kindKey:'excKindSkip', text: nthLabelMap[r.nth] + ' — ' + t(r.appliesTo==='both'?'appliesBoth':(r.appliesTo==='midweek'?'appliesMidweek':'appliesWeekend')) + (r.label ? ' — ' + escapeHtml(r.label) : '') });
+    });
+    config.pairOverrides.forEach(function(o){
+      rows.push({ id: o.id, kindKey:'excKindPairs', text: o.weekKey + ' — ' + t(o.appliesTo==='midweek'?'appliesMidweek':'appliesWeekend') + ' — <strong>' + o.pairs + '</strong>' + (o.label ? ' — ' + escapeHtml(o.label) : '') });
+    });
+
+    if(rows.length === 0){ container.innerHTML = '<p class="rule-row" style="color:var(--ink-soft);">' + t('emptyExceptions') + '</p>'; return; }
+
+    container.innerHTML = rows.map(function(row){
+      return '<div class="rule-row"><span><span class="status-badge status-tier2" style="margin-left:0;margin-right:8px;">' + t(row.kindKey) + '</span>' + row.text + '</span><button class="btn btn-small btn-danger remove-exc" data-id="' + row.id + '">' + t('deleteBtn') + '</button></div>';
+    }).join('');
+    container.querySelectorAll('.remove-exc').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        var id = btn.getAttribute('data-id');
+        var rmRes = await sb.from('meetings_config').delete().eq('id', id);
+        if(dbFail(rmRes)) return;
+        await logActivity('CONFIG', 'meetings_config', id, 'Suppression d’une exception de calendrier');
+        await syncFromSupabase();
+        await reconcileSkippedAssignments();
+        renderAll();
+      });
+    });
+  }
+
+  function updateExcFormVisibility(){
+    var type = document.getElementById('excType').value;
+    var scope = document.getElementById('excScope').value;
+    document.getElementById('excScopeField').style.display = (type === 'skip') ? '' : 'none';
+    var effectiveScope = (type === 'skip') ? scope : 'once';
+    document.getElementById('excDateField').style.display = (effectiveScope === 'once') ? '' : 'none';
+    document.getElementById('excNthField').style.display = (effectiveScope === 'recurring') ? '' : 'none';
+    document.getElementById('excAppliesField').style.display = (type === 'weekday') ? 'none' : '';
+    document.getElementById('excWeekdayField').style.display = (type === 'weekday') ? '' : 'none';
+    document.getElementById('excPairsField').style.display = (type === 'pairs') ? '' : 'none';
+  }
+  document.getElementById('excType').addEventListener('change', updateExcFormVisibility);
+  document.getElementById('excScope').addEventListener('change', updateExcFormVisibility);
+  updateExcFormVisibility();
+
+  document.getElementById('addExceptionBtn').addEventListener('click', async function(){
+    if(!requireAdmin()) return;
+    var type = document.getElementById('excType').value;
+    var scope = document.getElementById('excScope').value;
+    var dateVal = document.getElementById('excDate').value;
+    var label = document.getElementById('excLabel').value.trim();
+    var effectiveScope = (type === 'skip') ? scope : 'once';
+
+    if(effectiveScope === 'once' && !dateVal){ showToast('Date requise'); return; }
+    var wk = dateVal ? weekKeyOf(new Date(dateVal + 'T00:00:00')) : null;
+    var payloads = [];
+
+    if(type === 'weekday'){
+      if(config.weekdayOverrides[wk]){
+        var d1 = await sb.from('meetings_config').delete().eq('id', config.weekdayOverrides[wk].id);
+        if(dbFail(d1)) return;
+      }
+      payloads.push({ label: label, kind: 'weekday', week_key: wk, weekday_name: document.getElementById('excWeekday').value });
+    } else if(type === 'pairs'){
+      var countVal = parseInt(document.getElementById('excPairs').value, 10);
+      if(!countVal || countVal < 1){ showToast('Nombre invalide'); return; }
+      var appliesSel = document.getElementById('excApplies').value;
+      var targets = appliesSel === 'both' ? ['midweek', 'weekend'] : [appliesSel];
+      for(var ti = 0; ti < targets.length; ti++){
+        // un seul réglage par semaine et par réunion : on remplace l'ancien
+        var olds = config.pairOverrides.filter(function(o){ return o.weekKey === wk && o.appliesTo === targets[ti]; });
+        for(var oi = 0; oi < olds.length; oi++){
+          var d2 = await sb.from('meetings_config').delete().eq('id', olds[oi].id);
+          if(dbFail(d2)) return;
+        }
+        payloads.push({ label: label, kind: 'pairs', week_key: wk, applies_to: targets[ti], pairs_count: countVal });
+      }
+    } else if(effectiveScope === 'once'){
+      payloads.push({ label: label, kind: 'skip_once', week_key: wk, applies_to: document.getElementById('excApplies').value });
+    } else {
+      payloads.push({ label: label, kind: 'skip_recurring', applies_to: document.getElementById('excApplies').value, nth_occurrence: document.getElementById('excNth').value });
+    }
+
+    var insCfg = await sb.from('meetings_config').insert(payloads);
+    if(dbFail(insCfg)) return;
+    await logActivity('CONFIG', 'meetings_config', wk || payloads[0].nth_occurrence, 'Ajout exception (' + payloads[0].kind + ') ' + (label || ''));
+    document.getElementById('excDate').value = '';
+    document.getElementById('excPairs').value = '';
+    document.getElementById('excLabel').value = '';
+    await syncFromSupabase();
+    var undone = await reconcileSkippedAssignments();
+    renderAll();
+    showToast(undone > 0 ? (undone + ' annulée(s)') : '✓');
+  });
+
+  // =========================================================================
+  // RENDU DU JOURNAL D'ACTIVITÉS
+  // =========================================================================
+  function renderActivityLogs(){
+    var container = document.getElementById('activityLogsTable');
+    if(!loaded){ container.innerHTML = ''; return; }
+    var filter = document.getElementById('logFilterAction').value;
+    var list = activityLogs.filter(function(l){ return !filter || l.action === filter; });
+
+    if(list.length === 0){
+      container.innerHTML = '<div class="empty"><h2>Aucune activité enregistrée</h2></div>';
+      return;
+    }
+    var html = '<table class="data-table"><thead><tr><th>Date & Heure</th><th>Utilisateur</th><th>Action</th><th>Détail</th></tr></thead><tbody>';
+    list.forEach(function(l){
+      var dt = new Date(l.created_at);
+      var dateStr = dt.toLocaleDateString('fr-FR') + ' ' + dt.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+      html += '<tr>';
+      html += '<td style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);">' + dateStr + '</td>';
+      html += '<td><strong>' + escapeHtml(l.actor_name) + '</strong></td>';
+      html += '<td><span class="log-action-badge">' + escapeHtml(l.action) + '</span></td>';
+      html += '<td>' + escapeHtml(l.summary) + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    container.innerHTML = html;
+  }
+
+  document.getElementById('logFilterAction').addEventListener('change', renderActivityLogs);
+  async function refreshLogsOnly(){
+    var res = await sb.from('activity_logs').select('*').order('created_at', { ascending: false }).limit(150);
+    if(res.error) throw res.error;
+    activityLogs = res.data || [];
+  }
+  document.getElementById('refreshLogsBtn').addEventListener('click', async function(){
+    var btn = this;
+    if(!sb || !currentUser){ showToast('Non connecté'); return; }
+    btn.disabled = true;
+    try{
+      await refreshLogsOnly();
+      renderActivityLogs();
+      showToast('✓ ' + activityLogs.length + ' entrée(s)');
+    }catch(err){
+      console.error('Refresh logs failed:', err);
+      showToast('Erreur : ' + (err && err.message ? err.message : 'impossible de charger le journal'));
+    }finally{
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('clearLogsBtn').addEventListener('click', async function(){
+    if(!requireAdmin()) return;
+    if(!confirm('Vider tout le journal d\u2019activités ? Cette action est définitive.')) return;
+    var btn = this;
+    btn.disabled = true;
+    try{
+      var before = activityLogs.length;
+      var res = await sb.from('activity_logs').delete().gte('created_at', '1970-01-01').select('id');
+      if(res.error) throw res.error;
+      var deleted = res.data ? res.data.length : 0;
+      if(deleted === 0 && before > 0){
+        showToast('Rien supprimé : autorise DELETE sur activity_logs dans Supabase (policy RLS).');
+        return;
+      }
+      await logActivity('CONFIG', 'activity_logs', null, 'Journal vidé (' + deleted + ' entrée(s) supprimée(s))');
+      await refreshLogsOnly();
+      renderActivityLogs();
+      showToast('✓ ' + deleted + ' entrée(s) supprimée(s)');
+    }catch(err){
+      console.error('Clear logs failed:', err);
+      showToast('Erreur : ' + (err && err.message ? err.message : 'suppression impossible'));
+    }finally{
+      btn.disabled = false;
+    }
+  });
+
+  // Export PDF
+  document.getElementById('selectAllGenerated').addEventListener('click', function(){
+    getUpcomingOccurrences(8).forEach(function(occ){
+      if(!occ.skipped && (assignmentsForDate(occ.dateStr,'baladeurs').length || assignmentsForDate(occ.dateStr,'principal').length)){ selectedMeetingDates.add(occ.dateStr); }
+    });
+    renderReunions();
+  });
+  document.getElementById('clearMeetingSelection').addEventListener('click', function(){ selectedMeetingDates.clear(); renderReunions(); });
+
+  document.getElementById('exportScheduleBtn').addEventListener('click', async function(){
+    if(selectedMeetingDates.size === 0){ showToast('Sélectionne au moins une réunion'); return; }
+    if(!window.jspdf || !window.jspdf.jsPDF){ showToast('Erreur PDF'); return; }
+    var dates = Array.from(selectedMeetingDates).sort().filter(function(d){
+      return assignmentsForDate(d, 'principal').length || assignmentsForDate(d, 'baladeurs').length;
+    });
+    if(dates.length === 0){ showToast('Aucune réunion générée dans la sélection'); return; }
+    var jsPDF = window.jspdf.jsPDF;
+    var doc = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
+    var pageW = 210, pageH = 297, margin = 20, indent = margin + 8, y = 20;
+
+    function underlineWord(text, x, yy){
+      doc.text(text, x, yy);
+      var w = doc.getTextWidth(text);
+      doc.setLineWidth(0.25);
+      doc.line(x, yy + 0.8, x + w, yy + 0.8);
+      return w;
+    }
+
+    doc.setDrawColor(0,0,0); doc.setLineWidth(0.4);
+    doc.line(margin, 14, pageW - margin, 14);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(0,0,0);
+    doc.text('FIZARANA ANJARA - Micro sy sehatra', pageW/2, 21, { align:'center' });
+    doc.line(margin, 25, pageW - margin, 25);
+    y = 34;
+
+    dates.forEach(function(dateStr){
+      var dateObj = new Date(dateStr + 'T00:00:00');
+      var prinRecs = assignmentsForDate(dateStr, 'principal');
+      var balRecs = assignmentsForDate(dateStr, 'baladeurs');
+      if(prinRecs.length === 0 && balRecs.length === 0) return;
+
+      var sehatraNames = prinRecs.map(function(r){ return personName(r.performedBy[0]); }).join(', ') || '—';
+      var pairStrings = balRecs.map(function(r){ return personName(r.performedBy[0]) + ' & ' + personName(r.performedBy[1]); });
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(11);
+      var microWrapped = doc.splitTextToSize(pairStrings.join(' - ') || '—', pageW - indent - margin - 20);
+
+      var entryHeight = 7 + 6 + 6 * microWrapped.length + 8;
+      if(y + entryHeight > pageH - 20){ doc.addPage(); y = 20; }
+
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(0,0,0);
+      underlineWord(mgDateLabel(dateObj) + ':', margin, y);
+      y += 7;
+
+      doc.setFontSize(11);
+      var w1 = underlineWord('Sehatra', indent, y);
+      doc.setFont('helvetica', 'normal');
+      doc.text(': ' + sehatraNames, indent + w1, y);
+      y += 6;
+
+      doc.setFont('helvetica', 'bold');
+      var w2 = underlineWord('Micro', indent, y);
+      doc.setFont('helvetica', 'normal');
+      doc.text(': ' + (microWrapped[0] || '—'), indent + w2, y);
+      for(var i = 1; i < microWrapped.length; i++){
+        doc.text(microWrapped[i], indent + w2, y + 6*i);
+      }
+      y += 6 * microWrapped.length + 8;
+    });
+
+    doc.save('fizarana-anjara-' + todayStr() + '.pdf');
+    await logActivity('EXPORT', 'pdf', dates.join(','), 'Export PDF pour ' + dates.length + ' réunion(s)');
+    await syncFromSupabase();
+    renderActivityLogs();
+    showToast('✓');
+  });
+
+  
+  var expandedMeetingDate = null;
+
+  var savedScrollY = 0;
+  var scrollLocked = false;
+
+  function lockBackgroundScroll(){
+    if(scrollLocked) return;
+    scrollLocked = true;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + savedScrollY + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+
+  function unlockBackgroundScroll(){
+    if(!scrollLocked) return;
+    scrollLocked = false;
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, savedScrollY);
+  }
+
+  function openExpandedMeeting(dateStr){
+    var backdrop = document.getElementById('meetingExpandBackdrop');
+    var card = document.getElementById('meetingExpandCard');
+    var occ = getUpcomingOccurrences(8).find(function(o){ return o.dateStr === dateStr; });
+    if(!occ) return;
+    expandedMeetingDate = dateStr;
+    lockBackgroundScroll();
+
+    var pillText = occ.type === 'weekend' ? 'DIM' : 'SEM';
+    var balAssignments = assignmentsForDate(occ.dateStr, 'baladeurs');
+    var prinAssignments = assignmentsForDate(occ.dateStr, 'principal');
+    var generated = balAssignments.length > 0 || prinAssignments.length > 0;
+
+    var html = '<div class="meeting-expand-head">';
+    html += '<div style="display:flex;align-items:center;gap:8px;">';
+    html += '<span class="badge ' + (occ.skipped ? 'badge-skip' : (generated ? 'badge-done' : 'badge-pending')) + '">' + (occ.skipped ? t('noMeeting') : (generated ? t('assignedBadge') : t('pendingBadge'))) + '</span></div>';
+    html += '<button type="button" class="meeting-expand-close" id="meetingExpandClose" aria-label="Fermer">✕</button>';
+    html += '</div>';
+
+    html += '<div><h3 class="meeting-title" style="margin:0;font-size:20px;">' + meetingLabel(occ) + '</h3>';
+    html += '<p class="meeting-date" style="margin:4px 0 0;">' + frDate(occ.date) + '</p></div>';
+
+    if(occ.skipped){
+      html += '<div class="meeting-expand-block"><p style="margin:0;font-size:14px;color:var(--ink-soft);">' + (occ.reason ? escapeHtml(occ.reason) : '—') + '</p></div>';
+    } else if(!generated){
+      html += '<div class="meeting-expand-block"><button type="button" class="btn btn-primary" style="width:100%;" id="expandGenerateBtn">' + t('generateBtn') + '</button></div>';
+    } else {
+      html += '<div class="meeting-expand-block"><p class="meeting-expand-label">' + t('capPrincipal') + '</p>';
+      if(prinAssignments.length){
+        prinAssignments.forEach(function(rec){
+          rec.slotOwners.forEach(function(ownerId, idx){
+            var perfId = rec.performedBy[idx];
+            var isSub = rec.substituted[idx];
+            html += '<div class="meeting-expand-line">' + escapeHtml(personName(perfId));
+            if(isSub){ html += '<span class="meeting-expand-sub">↔ ' + escapeHtml(personName(ownerId)) + '</span>'; }
+            html += '</div>';
+          });
+        });
+      } else {
+        html += '<div class="meeting-expand-line" style="color:var(--ink-soft);">—</div>';
+      }
+      html += '</div>';
+
+      html += '<div class="meeting-expand-block"><p class="meeting-expand-label">' + t('capBaladeurs') + '</p>';
+      if(balAssignments.length){
+        balAssignments.forEach(function(rec){
+          var p0 = personName(rec.performedBy[0]);
+          var p1 = personName(rec.performedBy[1]);
+          var subNote = '';
+          if(rec.substituted[0] || rec.substituted[1]){
+            var origs = [];
+            if(rec.substituted[0]) origs.push(personName(rec.slotOwners[0]));
+            if(rec.substituted[1]) origs.push(personName(rec.slotOwners[1]));
+            subNote = '<span class="meeting-expand-sub">↔ ' + escapeHtml(origs.join(', ')) + '</span>';
+          }
+          html += '<div class="meeting-expand-line">' + escapeHtml(p0 + ' & ' + p1) + subNote + '</div>';
+        });
+      } else {
+        html += '<div class="meeting-expand-line" style="color:var(--ink-soft);">—</div>';
+      }
+      html += '</div>';
+
+      html += '<div class="square-footer-actions" style="padding-top:6px;">';
+      html += '<button type="button" class="btn btn-small" id="expandUnavailBtn">' + t('unavailBtn') + '</button>';
+      html += '<button type="button" class="btn btn-danger btn-small" id="expandUndoBtn">' + t('undoBtn') + '</button>';
+      html += '</div>';
+    }
+
+    card.innerHTML = html;
+    backdrop.classList.add('open');
+
+    document.getElementById('meetingExpandClose').addEventListener('click', closeExpandedMeeting);
+
+    var genBtn = document.getElementById('expandGenerateBtn');
+    if(genBtn){
+      genBtn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        genBtn.disabled = true;
+        await generateForOccurrence(occ);
+        renderAll();
+        openExpandedMeeting(dateStr);
+      });
+    }
+
+    var unavBtn = document.getElementById('expandUnavailBtn');
+    if(unavBtn){
+      unavBtn.addEventListener('click', function(){
+        if(!requireAdmin()) return;
+        closeExpandedMeeting();
+        openUnavailModal(dateStr);
+      });
+    }
+
+    var undoBtn = document.getElementById('expandUndoBtn');
+    if(undoBtn){
+      undoBtn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        if(!confirm('Annuler toutes les assignations du ' + dateStr + ' ?')) return;
+        var recs = assignments.filter(function(a){ return a.date === dateStr; });
+        for(var i = 0; i < recs.length; i++){ await undoAssignment(recs[i], false); }
+        await syncFromSupabase();
+        closeExpandedMeeting();
+        renderAll();
+      });
+    }
+  }
+
+  function closeExpandedMeeting(){
+    expandedMeetingDate = null;
+    var backdrop = document.getElementById('meetingExpandBackdrop');
+    if(backdrop) backdrop.classList.remove('open');
+    unlockBackgroundScroll();
+  }
+
+  document.getElementById('meetingExpandBackdrop').addEventListener('click', function(e){
+    if(e.target === this) closeExpandedMeeting();
+  });
+
+  function renderAll(){
+    renderReunions();
+    renderPersons();
+    renderEquite();
+    renderSubstitutions();
+    renderParametres();
+    renderActivityLogs();
+    updatePendingBadge();
+    applyStaticI18n();
+  }
+
+  document.querySelectorAll('nav.tabs button, .mobile-tabbar button').forEach(function(btn){
+    btn.addEventListener('click', function(){ switchTab(btn.getAttribute('data-tab')); });
+  });
+})();
+</script>
+
+<script>
+// PWA : le Service Worker ne met en cache que les ressources de cette application.
+// Les appels Supabase (authentification, tables et stockage) restent toujours réseau.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(function (error) { console.warn('Enregistrement PWA impossible :', error); });
+  });
+}
+</script>
+</body>
+</html>
