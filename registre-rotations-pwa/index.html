@@ -931,6 +931,18 @@
   @media (max-width:768px){
     input, select, textarea{font-size:16px !important;}
   }
+  .field .radio-col{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+  .field .radio-opt.wrap{align-items:flex-start;line-height:1.35;}
+  .field .radio-opt.wrap input{margin-top:3px;}
+  .equite-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 14px;}
+  .kpi{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:10px 12px;}
+  .kpi b{display:block;font-size:24px;line-height:1.1;}
+  .kpi span{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);}
+  .kpi.good b{color:var(--teal);}
+  .kpi.warn b{color:var(--rust);}
+  .abs-chip{display:inline-flex;align-items:center;gap:4px;background:var(--line);border-radius:999px;padding:2px 8px;font-size:12px;margin-right:4px;}
+  .abs-del{border:none;background:transparent;cursor:pointer;color:var(--ink-soft);font-size:12px;padding:0 2px;}
+  .abs-del:hover{color:var(--rust);}
 </style>
 </head>
 <body>
@@ -1238,6 +1250,18 @@
     <button class="close-x" id="pauseClose">✕</button>
     <h3 id="pauseTitle">Mettre en pause</h3>
     <div class="field"><label for="pauseReason" data-i18n="reasonLabel">Raison (optionnel)</label><input type="text" id="pauseReason" placeholder="ex. Absence prolongée"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="field"><label for="pauseFrom" data-i18n="pauseFromLabel">Du</label><input type="date" id="pauseFrom"></div>
+      <div class="field"><label for="pauseUntil" data-i18n="pauseUntilLabel">Jusqu’au (optionnel)</label><input type="date" id="pauseUntil"></div>
+    </div>
+    <div class="field">
+      <label data-i18n="pauseApplyLabel">Réunions déjà générées</label>
+      <div class="radio-col">
+        <label class="radio-opt wrap"><input type="radio" name="pauseApply" value="now" checked><span data-i18n="pauseApplyNow">Appliquer tout de suite : replacer ses tours dans les réunions déjà générées</span></label>
+        <label class="radio-opt wrap"><input type="radio" name="pauseApply" value="later"><span data-i18n="pauseApplyLater">À la prochaine génération seulement : les réunions déjà générées ne changent pas</span></label>
+      </div>
+    </div>
+    <p class="login-error" id="pauseError"></p>
     <button class="btn btn-primary" id="pauseConfirm" data-i18n="confirmBtn">Confirmer</button>
   </div>
 </div>
@@ -1410,7 +1434,7 @@
       menuChangePassword:'Changer mon mot de passe',
       noPhoto:'Aucune photo', roleBadgeAdmin:'Administrateur', roleBadgeUser:'Utilisateur',
       promoteBtn:'Désigner admin', demoteBtn:'Rétrograder utilisateur', editBtnShort:'Modifier',
-      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', participatesLabel:'Participes-tu aux rotations ?', participatesYes:'Oui', participatesNo:'Non', participatesHint:'Un administrateur reliera ton compte à ta fiche dans la liste des personnes.', participatesBadgeYes:'Participe', participatesBadgeNo:'Ne participe pas', linkPersonLabel:'Affilié à', noPerson:'— Aucune personne —', createPersonOpt:'➕ Créer la personne', alreadyLinked:'(déjà lié)', linkSaved:'Affiliation enregistrée.', linkedAccountBadge:'Compte lié', meTag:'Moi', notLinkedLabel:'Non affilié', affilSqlHint:'Affiliation indisponible : exécute le SQL d’affiliation dans Supabase.', participatesRequired:'Indique si tu participes aux rotations.', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
+      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', participatesLabel:'Participes-tu aux rotations ?', participatesYes:'Oui', participatesNo:'Non', participatesHint:'Un administrateur reliera ton compte à ta fiche dans la liste des personnes.', participatesBadgeYes:'Participe', participatesBadgeNo:'Ne participe pas', linkPersonLabel:'Affilié à', noPerson:'— Aucune personne —', createPersonOpt:'➕ Créer la personne', alreadyLinked:'(déjà lié)', linkSaved:'Affiliation enregistrée.', linkedAccountBadge:'Compte lié', meTag:'Moi', notLinkedLabel:'Non affilié', affilSqlHint:'Affiliation indisponible : exécute le SQL d’affiliation dans Supabase.', participatesRequired:'Indique si tu participes aux rotations.', pauseFromLabel:'Du', pauseUntilLabel:'Jusqu’au (optionnel)', pauseApplyLabel:'Réunions déjà générées', pauseApplyNow:'Appliquer tout de suite : replacer ses tours dans les réunions déjà générées', pauseApplyLater:'À la prochaine génération seulement : les réunions déjà générées ne changent pas', pauseDateError:'La date de fin doit être après la date de début.', pauseSqlHint:'Exécute le SQL « équité » dans Supabase (colonnes manquantes).', pauseReplaced:'tour(s) replacé(s)', pauseNotReplaced:'sans remplaçant disponible', pauseUntilShort:'jusqu’au', absencesLabel:'Absences prévues :', absenceDelete:'Supprimer cette absence', colTypes:'Sem. / Dim.', colSwaps:'Remplacements', swapsDid:'a remplacé', swapsGot:'remplacé', kpiBal:'Écart baladeurs', kpiPri:'Écart principal', kpiType:'Écart semaine/dimanche', kpiHint:'Plus c’est proche de 0, plus la répartition est équitable.', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
     },
     en: {
       eyebrow:'REGISTRY', appTitle:'Rotation Register',
@@ -1447,7 +1471,7 @@
       menuChangePassword:'Change my password',
       noPhoto:'No photo', roleBadgeAdmin:'Administrator', roleBadgeUser:'User',
       promoteBtn:'Promote to admin', demoteBtn:'Demote to user', editBtnShort:'Edit',
-      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', participatesLabel:'Do you take part in the rotations?', participatesYes:'Yes', participatesNo:'No', participatesHint:'An administrator will link your account to your entry in the people list.', participatesBadgeYes:'Takes part', participatesBadgeNo:'Does not take part', linkPersonLabel:'Linked to', noPerson:'— No person —', createPersonOpt:'➕ Create the person', alreadyLinked:'(already linked)', linkSaved:'Link saved.', linkedAccountBadge:'Linked account', meTag:'Me', notLinkedLabel:'Not linked', affilSqlHint:'Linking unavailable: run the linking SQL in Supabase.', participatesRequired:'Please say whether you take part in the rotations.', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
+      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', participatesLabel:'Do you take part in the rotations?', participatesYes:'Yes', participatesNo:'No', participatesHint:'An administrator will link your account to your entry in the people list.', participatesBadgeYes:'Takes part', participatesBadgeNo:'Does not take part', linkPersonLabel:'Linked to', noPerson:'— No person —', createPersonOpt:'➕ Create the person', alreadyLinked:'(already linked)', linkSaved:'Link saved.', linkedAccountBadge:'Linked account', meTag:'Me', notLinkedLabel:'Not linked', affilSqlHint:'Linking unavailable: run the linking SQL in Supabase.', participatesRequired:'Please say whether you take part in the rotations.', pauseFromLabel:'From', pauseUntilLabel:'Until (optional)', pauseApplyLabel:'Already generated meetings', pauseApplyNow:'Apply now: move their turns in already generated meetings', pauseApplyLater:'Next generation only: already generated meetings stay unchanged', pauseDateError:'The end date must be after the start date.', pauseSqlHint:'Run the “fairness” SQL in Supabase (missing columns).', pauseReplaced:'turn(s) reassigned', pauseNotReplaced:'without an available replacement', pauseUntilShort:'until', absencesLabel:'Planned absences:', absenceDelete:'Remove this absence', colTypes:'Wk / Sun', colSwaps:'Swaps', swapsDid:'covered', swapsGot:'replaced', kpiBal:'Baladeurs spread', kpiPri:'Principal spread', kpiType:'Weekday/Sunday spread', kpiHint:'The closer to 0, the fairer the distribution.', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
     },
     mg: {
       eyebrow:'BOKY', appTitle:'Bokin’ny Fizarana Anjara',
@@ -1484,7 +1508,7 @@
       menuChangePassword:'Ovay ny teny miafina',
       noPhoto:'Tsy misy sary', roleBadgeAdmin:'Admin', roleBadgeUser:'Mpampiasa',
       promoteBtn:'Anondroy ho admin', demoteBtn:'Avereno ho mpampiasa', editBtnShort:'Ovay',
-      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', participatesLabel:'Mandray anjara amin’ny fihodinana ve ianao?', participatesYes:'Eny', participatesNo:'Tsia', participatesHint:'Hampifandraisin’ny administratera amin’ny fanampiny ao amin’ny lisitry ny olona ny kaontinao.', participatesBadgeYes:'Mandray anjara', participatesBadgeNo:'Tsy mandray anjara', linkPersonLabel:'Mifandray amin’i', noPerson:'— Tsy misy olona —', createPersonOpt:'➕ Forony ny olona', alreadyLinked:'(efa mifandray)', linkSaved:'Voatahiry ny fifandraisana.', linkedAccountBadge:'Kaonty mifandray', meTag:'Aho', notLinkedLabel:'Tsy mifandray', affilSqlHint:'Tsy azo ampiasaina ny fifandraisana: ampidiro ny SQL ao Supabase.', participatesRequired:'Lazao raha mandray anjara ianao.', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
+      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', participatesLabel:'Mandray anjara amin’ny fihodinana ve ianao?', participatesYes:'Eny', participatesNo:'Tsia', participatesHint:'Hampifandraisin’ny administratera amin’ny fanampiny ao amin’ny lisitry ny olona ny kaontinao.', participatesBadgeYes:'Mandray anjara', participatesBadgeNo:'Tsy mandray anjara', linkPersonLabel:'Mifandray amin’i', noPerson:'— Tsy misy olona —', createPersonOpt:'➕ Forony ny olona', alreadyLinked:'(efa mifandray)', linkSaved:'Voatahiry ny fifandraisana.', linkedAccountBadge:'Kaonty mifandray', meTag:'Aho', notLinkedLabel:'Tsy mifandray', affilSqlHint:'Tsy azo ampiasaina ny fifandraisana: ampidiro ny SQL ao Supabase.', participatesRequired:'Lazao raha mandray anjara ianao.', pauseFromLabel:'Manomboka', pauseUntilLabel:'Hatramin’ny (tsy voatery)', pauseApplyLabel:'Fihaonana efa voaforona', pauseApplyNow:'Ampiharo avy hatrany: soloy ny anjarany ao amin’ny fihaonana efa voaforona', pauseApplyLater:'Amin’ny fiforonana manaraka ihany: tsy miova ny fihaonana efa voaforona', pauseDateError:'Tsy maintsy aorian’ny daty fanombohana ny daty farany.', pauseSqlHint:'Ampidiro ny SQL « fitovian-jo » ao Supabase (tsy ampy ny tsanganana).', pauseReplaced:'anjara voasoloka', pauseNotReplaced:'tsy nisy solon-tena', pauseUntilShort:'hatramin’ny', absencesLabel:'Tsy fanatrehana voalahatra:', absenceDelete:'Fafao ity tsy fanatrehana ity', colTypes:'Asa. / Alah.', colSwaps:'Fanoloana', swapsDid:'nisolo', swapsGot:'nosoloina', kpiBal:'Elanelana baladeurs', kpiPri:'Elanelana principal', kpiType:'Elanelana andro asa/Alahady', kpiHint:'Arakaraka ny akaikin’ny 0 no marina kokoa ny fizarana.', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
     }
   };
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
@@ -1663,7 +1687,12 @@
         paused: !!r.paused,
         pauseReason: r.pause_reason || '',
         baladeursDates: r.baladeurs_dates || [],
-        principalDates: r.principal_dates || []
+        principalDates: r.principal_dates || [],
+        baseBaladeurs: Number(r.base_baladeurs) || 0,
+        basePrincipal: Number(r.base_principal) || 0,
+        pauseUntil: r.pause_until || '',
+        absences: Array.isArray(r.absences) ? r.absences : [],
+        hasV2Cols: ('base_baladeurs' in r)
       };
     });
 
@@ -1870,6 +1899,7 @@
         await syncFromSupabase();
       }
       var undone = await reconcileSkippedAssignments();
+      if(isAdmin){ try{ await autoReactivateExpiredPauses(); }catch(e){ console.warn('auto reactivate:', e); } }
       renderAll();
       if(undone > 0){ showToast(undone + ' — ' + t('pendingBadge')); }
       else if(pendingAccountsCount() > 0){ showToast(pendingAccountsCount() + ' ' + t('pendingAccountsToast')); }
@@ -2061,14 +2091,14 @@
     if(!value) return null;
     if(value !== '__new__') return value;
     var firstStatus = STATUS_OPTIONS[0];
-    var ins = await sb.from('people').insert({
+    var ins = await insertPersonSafe({
       full_name: profile.display_name,
       photo_url: profile.avatar_url || '',
       group_status: firstStatus,
       status_history: [{ status: firstStatus, date: todayStr() }],
       can_baladeurs: true,
       can_principal: true
-    }).select().single();
+    });
     if(dbFail(ins)) return undefined;
     await logActivity('PERSON', 'person', ins.data && ins.data.id, 'Ajout de la personne : ' + profile.display_name);
     return ins.data.id;
@@ -2349,17 +2379,147 @@
   function taskCount(person, taskType){ return (person[taskType+'Dates'] || []).length; }
   function taskLast(person, taskType){ var arr = person[taskType+'Dates'] || []; return arr.length ? arr[arr.length-1] : null; }
 
-  function eligibleFor(taskType, excludeIds){
+  // =========================================================================
+  // ÉQUITÉ : scores, absences planifiées, équilibre semaine/dimanche, binômes
+  // =========================================================================
+  var TYPE_LAMBDA = 0.8;          // poids de l'équilibre semaine / dimanche dans le classement
+  var FAR_FUTURE = '9999-12-31';
+
+  function isWeekendDate(d){ return new Date(d + 'T00:00:00').getDay() === 0; }
+  function meetingTypeOfDate(d){
+    var a = assignments.find(function(x){ return x.date === d; });
+    return a ? a.meetingType : (isWeekendDate(d) ? 'weekend' : 'midweek');
+  }
+  function fmtYMD(ds){ var q = String(ds || '').split('-'); return q.length === 3 ? q[2] + '/' + q[1] : ds; }
+  // Les colonnes d'équité (base_*, pause_until, absences) existent-elles dans Supabase ?
+  function v2Ready(){ return people.length ? people.some(function(p){ return p.hasV2Cols; }) : true; }
+
+  function baseOf(p, taskType){ return taskType === 'baladeurs' ? (p.baseBaladeurs || 0) : (p.basePrincipal || 0); }
+  function taskScore(p, taskType){ return taskCount(p, taskType) + baseOf(p, taskType); }
+  function midweekCountOf(p, taskType){
+    return (p[taskType + 'Dates'] || []).filter(function(d){ return !isWeekendDate(d); }).length;
+  }
+  function midweekShare(taskType){
+    var all = 0, mid = 0;
+    people.forEach(function(p){
+      var arr = p[taskType + 'Dates'] || [];
+      all += arr.length;
+      mid += arr.filter(function(d){ return !isWeekendDate(d); }).length;
+    });
+    if(all < 20) return taskType === 'baladeurs' ? 0.6 : 0.5;
+    return mid / all;
+  }
+  // Score de classement : tours + correction pour équilibrer réunions de semaine et de dimanche
+  function rankScore(p, taskType, meetingType, share){
+    var total = taskScore(p, taskType);
+    if(!meetingType) return total;
+    var dev = midweekCountOf(p, taskType) - taskCount(p, taskType) * share;
+    return total + TYPE_LAMBDA * (meetingType === 'midweek' ? dev : -dev);
+  }
+  function isUnavailableOn(p, dateStr){
+    if(!dateStr) return !!p.paused;
+    if(p.paused && (!p.pauseUntil || dateStr <= p.pauseUntil)) return true;
+    return (p.absences || []).some(function(a){ return a && a.from && a.from <= dateStr && dateStr <= (a.to || FAR_FUTURE); });
+  }
+
+  function eligibleFor(taskType, excludeIds, dateStr, meetingType){
     excludeIds = excludeIds || [];
     var capKey = taskType === 'baladeurs' ? 'canBaladeurs' : 'canPrincipal';
-    return people.filter(function(p){ return !p.paused && p[capKey] && excludeIds.indexOf(p.id) === -1; })
-      .sort(function(a, b){
-        var ca = taskCount(a, taskType), cb = taskCount(b, taskType);
-        if(ca !== cb) return ca - cb;
-        var la = taskLast(a, taskType), lb = taskLast(b, taskType);
-        if(la !== lb){ if(!la) return -1; if(!lb) return 1; return la < lb ? -1 : 1; }
-        return a.name.localeCompare(b.name);
-      });
+    var mt = meetingType || (dateStr ? meetingTypeOfDate(dateStr) : null);
+    var share = midweekShare(taskType);
+    var pool = people.filter(function(p){ return !isUnavailableOn(p, dateStr) && p[capKey] && excludeIds.indexOf(p.id) === -1; });
+    var rank = {};
+    pool.forEach(function(p){ rank[p.id] = rankScore(p, taskType, mt, share); });
+    // mélange préalable : les égalités parfaites sont tranchées au hasard (tri stable)
+    return shuffle(pool).sort(function(a, b){
+      var ra = rank[a.id], rb = rank[b.id];
+      if(Math.abs(ra - rb) > 1e-9){ return ra - rb; }
+      var la = taskLast(a, taskType), lb = taskLast(b, taskType);
+      if(la !== lb){
+        if(!la) return -1;
+        if(!lb) return 1;
+        return la < lb ? -1 : 1;
+      }
+      return 0;
+    });
+  }
+
+  // Niveau médian des personnes disponibles (sert de point de départ aux nouveaux et aux retours)
+  function medianScore(taskType, excludeId){
+    var capKey = taskType === 'baladeurs' ? 'canBaladeurs' : 'canPrincipal';
+    var today = todayStr();
+    var v = people.filter(function(p){ return p.id !== excludeId && p[capKey] && !isUnavailableOn(p, today); })
+      .map(function(p){ return taskScore(p, taskType); })
+      .sort(function(x, y){ return x - y; });
+    return v.length ? v[Math.floor(v.length / 2)] : 0;
+  }
+  // Rattrapage : la personne repart au niveau médian (jamais en dessous) pour ne pas être surchargée
+  function liftPatch(person){
+    var patch = {};
+    if(!v2Ready()) return patch;
+    if(person.canBaladeurs){
+      var nb = Math.max(person.baseBaladeurs || 0, medianScore('baladeurs', person.id) - taskCount(person, 'baladeurs'));
+      if(nb > (person.baseBaladeurs || 0)) patch.base_baladeurs = nb;
+    }
+    if(person.canPrincipal){
+      var np = Math.max(person.basePrincipal || 0, medianScore('principal', person.id) - taskCount(person, 'principal'));
+      if(np > (person.basePrincipal || 0)) patch.base_principal = np;
+    }
+    return patch;
+  }
+  function basePayloadForNewPerson(){
+    if(!v2Ready()) return {};
+    return { base_baladeurs: Math.max(0, medianScore('baladeurs', null)), base_principal: Math.max(0, medianScore('principal', null)) };
+  }
+  async function insertPersonSafe(payload){
+    var full = Object.assign({}, payload, basePayloadForNewPerson());
+    var res = await sb.from('people').insert(full).select().single();
+    if(res.error && /base_(baladeurs|principal)/.test(res.error.message || '')){
+      res = await sb.from('people').insert(payload).select().single();
+    }
+    return res;
+  }
+
+  // --- Binômes : on évite de remettre ensemble les mêmes personnes ---------------
+  function pairKey(a, b){ return a < b ? a + '|' + b : b + '|' + a; }
+  function buildPairHistory(){
+    var recs = assignments.filter(function(a){ return a.taskType === 'baladeurs' && a.performedBy.length === 2; });
+    var dates = [];
+    recs.forEach(function(r){ if(dates.indexOf(r.date) === -1) dates.push(r.date); });
+    dates.sort();
+    var recent = dates.slice(-6);
+    var hist = {};
+    recs.forEach(function(r){
+      var k = pairKey(r.performedBy[0], r.performedBy[1]);
+      var h = hist[k] || (hist[k] = { n: 0, r: 0 });
+      h.n++;
+      if(recent.indexOf(r.date) !== -1) h.r++;
+    });
+    return hist;
+  }
+  function pairCost(a, b, hist){ var h = hist[pairKey(a, b)]; return h ? h.n + 4 * h.r : 0; }
+  function bestPairing(ids, hist){
+    ids = shuffle(ids);
+    if(ids.length > 12){
+      var rest = ids.slice(), out = [];
+      while(rest.length > 1){
+        var x = rest.shift(), bi = 0, bc = Infinity;
+        rest.forEach(function(y, i){ var c = pairCost(x, y, hist); if(c < bc){ bc = c; bi = i; } });
+        out.push([x, rest.splice(bi, 1)[0]]);
+      }
+      return out;
+    }
+    function solve(list){
+      if(list.length < 2) return { c: 0, p: [] };
+      var x = list[0], best = null;
+      for(var j = 1; j < list.length; j++){
+        var r = solve(list.filter(function(_, k){ return k !== 0 && k !== j; }));
+        var c = pairCost(x, list[j], hist) + r.c;
+        if(!best || c < best.c){ best = { c: c, p: [[x, list[j]]].concat(r.p) }; }
+      }
+      return best;
+    }
+    return solve(ids).p;
   }
 
   function shuffle(arr){
@@ -2368,8 +2528,18 @@
     return a;
   }
 
-  function findDebtFor(personId, taskType){
-    return debts.find(function(d){ return d.creditorId === personId && d.taskType === taskType && !d.resolved; });
+  // Une dette n'est remboursée que si le débiteur est disponible ce jour-là et pas déjà pris dans cette réunion
+  function findDebtFor(personId, taskType, dateStr, taken){
+    taken = taken || [];
+    return debts.find(function(d){
+      if(d.creditorId !== personId || d.taskType !== taskType || d.resolved) return false;
+      if(dateStr){
+        var debtor = people.find(function(pp){ return pp.id === d.debtorId; });
+        if(!debtor || isUnavailableOn(debtor, dateStr)) return false;
+        if(taken.indexOf(d.debtorId) !== -1) return false;
+      }
+      return true;
+    });
   }
   function isDebtActive(d){ return !d.resolved || d.resolvedDate === todayStr(); }
 
@@ -2452,25 +2622,44 @@
     return occ.type === 'midweek' ? 3 : 2;
   }
 
+  // Après une absence planifiée terminée, la personne repart au niveau médian (une seule fois)
+  async function applyAbsenceReturns(dateStr){
+    if(!v2Ready()) return;
+    for(var i = 0; i < people.length; i++){
+      var p = people[i];
+      var abs = p.absences || [];
+      var changed = false;
+      abs.forEach(function(a){ if(a && a.to && a.to < dateStr && !a.lifted){ a.lifted = true; changed = true; } });
+      if(!changed) continue;
+      var patch = liftPatch(p);
+      var upd = Object.assign({ absences: abs, updated_at: new Date().toISOString() }, patch);
+      var r = await sb.from('people').update(upd).eq('id', p.id);
+      if(r.error) throw r.error;
+      if(patch.base_baladeurs !== undefined) p.baseBaladeurs = patch.base_baladeurs;
+      if(patch.base_principal !== undefined) p.basePrincipal = patch.base_principal;
+    }
+  }
+
   async function generateForOccurrence(occ){
     if(!requireAdmin()) return;
     if(!occ) return;
     if(assignmentsForDate(occ.dateStr, 'baladeurs').length || assignmentsForDate(occ.dateStr, 'principal').length) return;
     var pairsNeeded = getPairsNeeded(occ);
-    var prinPool = eligibleFor('principal');
+    try{ await applyAbsenceReturns(occ.dateStr); }catch(err){ console.warn('absence returns:', err); }
+
+    var prinPool = eligibleFor('principal', [], occ.dateStr, occ.type);
     var shortPrin = prinPool.length < 1;
     var prinPerson = prinPool.length > 0 ? prinPool[0] : null;
 
-    var balPool = eligibleFor('baladeurs', prinPerson ? [prinPerson.id] : []);
+    var balPool = eligibleFor('baladeurs', prinPerson ? [prinPerson.id] : [], occ.dateStr, occ.type);
     var balPicked = balPool.slice(0, pairsNeeded * 2);
     var shortBal = balPicked.length < pairsNeeded * 2;
-    var shuffled = shuffle(balPicked);
-    var pairs = [];
-    for(var i = 0; i < shuffled.length; i += 2){ if(shuffled[i+1]) pairs.push([shuffled[i], shuffled[i+1]]); }
+    var pairs = bestPairing(balPicked.map(function(x){ return x.id; }), buildPairHistory());
+    var taken = balPicked.map(function(x){ return x.id; }).concat(prinPerson ? [prinPerson.id] : []);
 
     try{
-      for(var p = 0; p < pairs.length; p++){ await createAssignment(occ, 'baladeurs', [pairs[p][0].id, pairs[p][1].id]); }
-      if(prinPerson){ await createAssignment(occ, 'principal', [prinPerson.id]); }
+      for(var p = 0; p < pairs.length; p++){ await createAssignment(occ, 'baladeurs', [pairs[p][0], pairs[p][1]], taken); }
+      if(prinPerson){ await createAssignment(occ, 'principal', [prinPerson.id], taken); }
     }catch(err){
       console.error('generate error:', err);
       showToast('Erreur : ' + (err && err.message ? err.message : 'génération impossible'));
@@ -2483,16 +2672,18 @@
     showToast(shortBal || shortPrin ? '⚠' : '✓');
   }
 
-  async function createAssignment(occ, taskType, slotOwnerIds){
+  async function createAssignment(occ, taskType, slotOwnerIds, taken){
+    taken = taken || [];
     var performedBy = [], substituted = [], debtCreatedIds = [], debtFulfilledIds = [], debtsToResolve = [];
     for(var i = 0; i < slotOwnerIds.length; i++){
       var ownerId = slotOwnerIds[i];
-      var debt = findDebtFor(ownerId, taskType);
+      var debt = findDebtFor(ownerId, taskType, occ.dateStr, taken);
       if(debt){
         performedBy.push(debt.debtorId);
         substituted.push(true);
         debtFulfilledIds.push(debt.id);
         debtsToResolve.push(debt);
+        taken.push(debt.debtorId);
         debt.resolved = true;
         debt.resolvedDate = occ.dateStr;
       } else {
@@ -2563,7 +2754,7 @@
     }
   }
 
-  async function substitute(record, slotIndex, replacementId){
+  async function substitute(record, slotIndex, replacementId, skipSync){
     var ownerId = record.slotOwners[slotIndex];
     if(record.debtCreatedIds[slotIndex]){
       await sb.from('debts').delete().eq('id', record.debtCreatedIds[slotIndex]);
@@ -2592,7 +2783,7 @@
 
     await logActivity('SUBSTITUTE', 'assignment', record.id,
       personName(replacementId) + ' remplace ' + personName(ownerId) + ' le ' + record.date + ' (' + record.taskType + ')');
-    await syncFromSupabase();
+    if(!skipSync){ await syncFromSupabase(); }
   }
 
   function personName(id){ var p = people.find(function(pp){ return pp.id === id; }); return p ? p.name : '—'; }
@@ -2907,7 +3098,7 @@
       a.performedBy.forEach(function(pid){ usedToday.push(pid); });
       a.slotOwners.forEach(function(pid){ usedToday.push(pid); });
     });
-    var candidates = eligibleFor(item.taskType, usedToday.concat([item.performerId]));
+    var candidates = eligibleFor(item.taskType, usedToday.concat([item.performerId]), unavailContext.dateStr);
     var scroll = document.getElementById('avatarScroll');
     if(candidates.length === 0){
       scroll.innerHTML = '<p style="font-size:12.5px;color:var(--ink-soft);">Aucun remplaçant disponible.</p>';
@@ -3039,14 +3230,14 @@
       if(dbFail(upRes)) return;
       await logActivity('PERSON', 'person', editingPersonId, 'Modification de la fiche de ' + name);
     } else {
-      var ins = await sb.from('people').insert({
+      var ins = await insertPersonSafe({
         full_name: name,
         photo_url: currentPhotoData,
         group_status: newStatus,
         status_history: [{ status: newStatus, date: td }],
         can_baladeurs: canBal,
         can_principal: canPrin
-      }).select().single();
+      });
       if(dbFail(ins)) return;
       await logActivity('PERSON', 'person', ins.data && ins.data.id, 'Ajout de la personne : ' + name);
     }
@@ -3093,7 +3284,16 @@
       html += '<div class="person-main">' + avatarHtml + '<div>';
       html += '<p class="person-name">' + escapeHtml(p.name) + linkedBadge(p.id) + (p.paused ? ' <span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('pauseBtn') + '</span>' : '') + '<span class="status-badge ' + tierClass + '">' + escapeHtml(p.status || STATUS_OPTIONS[0]) + '</span></p>';
       html += '<p class="person-meta">' + t('colBaladeurs') + ': ' + taskCount(p,'baladeurs') + ' · ' + t('colPrincipal') + ': ' + taskCount(p,'principal') + '</p>';
-      if(p.paused && p.pauseReason){ html += '<p class="pause-note">' + escapeHtml(p.pauseReason) + '</p>'; }
+      if(p.paused && (p.pauseReason || p.pauseUntil)){
+        html += '<p class="pause-note">' + escapeHtml(p.pauseReason || '') + (p.pauseUntil ? (p.pauseReason ? ' · ' : '') + t('pauseUntilShort') + ' ' + fmtYMD(p.pauseUntil) : '') + '</p>';
+      }
+      var upcomingAbs = (p.absences || []).map(function(a, i){ return { a: a, i: i }; }).filter(function(x){ return x.a && x.a.from && (!x.a.to || x.a.to >= todayStr()); });
+      if(upcomingAbs.length){
+        html += '<p class="person-meta">' + t('absencesLabel') + ' ' + upcomingAbs.map(function(x){
+          return '<span class="abs-chip">' + escapeHtml(fmtYMD(x.a.from)) + ' → ' + (x.a.to ? escapeHtml(fmtYMD(x.a.to)) : '…') +
+            (isAdmin ? ' <button type="button" class="abs-del" data-id="' + p.id + '" data-i="' + x.i + '" title="' + escapeHtml(t('absenceDelete')) + '">✕</button>' : '') + '</span>';
+        }).join(' ') + '</p>';
+      }
       var links = renderDebtLinks(p.id);
       if(links){ html += '<p class="person-meta">' + links + '</p>'; }
       html += '</div></div>';
@@ -3127,13 +3327,31 @@
         if(!requireAdmin()) return;
         var id = btn.getAttribute('data-id');
         var person = people.find(function(pp){ return pp.id === id; });
-        if(person.paused){ togglePause(person, false, ''); }
+        if(person.paused){ reactivatePerson(person); }
         else {
           pauseTargetId = id;
           document.getElementById('pauseTitle').textContent = t('pauseBtn') + ' — ' + person.name;
           document.getElementById('pauseReason').value = '';
+          document.getElementById('pauseFrom').value = todayStr();
+          document.getElementById('pauseUntil').value = '';
+          document.querySelector('input[name="pauseApply"][value="now"]').checked = true;
+          document.getElementById('pauseError').textContent = '';
           document.getElementById('pauseOverlay').classList.add('open');
         }
+      });
+    });
+    container.querySelectorAll('.abs-del').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        if(!requireAdmin()) return;
+        var person = people.find(function(pp){ return pp.id === btn.getAttribute('data-id'); });
+        if(!person) return;
+        var i = Number(btn.getAttribute('data-i'));
+        var abs = (person.absences || []).filter(function(_, k){ return k !== i; });
+        var r = await sb.from('people').update({ absences: abs, updated_at: new Date().toISOString() }).eq('id', person.id);
+        if(dbFail(r)) return;
+        await logActivity('PERSON', 'person', person.id, 'Absence planifiée supprimée pour ' + person.name);
+        await syncFromSupabase();
+        renderAll();
       });
     });
     container.querySelectorAll('.delete-person-btn').forEach(function(btn){
@@ -3151,22 +3369,196 @@
     });
   }
 
-  async function togglePause(person, paused, reason){
-    var pauseRes = await sb.from('people').update({ paused: paused, pause_reason: paused ? reason : '', updated_at: new Date().toISOString() }).eq('id', person.id);
-    if(dbFail(pauseRes)) return;
-    await logActivity('PERSON', 'person', person.id, (paused ? 'Mise en pause de ' : 'Réactivation de ') + person.name);
+  async function reactivatePerson(person, auto){
+    var patch = Object.assign({ paused: false, pause_reason: '', updated_at: new Date().toISOString() }, v2Ready() ? { pause_until: null } : {}, liftPatch(person));
+    var res = await sb.from('people').update(patch).eq('id', person.id);
+    if(dbFail(res)) return;
+    await logActivity('PERSON', 'person', person.id, (auto ? 'Réactivation automatique de ' : 'Réactivation de ') + person.name);
     await syncFromSupabase();
     renderAll();
   }
+
+  // Fin de pause datée : la personne redevient disponible et repart au niveau médian
+  async function autoReactivateExpiredPauses(){
+    var today = todayStr();
+    var expired = people.filter(function(p){ return p.paused && p.pauseUntil && p.pauseUntil < today; });
+    for(var i = 0; i < expired.length; i++){
+      var p = expired[i];
+      var patch = Object.assign({ paused: false, pause_reason: '', pause_until: null, updated_at: new Date().toISOString() }, liftPatch(p));
+      var r = await sb.from('people').update(patch).eq('id', p.id);
+      if(!r.error){ await logActivity('PERSON', 'person', p.id, 'Réactivation automatique de ' + p.name + ' (fin de pause)'); }
+    }
+    if(expired.length){ await syncFromSupabase(); }
+    return expired.length;
+  }
+
+  // --- Replacement des tours déjà générés quand quelqu'un devient indisponible ---
+  function usedIdsOnDate(dateStr){
+    var ids = [];
+    assignments.filter(function(a){ return a.date === dateStr; }).forEach(function(a){
+      a.performedBy.forEach(function(x){ ids.push(x); });
+      a.slotOwners.forEach(function(x){ ids.push(x); });
+    });
+    return ids;
+  }
+  function pickReplacement(rec, idx, personId){
+    var cands = eligibleFor(rec.taskType, usedIdsOnDate(rec.date).concat([personId]), rec.date, rec.meetingType);
+    if(!cands.length) return null;
+    if(rec.taskType === 'baladeurs' && rec.performedBy.length === 2){
+      // parmi les meilleurs candidats, on évite de reformer un binôme déjà trop vu
+      var partner = rec.performedBy[1 - idx];
+      var hist = buildPairHistory();
+      var share = midweekShare(rec.taskType);
+      var ref = rankScore(cands[0], rec.taskType, rec.meetingType, share);
+      var near = cands.filter(function(c){ return rankScore(c, rec.taskType, rec.meetingType, share) <= ref + 1; }).slice(0, 4);
+      var best = near[0], bc = pairCost(partner, near[0].id, hist);
+      near.forEach(function(c){ var cc = pairCost(partner, c.id, hist); if(cc < bc){ bc = cc; best = c; } });
+      return best;
+    }
+    return cands[0];
+  }
+  // Tour propre de la personne : il passe au remplaçant, sans dette (la personne n'était pas disponible)
+  async function moveTurn(rec, idx, person, repl){
+    var key = rec.taskType + 'Dates';
+    var dbCol = rec.taskType === 'baladeurs' ? 'baladeurs_dates' : 'principal_dates';
+    var i = (person[key] || []).lastIndexOf(rec.date);
+    if(i !== -1){ person[key].splice(i, 1); }
+    repl[key] = (repl[key] || []).concat([rec.date]).sort();
+    rec.slotOwners[idx] = repl.id;
+    rec.performedBy[idx] = repl.id;
+    var r1 = await sb.from('assignments').update({ slot_owners: rec.slotOwners, performed_by: rec.performedBy }).eq('id', rec.id);
+    if(r1.error) throw r1.error;
+    var u1 = { updated_at: new Date().toISOString() }; u1[dbCol] = person[key];
+    var r2 = await sb.from('people').update(u1).eq('id', person.id);
+    if(r2.error) throw r2.error;
+    var u2 = { updated_at: new Date().toISOString() }; u2[dbCol] = repl[key];
+    var r3 = await sb.from('people').update(u2).eq('id', repl.id);
+    if(r3.error) throw r3.error;
+    await logActivity('SUBSTITUTE', 'assignment', rec.id, 'Tour replacé : ' + person.name + ' → ' + repl.name + ' le ' + rec.date + ' (' + rec.taskType + ')');
+  }
+  // La personne remplaçait déjà quelqu'un (ou remboursait une dette) : on change de remplaçant
+  async function replaceSubstitute(rec, idx, repl){
+    if(rec.debtFulfilledIds[idx]){
+      var rd = await sb.from('debts').update({ resolved: false, resolved_date: null }).eq('id', rec.debtFulfilledIds[idx]);
+      if(rd.error) throw rd.error;
+      var dd = debts.find(function(x){ return x.id === rec.debtFulfilledIds[idx]; });
+      if(dd){ dd.resolved = false; dd.resolvedDate = null; }
+      rec.debtFulfilledIds[idx] = null;
+      var ra = await sb.from('assignments').update({ debt_fulfilled_ids: rec.debtFulfilledIds }).eq('id', rec.id);
+      if(ra.error) throw ra.error;
+    }
+    await substitute(rec, idx, repl.id, true);
+  }
+  async function reassignTurnsFor(person, fromDate, toDate){
+    var report = { replaced: 0, failed: 0 };
+    var recs = assignments.filter(function(a){ return a.date >= fromDate && a.date <= toDate && a.performedBy.indexOf(person.id) !== -1; })
+      .sort(function(x, y){ return x.date < y.date ? -1 : (x.date > y.date ? 1 : 0); });
+    for(var r = 0; r < recs.length; r++){
+      var rec = recs[r];
+      for(var idx = 0; idx < rec.performedBy.length; idx++){
+        if(rec.performedBy[idx] !== person.id) continue;
+        var repl = pickReplacement(rec, idx, person.id);
+        if(!repl){ report.failed++; continue; }
+        if(!rec.substituted[idx] && rec.slotOwners[idx] === person.id){ await moveTurn(rec, idx, person, repl); }
+        else { await replaceSubstitute(rec, idx, repl); }
+        report.replaced++;
+      }
+    }
+    if(report.replaced || report.failed){
+      await logActivity('PERSON', 'person', person.id, 'Replacement des tours de ' + person.name + ' : ' + report.replaced + ' replacé(s), ' + report.failed + ' sans remplaçant');
+    }
+    return report;
+  }
+
   document.getElementById('pauseClose').addEventListener('click', function(){ document.getElementById('pauseOverlay').classList.remove('open'); });
-  document.getElementById('pauseConfirm').addEventListener('click', function(){
+  document.getElementById('pauseConfirm').addEventListener('click', async function(){
+    var btn = this;
+    var errEl = document.getElementById('pauseError');
+    errEl.textContent = '';
     var person = people.find(function(pp){ return pp.id === pauseTargetId; });
+    if(!person) return;
     var reason = document.getElementById('pauseReason').value.trim();
-    document.getElementById('pauseOverlay').classList.remove('open');
-    if(person){ togglePause(person, true, reason); }
+    var today = todayStr();
+    var from = document.getElementById('pauseFrom').value || today;
+    var until = document.getElementById('pauseUntil').value || '';
+    if(until && until < from){ errEl.textContent = t('pauseDateError'); return; }
+    var applyChoice = document.querySelector('input[name="pauseApply"]:checked');
+    var applyNow = !applyChoice || applyChoice.value !== 'later';
+    var startsNow = from <= today;
+    btn.disabled = true;
+    try{
+      var res;
+      var nowIso = new Date().toISOString();
+      if(startsNow){
+        var patch = { paused: true, pause_reason: reason, updated_at: nowIso };
+        if(until || v2Ready()){ patch.pause_until = until || null; }
+        res = await sb.from('people').update(patch).eq('id', person.id);
+      } else {
+        var abs = (person.absences || []).concat([{ from: from, to: until, reason: reason }]);
+        res = await sb.from('people').update({ absences: abs, updated_at: nowIso }).eq('id', person.id);
+      }
+      if(res.error){
+        errEl.textContent = /pause_until|absences/.test(res.error.message || '') ? t('pauseSqlHint') : (res.error.message || 'Erreur');
+        return;
+      }
+      document.getElementById('pauseOverlay').classList.remove('open');
+      await logActivity('PERSON', 'person', person.id,
+        (startsNow ? 'Mise en pause de ' : 'Indisponibilité planifiée de ') + person.name + ' (' + from + (until ? ' → ' + until : ' → …') + ')' +
+        (applyNow ? ' — tours replacés dans les réunions générées' : ' — à partir de la prochaine génération'));
+      await syncFromSupabase();
+      var msg = '';
+      if(applyNow){
+        var fresh = people.find(function(pp){ return pp.id === person.id; });
+        var rep = await reassignTurnsFor(fresh, from > today ? from : today, until || FAR_FUTURE);
+        await syncFromSupabase();
+        msg = rep.replaced + ' ' + t('pauseReplaced') + (rep.failed ? ' · ' + rep.failed + ' ' + t('pauseNotReplaced') : '');
+      }
+      renderAll();
+      if(msg){ showToast(msg); }
+    }catch(err){
+      console.error('pause error:', err);
+      document.getElementById('pauseOverlay').classList.remove('open');
+      showToast('Erreur : ' + (err && err.message ? err.message : 'pause impossible'));
+      await syncFromSupabase();
+      renderAll();
+    }finally{
+      btn.disabled = false;
+    }
   });
 
   // Équité
+  function swapStats(){
+    var out = {};
+    assignments.forEach(function(a){
+      a.performedBy.forEach(function(pid, i){
+        var owner = a.slotOwners[i];
+        if(pid !== owner){
+          (out[pid] = out[pid] || { did: 0, got: 0 }).did++;
+          (out[owner] = out[owner] || { did: 0, got: 0 }).got++;
+        }
+      });
+    });
+    return out;
+  }
+  function equiteSummaryHtml(){
+    var active = people.filter(function(p){ return !p.paused; });
+    function spread(taskType){
+      var capKey = taskType === 'baladeurs' ? 'canBaladeurs' : 'canPrincipal';
+      var v = active.filter(function(p){ return p[capKey]; }).map(function(p){ return taskScore(p, taskType); });
+      return v.length ? Math.max.apply(null, v) - Math.min.apply(null, v) : 0;
+    }
+    var shB = midweekShare('baladeurs'), shP = midweekShare('principal');
+    var devs = active.map(function(p){
+      return (midweekCountOf(p,'baladeurs') - taskCount(p,'baladeurs') * shB) + (midweekCountOf(p,'principal') - taskCount(p,'principal') * shP);
+    });
+    var typeSpread = devs.length ? Math.round((Math.max.apply(null, devs) - Math.min.apply(null, devs)) * 10) / 10 : 0;
+    function kpi(label, value, good, warn){
+      return '<div class="kpi ' + (value <= good ? 'good' : (value > warn ? 'warn' : '')) + '"><b>' + value + '</b><span>' + label + '</span></div>';
+    }
+    return '<div class="equite-kpis">' + kpi(t('kpiBal'), spread('baladeurs'), 1, 3) + kpi(t('kpiPri'), spread('principal'), 1, 3) + kpi(t('kpiType'), typeSpread, 2, 5) + '</div>' +
+      '<p class="person-meta" style="margin:-6px 0 14px;">' + t('kpiHint') + '</p>';
+  }
+
   function renderEquite(){
     var container = document.getElementById('equiteTable');
     if(!loaded){ container.innerHTML = ''; return; }
@@ -3175,7 +3567,8 @@
       return;
     }
     var sorted = people.slice().sort(function(a,b){ return (taskCount(a,'baladeurs')+taskCount(a,'principal')) - (taskCount(b,'baladeurs')+taskCount(b,'principal')); });
-    var html = '<table class="data-table"><thead><tr><th>' + t('colPerson') + '</th><th>' + t('colBaladeurs') + '</th><th>' + t('colLast') + '</th><th>' + t('colPrincipal') + '</th><th>' + t('colLast') + '</th><th>' + t('colStatus') + '</th></tr></thead><tbody>';
+    var swaps = swapStats();
+    var html = equiteSummaryHtml() + '<table class="data-table"><thead><tr><th>' + t('colPerson') + '</th><th>' + t('colBaladeurs') + '</th><th>' + t('colLast') + '</th><th>' + t('colPrincipal') + '</th><th>' + t('colLast') + '</th><th>' + t('colTypes') + '</th><th>' + t('colSwaps') + '</th><th>' + t('colStatus') + '</th></tr></thead><tbody>';
     sorted.forEach(function(p){
       var statusParts = [];
       if(p.paused) statusParts.push('<span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('pauseBtn') + '</span>');
@@ -3186,6 +3579,11 @@
       html += '<td style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);">' + (taskLast(p,'baladeurs') || '—') + '</td>';
       html += '<td>' + renderTally(taskCount(p,'principal')) + '</td>';
       html += '<td style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);">' + (taskLast(p,'principal') || '—') + '</td>';
+      var midN = midweekCountOf(p,'baladeurs') + midweekCountOf(p,'principal');
+      var wkN = taskCount(p,'baladeurs') + taskCount(p,'principal') - midN;
+      var sw = swaps[p.id] || { did: 0, got: 0 };
+      html += '<td style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);white-space:nowrap;">' + midN + ' / ' + wkN + '</td>';
+      html += '<td style="font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);white-space:nowrap;">' + t('swapsDid') + ' ' + sw.did + '<br>' + t('swapsGot') + ' ' + sw.got + '</td>';
       html += '<td>' + (statusParts.join(' ') || '—') + '</td></tr>';
     });
     html += '</tbody></table>';
@@ -3196,7 +3594,8 @@
   document.getElementById('refreshEquiteBtn').addEventListener('click', async function(){
     if(!requireAdmin()) return;
     if(!confirm('Réinitialiser tous les compteurs de tours ?')) return;
-    await sb.from('people').update({ baladeurs_dates: [], principal_dates: [], updated_at: new Date().toISOString() }).neq('id', '00000000-0000-0000-0000-000000000000');
+    var rstRes = await sb.from('people').update(Object.assign({ baladeurs_dates: [], principal_dates: [], updated_at: new Date().toISOString() }, v2Ready() ? { base_baladeurs: 0, base_principal: 0 } : {})).neq('id', '00000000-0000-0000-0000-000000000000');
+    if(dbFail(rstRes)) return;
     await logActivity('PERSON', 'equite', null, 'Réinitialisation générale des compteurs de tours');
     await syncFromSupabase();
     renderAll();
