@@ -17,3 +17,11 @@ Le shell de l'application peut s'ouvrir depuis le cache après une première vis
 
 ## Sécurité
 La clé publique/publishable côté navigateur n'est pas une clé `service_role`. Vérifiez que les politiques RLS Supabase protègent toutes les tables et le stockage.
+
+## Messagerie et statut en ligne (v8)
+1. Dans Supabase : SQL Editor -> collez et exécutez le fichier `messagerie.sql` (une seule fois).
+2. Un nouvel onglet « Messages » apparaît : discussion générale + messages privés, pastille verte « en ligne »,
+   « Vu il y a… », indicateur « écrit… », accusé « Vu », badge de messages non lus.
+3. Le statut en ligne utilise Supabase Realtime (Presence), sans table supplémentaire.
+   Chaque utilisateur peut décocher « Apparaître en ligne » dans l'onglet Messages.
+4. Les messages nécessitent Internet (comme le reste des écritures).

@@ -950,6 +950,91 @@
   .nb-stale{background:#fde1dc;color:#8a1f12;border-bottom:1px solid #f1b3a9;}
   .nb-update{background:#1f2d3d;color:#fff;}
   .nb-btn{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:3px 12px;font:inherit;font-weight:700;cursor:pointer;}
+
+  /* ===================== MESSAGERIE + STATUT EN LIGNE ===================== */
+  .mobile-tab-btn{position:relative;}
+  .tab-badge{display:none;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:99px;background:#E41E3F;color:#fff;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;letter-spacing:0;vertical-align:1px;}
+  .tab-badge.on{display:inline-block;}
+  .m-tab-badge{display:none;position:absolute;top:0;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#E41E3F;color:#fff;font-size:10px;font-weight:800;line-height:17px;text-align:center;}
+  .m-tab-badge.on{display:block;}
+  .av-wrap{position:relative;display:inline-flex;flex-shrink:0;}
+  .pdot{display:none;position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#31A24C;border:2px solid #fff;}
+  .av-wrap.is-online .pdot{display:block;}
+  #profileAvatar{position:relative;}
+  #profileAvatar.is-online::after{content:'';position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#31A24C;border:2px solid #fff;}
+
+  .chat-hint{background:#FFF7E6;border:1px solid #F0D9A8;color:#7A5A12;border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:12px;}
+  .chat-shell{display:grid;grid-template-columns:320px 1fr;height:min(680px, calc(100dvh - 250px));min-height:460px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(31,45,61,0.05);}
+  .chat-side{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:#fff;}
+  .chat-side-head{padding:14px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .chat-side-head h3{margin:0;font-size:19px;font-weight:800;color:var(--navy);}
+  .chat-switch{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-soft);cursor:pointer;user-select:none;}
+  .chat-switch input{accent-color:#31A24C;margin:0;}
+  .chat-search{padding:0 14px 10px;}
+  .chat-search input{width:100%;font-family:var(--font-body);font-size:14px;padding:9px 14px;border:none;background:#F0F2F5;border-radius:99px;color:var(--ink);outline:none;}
+  .chat-online-strip{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none;}
+  .chat-online-strip::-webkit-scrollbar{display:none;}
+  .chat-online-strip:empty{display:none;}
+  .chat-online-item{display:flex;flex-direction:column;align-items:center;gap:4px;width:52px;flex-shrink:0;background:none;border:none;padding:0;cursor:pointer;font-family:var(--font-body);}
+  .chat-online-item small{font-size:10.5px;color:var(--ink-soft);max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .chat-conv-list{flex:1;min-height:0;overflow-y:auto;padding:0 8px 8px;}
+  .chat-conv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-radius:10px;padding:9px 8px;cursor:pointer;font-family:var(--font-body);color:var(--ink);}
+  .chat-conv:hover{background:#F0F2F5;}
+  .chat-conv.active{background:#E7F0FA;}
+  .chat-conv .cc-main{flex:1;min-width:0;}
+  .chat-conv .cc-name{font-size:14px;font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .chat-conv .cc-last{font-size:12.5px;color:var(--ink-soft);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .chat-conv .cc-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+  .chat-conv .cc-time{font-size:11px;color:var(--ink-soft);}
+  .chat-conv.unread .cc-name,.chat-conv.unread .cc-last{font-weight:800;color:var(--ink);}
+  .chat-conv .cc-badge{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--teal);color:#fff;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;}
+  .chat-general-av{background:linear-gradient(145deg,#4A6FA5,#35547D);border:none;color:#fff;}
+  .chat-general-av svg{width:55%;height:55%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .chat-no-people{padding:18px 12px;text-align:center;font-size:13px;color:var(--ink-soft);}
+
+  .chat-main{display:flex;flex-direction:column;min-height:0;min-width:0;background:#fff;}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);min-height:62px;}
+  .chat-head .ch-text{min-width:0;}
+  .chat-head .ch-name{font-weight:700;font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .chat-head .ch-sub{font-size:12px;color:var(--ink-soft);display:block;}
+  .chat-head .ch-sub.on{color:#31A24C;font-weight:600;}
+  .chat-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:none;background:#F0F2F5;color:var(--navy);cursor:pointer;flex-shrink:0;}
+  .chat-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+  .chat-body{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;background:#fff;}
+  .chat-empty{margin:auto;text-align:center;color:var(--ink-soft);font-size:14px;padding:20px;}
+  .cm-day{align-self:center;font-size:11px;color:var(--ink-soft);margin:12px 0 8px;text-transform:capitalize;}
+  .cm-row{display:flex;align-items:flex-end;gap:8px;margin-top:2px;max-width:100%;}
+  .cm-row.first{margin-top:8px;}
+  .cm-row.mine{justify-content:flex-end;}
+  .cm-av{width:28px;flex-shrink:0;}
+  .cm-col{display:flex;flex-direction:column;max-width:min(72%,520px);min-width:0;}
+  .cm-row.mine .cm-col{align-items:flex-end;}
+  .cm-name{font-size:11.5px;color:var(--ink-soft);margin:0 0 2px 12px;}
+  .cm-bubble{padding:8px 13px;border-radius:18px;font-size:14.5px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;background:#EEF0F3;color:var(--ink);}
+  .cm-row.mine .cm-bubble{background:var(--teal);color:#fff;cursor:pointer;}
+  .cm-bubble.pending{opacity:.6;}
+  .cm-row.theirs:not(.first) .cm-bubble{border-top-left-radius:5px;}
+  .cm-row.theirs:not(.last) .cm-bubble{border-bottom-left-radius:5px;}
+  .cm-row.mine:not(.first) .cm-bubble{border-top-right-radius:5px;}
+  .cm-row.mine:not(.last) .cm-bubble{border-bottom-right-radius:5px;}
+  .cm-meta{font-size:10.5px;color:var(--ink-soft);margin:3px 6px 2px;}
+  .cm-del{display:none;background:none;border:none;color:var(--rust);font-size:11.5px;font-weight:600;cursor:pointer;padding:2px 6px;font-family:var(--font-body);}
+  .cm-row.show-actions .cm-del{display:inline-block;}
+  .chat-typing{min-height:20px;padding:0 16px 4px;font-size:12px;color:var(--ink-soft);font-style:italic;}
+  .chat-form{display:flex;align-items:flex-end;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff;}
+  .chat-form textarea{flex:1;resize:none;max-height:120px;min-height:38px;font-family:var(--font-body);font-size:15px;line-height:1.35;padding:9px 14px;border:none;background:#F0F2F5;border-radius:20px;color:var(--ink);outline:none;}
+  .chat-send{width:38px;height:38px;flex-shrink:0;border:none;border-radius:50%;background:var(--teal);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+  .chat-send:disabled{opacity:.45;cursor:default;}
+  .chat-send svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  @media (max-width: 768px){
+    .chat-shell{grid-template-columns:1fr;height:calc(100dvh - 215px);min-height:420px;border-radius:14px;}
+    .chat-shell .chat-main{display:none;}
+    .chat-shell.has-conv .chat-side{display:none;}
+    .chat-shell.has-conv .chat-main{display:flex;}
+    .chat-back{display:inline-flex;}
+    .chat-form textarea{font-size:16px;}
+    .cm-col{max-width:80%;}
+  }
 </style>
 </head>
 <body>
@@ -1070,6 +1155,7 @@
       <button data-tab="substitutions" data-i18n="tabSubstitutions">Substitutions</button>
       <button data-tab="parametres" data-i18n="tabParametres">Semaines sans réunion</button>
       <button data-tab="activites" data-i18n="tabActivites">Activités</button>
+      <button data-tab="messages"><span data-i18n="tabMessages">Messages</span><span class="tab-badge" id="msgBadgeNav"></span></button>
     </nav>
 
     <section class="panel active" id="panel-reunions">
@@ -1181,6 +1267,30 @@
       </div>
       <div id="activityLogsTable"></div>
     </section>
+
+    <section class="panel" id="panel-messages">
+      <div class="chat-hint" id="chatHint" style="display:none;"></div>
+      <div class="chat-shell" id="chatShell">
+        <aside class="chat-side">
+          <div class="chat-side-head">
+            <h3 data-i18n="chatTitle">Discussions</h3>
+            <label class="chat-switch"><input type="checkbox" id="chatShowOnline" checked><span data-i18n="chatShowOnline">Apparaître en ligne</span></label>
+          </div>
+          <div class="chat-search"><input type="text" id="chatSearch" autocomplete="off"></div>
+          <div class="chat-online-strip" id="chatOnlineStrip"></div>
+          <div class="chat-conv-list" id="chatConvList"></div>
+        </aside>
+        <div class="chat-main">
+          <div class="chat-head" id="chatHead"></div>
+          <div class="chat-body" id="chatBody"></div>
+          <div class="chat-typing" id="chatTyping"></div>
+          <form class="chat-form" id="chatForm" autocomplete="off">
+            <textarea id="chatInput" rows="1" maxlength="2000"></textarea>
+            <button type="submit" class="chat-send" id="chatSendBtn" data-i18n-title="chatSend" aria-label="Envoyer"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></button>
+          </form>
+        </div>
+      </div>
+    </section>
   </div>
 
     <!-- BARRE DE NAVIGATION MOBILE FLOTTANTE EN BAS -->
@@ -1209,6 +1319,11 @@
         <button type="button" class="mobile-tab-btn" data-tab="activites">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
           <span class="m-tab-label" data-i18n="tabActivites">Activités</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="messages">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span class="m-tab-label" data-i18n="tabMessages">Messages</span>
+          <span class="m-tab-badge" id="msgBadgeMobile"></span>
         </button>
       </nav>
     </div>
@@ -1520,6 +1635,37 @@
       lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', participatesLabel:'Mandray anjara amin’ny fihodinana ve ianao?', participatesYes:'Eny', participatesNo:'Tsia', participatesHint:'Hampifandraisin’ny administratera amin’ny fanampiny ao amin’ny lisitry ny olona ny kaontinao.', participatesBadgeYes:'Mandray anjara', participatesBadgeNo:'Tsy mandray anjara', linkPersonLabel:'Mifandray amin’i', noPerson:'— Tsy misy olona —', createPersonOpt:'➕ Forony ny olona', alreadyLinked:'(efa mifandray)', linkSaved:'Voatahiry ny fifandraisana.', linkedAccountBadge:'Kaonty mifandray', meTag:'Aho', notLinkedLabel:'Tsy mifandray', affilSqlHint:'Tsy azo ampiasaina ny fifandraisana: ampidiro ny SQL ao Supabase.', participatesRequired:'Lazao raha mandray anjara ianao.', pauseFromLabel:'Manomboka', pauseUntilLabel:'Hatramin’ny (tsy voatery)', pauseApplyLabel:'Fihaonana efa voaforona', pauseApplyNow:'Ampiharo avy hatrany: soloy ny anjarany ao amin’ny fihaonana efa voaforona', pauseApplyLater:'Amin’ny fiforonana manaraka ihany: tsy miova ny fihaonana efa voaforona', pauseDateError:'Tsy maintsy aorian’ny daty fanombohana ny daty farany.', pauseSqlHint:'Ampidiro ny SQL « fitovian-jo » ao Supabase (tsy ampy ny tsanganana).', pauseReplaced:'anjara voasoloka', pauseNotReplaced:'tsy nisy solon-tena', pauseUntilShort:'hatramin’ny', absencesLabel:'Tsy fanatrehana voalahatra:', absenceDelete:'Fafao ity tsy fanatrehana ity', colTypes:'Asa. / Alah.', colSwaps:'Fanoloana', swapsDid:'nisolo', swapsGot:'nosoloina', kpiBal:'Elanelana baladeurs', kpiPri:'Elanelana principal', kpiType:'Elanelana andro asa/Alahady', kpiHint:'Arakaraka ny akaikin’ny 0 no marina kokoa ny fizarana.', offlineTitle:'Tsy misy aterineto', offlineDataFrom:'angona tamin’ny', offlineReadonly:'famakiana fotsiny', offlineStale:'angona efa tranainy: mifandraisa mba hanavao azy', offlineBlocked:'Tsy misy aterineto: tsy azo ovaina. Mifandraisa vao manova.', offlineToast:'Tsy misy aterineto: aseho ny angona voatahiry farany.', refreshNow:'Havaozina', stillOffline:'Mbola tsy misy aterineto.', dataUpdated:'Voavao ny angona.', backOnline:'Niverina ny aterineto — voavao ny angona.', updateAvailable:'Misy dikan-teny vaovao ny rindrambaiko.', updateNow:'Havaozina', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
     }
   };
+  Object.assign(I18N.fr, {
+    tabMessages:'Messages', chatTitle:'Discussions', chatGeneral:'Discussion générale', chatGeneralSub:'Tout le monde',
+    chatSearch:'Rechercher une personne', chatType:'Écrivez un message…', chatSend:'Envoyer',
+    chatEmpty:'Aucun message pour l’instant. Dites bonjour 👋', chatPick:'Choisissez une discussion',
+    chatOnline:'En ligne', chatOffline:'Hors ligne', chatSeenNow:'Vu à l’instant', chatSeenAgo:'Vu il y a {d}',
+    chatUnitMin:'min', chatUnitHour:'h', chatUnitDay:'j', chatToday:'Aujourd’hui', chatYesterday:'Hier',
+    chatTyping:'écrit…', chatTypingMany:'Plusieurs personnes écrivent…', chatDelete:'Retirer', chatSeen:'Vu',
+    chatYou:'Vous : ', chatBack:'Retour', chatNoPeople:'Aucune personne trouvée', chatShowOnline:'Apparaître en ligne',
+    chatSqlHint:'Messagerie indisponible : exécute le fichier messagerie.sql dans Supabase (SQL Editor), puis recharge.'
+  });
+  Object.assign(I18N.en, {
+    tabMessages:'Messages', chatTitle:'Chats', chatGeneral:'General chat', chatGeneralSub:'Everyone',
+    chatSearch:'Search people', chatType:'Type a message…', chatSend:'Send',
+    chatEmpty:'No messages yet. Say hello 👋', chatPick:'Select a conversation',
+    chatOnline:'Online', chatOffline:'Offline', chatSeenNow:'Active just now', chatSeenAgo:'Active {d} ago',
+    chatUnitMin:'min', chatUnitHour:'h', chatUnitDay:'d', chatToday:'Today', chatYesterday:'Yesterday',
+    chatTyping:'is typing…', chatTypingMany:'Several people are typing…', chatDelete:'Unsend', chatSeen:'Seen',
+    chatYou:'You: ', chatBack:'Back', chatNoPeople:'No one found', chatShowOnline:'Show when I’m online',
+    chatSqlHint:'Messaging unavailable: run messagerie.sql in Supabase (SQL Editor), then reload.'
+  });
+  Object.assign(I18N.mg, {
+    tabMessages:'Hafatra', chatTitle:'Resaka', chatGeneral:'Resaka ankapobeny', chatGeneralSub:'Ny rehetra',
+    chatSearch:'Hikaroka olona', chatType:'Soraty ny hafatra…', chatSend:'Alefa',
+    chatEmpty:'Mbola tsy misy hafatra. Miarahaba 👋', chatPick:'Fidio ny resaka',
+    chatOnline:'An-tserasera', chatOffline:'Tsy an-tserasera', chatSeenNow:'Hita vao izao', chatSeenAgo:'Hita {d} lasa',
+    chatUnitMin:'min', chatUnitHour:'ora', chatUnitDay:'andro', chatToday:'Androany', chatYesterday:'Omaly',
+    chatTyping:'manoratra…', chatTypingMany:'Maro no manoratra…', chatDelete:'Esory', chatSeen:'Hita',
+    chatYou:'Ianao : ', chatBack:'Hiverina', chatNoPeople:'Tsy nahitana olona', chatShowOnline:'Aseho rehefa an-tserasera aho',
+    chatSqlHint:'Tsy azo ampiasaina ny hafatra: ampidiro ny messagerie.sql ao Supabase (SQL Editor), avy eo avereno ny pejy.'
+  });
+
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
 
   var weekdayNameToOffset = { lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4 };
@@ -2059,6 +2205,7 @@
   });
 
   function resetToLogin(){
+    stopMessaging();
     currentUser = null; currentProfile = null; isAdmin = false; loaded = false;
     offlineMode = false; snapshotSavedAt = null; renderNetBanner();
     profiles = []; people = []; assignments = []; debts = []; activityLogs = [];
@@ -2139,6 +2286,7 @@
       var undone = await reconcileSkippedAssignments();
       if(isAdmin){ try{ await autoReactivateExpiredPauses(); }catch(e){ console.warn('auto reactivate:', e); } }
       renderAll();
+      startMessaging().catch(function(e){ console.warn('messagerie:', e); });
       if(undone > 0){ showToast(undone + ' — ' + t('pendingBadge')); }
       else if(pendingAccountsCount() > 0){ showToast(pendingAccountsCount() + ' ' + t('pendingAccountsToast')); }
     }catch(err){
@@ -3042,7 +3190,7 @@
   function personName(id){ var p = people.find(function(pp){ return pp.id === id; }); return p ? p.name : '—'; }
   function meetingLabel(occ){ return occ.type === 'weekend' ? t('meetingWeekend') : t('meetingMidweek'); }
 
-  var TAB_ORDER = ['reunions', 'personnes', 'equite', 'substitutions', 'parametres', 'activites'];
+  var TAB_ORDER = ['reunions', 'personnes', 'equite', 'substitutions', 'parametres', 'activites', 'messages'];
 
   function switchTab(name){
     if(TAB_ORDER.indexOf(name) === -1) return;
@@ -3057,6 +3205,7 @@
       p.style.opacity = '';
       p.classList.toggle('active', p.id === 'panel-' + name);
     });
+    if(name === 'messages'){ onChatTabShown(); }
   }
 
   (function initMobileSwipeNavigation(){
@@ -3089,6 +3238,7 @@
         if(el.classList && (el.classList.contains('data-table') || el.classList.contains('avatar-scroll') || el.classList.contains('mobile-tabbar'))){
           if(el.scrollWidth > el.clientWidth + 2) return true;
         }
+        if(el.classList && (el.classList.contains('chat-shell') || el.classList.contains('chat-online-strip'))) return true;
         el = el.parentElement;
       }
       return false;
@@ -4343,6 +4493,486 @@
     if(e.target === this) closeExpandedMeeting();
   });
 
+  // =========================================================================
+  // MESSAGERIE + STATUT EN LIGNE (Supabase Realtime : Presence + postgres_changes)
+  // =========================================================================
+  var CHAT_GENERAL = 'general';
+  var CHAT_HIDE_KEY = 'registre_hide_presence';
+  var CHAT_READ_KEY = 'registre_chat_general_read';
+  var chat = {
+    started:false, uid:null, presenceCh:null, presenceReady:false, msgCh:null,
+    online:{}, lastSeen:{}, lastSeenDb:{}, msgs:[], ready:false, failed:false,
+    active:null, typing:{}, typingSentAt:0, search:'', pingTimer:null, noLastSeenCol:false
+  };
+  var chatVisibilityBound = false;
+
+  function $c(id){ return document.getElementById(id); }
+  function chatLocale(){ return currentLang === 'en' ? 'en-GB' : 'fr-FR'; }
+  function chatHidden(){ try{ return localStorage.getItem(CHAT_HIDE_KEY) === '1'; }catch(e){ return false; } }
+  function chatName(p){ return (p && (p.display_name || p.email)) || '—'; }
+  function chatPeers(){
+    return profiles.filter(function(p){
+      return p.id !== chat.uid && (p.status === undefined || p.status === null || p.status === 'approved');
+    });
+  }
+  function chatProfile(id){ return profiles.find(function(p){ return p.id === id; }) || null; }
+  function chatKeyOf(m){ return m.recipient_id ? (m.sender_id === chat.uid ? m.recipient_id : m.sender_id) : CHAT_GENERAL; }
+  function chatMsgsOf(key){ return chat.msgs.filter(function(m){ return chatKeyOf(m) === key; }); }
+  function chatGeneralRead(){ try{ return Number(localStorage.getItem(CHAT_READ_KEY + ':' + chat.uid)) || 0; }catch(e){ return 0; } }
+  function chatSetGeneralRead(ms){ try{ localStorage.setItem(CHAT_READ_KEY + ':' + chat.uid, String(ms)); }catch(e){} }
+  function chatUnread(key){
+    if(key === CHAT_GENERAL){
+      var since = chatGeneralRead();
+      return chat.msgs.filter(function(m){ return !m.recipient_id && m.sender_id !== chat.uid && new Date(m.created_at).getTime() > since; }).length;
+    }
+    return chat.msgs.filter(function(m){ return m.recipient_id === chat.uid && m.sender_id === key && !m.read_at; }).length;
+  }
+  function chatTotalUnread(){
+    var n = chatUnread(CHAT_GENERAL);
+    chatPeers().forEach(function(p){ n += chatUnread(p.id); });
+    return n;
+  }
+
+  function chatSameDay(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function chatTime(iso){ return new Date(iso).toLocaleTimeString(chatLocale(), { hour:'2-digit', minute:'2-digit' }); }
+  function chatListTime(iso){
+    var d = new Date(iso);
+    return chatSameDay(d, new Date()) ? chatTime(iso) : d.toLocaleDateString(chatLocale(), { day:'numeric', month:'short' });
+  }
+  function chatDayLabel(d){
+    var now = new Date();
+    if(chatSameDay(d, now)) return t('chatToday');
+    if(chatSameDay(d, addDays(now, -1))) return t('chatYesterday');
+    return d.toLocaleDateString(chatLocale(), { weekday:'long', day:'numeric', month:'long' });
+  }
+  function chatSeenText(uid){
+    if(chat.online[uid]) return t('chatOnline');
+    var iso = chat.lastSeen[uid] || chat.lastSeenDb[uid];
+    if(!iso) return t('chatOffline');
+    var mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if(mins < 1) return t('chatSeenNow');
+    var d;
+    if(mins < 60) d = mins + ' ' + t('chatUnitMin');
+    else if(mins < 1440) d = Math.floor(mins / 60) + ' ' + t('chatUnitHour');
+    else d = Math.floor(mins / 1440) + ' ' + t('chatUnitDay');
+    return t('chatSeenAgo').replace('{d}', d);
+  }
+
+  var CHAT_ICON = '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>';
+  function chatAvatar(p, cls){
+    var name = chatName(p);
+    var url = p && p.avatar_url ? safeCssUrl(p.avatar_url) : '';
+    var av = url
+      ? '<span class="avatar ' + (cls || '') + '" style="background-image:url(\'' + url + '\');"></span>'
+      : '<span class="avatar ' + (cls || '') + '">' + escapeHtml(name.charAt(0).toUpperCase()) + '</span>';
+    var on = !!(p && p.id !== chat.uid && chat.online[p.id]);
+    return '<span class="av-wrap' + (on ? ' is-online' : '') + '">' + av + '<i class="pdot"></i></span>';
+  }
+  function chatGeneralAvatar(cls){ return '<span class="avatar chat-general-av ' + (cls || '') + '">' + CHAT_ICON + '</span>'; }
+
+  // ---------- Démarrage / arrêt ----------
+  async function startMessaging(){
+    if(!sb || !currentUser || offlineMode) return;
+    if(chat.started && chat.uid === currentUser.id) return;
+    stopMessaging();
+    chat.started = true;
+    chat.uid = currentUser.id;
+    chatBindVisibility();
+    setupChatPresence();
+    await loadChatMessages();
+    if(!chat.started) return;
+    if(!chat.failed) setupChatMessageChannel();
+    chat.pingTimer = setInterval(function(){ chatPing(false); }, 2 * 60 * 1000);
+    chatPing(false);
+    chatRefreshUi();
+  }
+
+  function stopMessaging(){
+    if(chat.pingTimer){ clearInterval(chat.pingTimer); chat.pingTimer = null; }
+    try{ if(chat.presenceCh && sb){ sb.removeChannel(chat.presenceCh); } }catch(e){}
+    try{ if(chat.msgCh && sb){ sb.removeChannel(chat.msgCh); } }catch(e){}
+    Object.keys(chat.typing).forEach(function(k){ Object.keys(chat.typing[k]).forEach(function(u){ clearTimeout(chat.typing[k][u]); }); });
+    chat.started = false; chat.uid = null; chat.presenceCh = null; chat.presenceReady = false; chat.msgCh = null;
+    chat.online = {}; chat.lastSeen = {}; chat.lastSeenDb = {}; chat.msgs = []; chat.ready = false; chat.failed = false;
+    chat.active = null; chat.typing = {}; chat.search = '';
+    var shell = $c('chatShell'); if(shell) shell.classList.remove('has-conv');
+    chatRefreshUi();
+  }
+
+  // ---------- Présence (statut en ligne) ----------
+  function setupChatPresence(){
+    var ch = sb.channel('registre-presence', { config: { presence: { key: chat.uid }, broadcast: { self: false } } });
+    ch.on('presence', { event: 'sync' }, function(){
+      var st = ch.presenceState(), on = {};
+      Object.keys(st).forEach(function(k){ on[k] = true; });
+      chat.online = on;
+      chatRefreshUi();
+      renderChatThread(false);
+    });
+    ch.on('presence', { event: 'leave' }, function(e){
+      if(e && e.key){ chat.lastSeen[e.key] = new Date().toISOString(); }
+    });
+    ch.on('broadcast', { event: 'typing' }, function(msg){
+      var p = (msg && msg.payload) || {};
+      var key = p.to === CHAT_GENERAL ? CHAT_GENERAL : (p.to === chat.uid ? p.from : null);
+      if(!key || !p.from || p.from === chat.uid) return;
+      chat.typing[key] = chat.typing[key] || {};
+      clearTimeout(chat.typing[key][p.from]);
+      chat.typing[key][p.from] = setTimeout(function(){ delete chat.typing[key][p.from]; renderChatTyping(); }, 3500);
+      renderChatTyping();
+    });
+    ch.subscribe(function(status){
+      if(status === 'SUBSCRIBED'){ chat.presenceReady = true; chatTrackPresence(); }
+    });
+    chat.presenceCh = ch;
+    chat.presenceReady = false;
+  }
+
+  function chatTrackPresence(){
+    var ch = chat.presenceCh;
+    if(!ch || !chat.presenceReady) return;
+    try{
+      if(chatHidden() || document.visibilityState === 'hidden'){ ch.untrack(); }
+      else { ch.track({ at: new Date().toISOString() }); }
+    }catch(e){ console.warn('présence:', e); }
+  }
+
+  function chatPing(force){
+    if(chat.noLastSeenCol || !sb || !chat.uid || offlineMode || chatHidden()) return;
+    if(!force && document.visibilityState === 'hidden') return;
+    sb.from('profiles').update({ last_seen_at: new Date().toISOString() }).eq('id', chat.uid).then(function(r){
+      if(r && r.error && /last_seen_at/.test(r.error.message || '')){ chat.noLastSeenCol = true; }
+    }, function(){});
+  }
+
+  async function refreshChatLastSeen(){
+    if(!sb || !chat.started || offlineMode) return;
+    try{
+      var r = await sb.from('profiles').select('id,last_seen_at');
+      if(r.error || !r.data) return;
+      var map = {};
+      r.data.forEach(function(row){ if(row.last_seen_at) map[row.id] = row.last_seen_at; });
+      chat.lastSeenDb = map;
+      renderChatHead(); renderChatList();
+    }catch(e){}
+  }
+
+  function chatBindVisibility(){
+    if(chatVisibilityBound) return;
+    chatVisibilityBound = true;
+    document.addEventListener('visibilitychange', function(){
+      if(!chat.started) return;
+      if(document.visibilityState === 'visible'){
+        chatTrackPresence(); chatPing(false);
+        loadChatMessages().then(function(){ chatRefreshUi(); renderChatThread(false); markChatRead(chat.active); });
+      } else {
+        chatPing(true); chatTrackPresence();
+      }
+    });
+    window.addEventListener('online', function(){
+      if(!chat.started) return;
+      loadChatMessages().then(function(){ chatRefreshUi(); renderChatThread(false); });
+    });
+  }
+
+  // ---------- Messages ----------
+  async function loadChatMessages(){
+    try{
+      var r = await sb.from('messages').select('*').order('created_at', { ascending: false }).limit(600);
+      if(r.error){ console.warn('messagerie:', r.error); chat.failed = true; chat.ready = true; return; }
+      chat.failed = false;
+      var pending = chat.msgs.filter(function(m){ return m._pending; });
+      chat.msgs = (r.data || []).slice().reverse().concat(pending);
+      if(!chatGeneralRead()){ chatSetGeneralRead(Date.now()); }
+      chat.ready = true;
+    }catch(e){
+      console.warn('messagerie:', e);
+      if(!isNetworkError(e)) chat.failed = true;
+      chat.ready = true;
+    }
+  }
+
+  function setupChatMessageChannel(){
+    var ch = sb.channel('registre-messages-' + chat.uid);
+    ch.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, function(p){ onChatIncoming(p.new); });
+    ch.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'messages' }, function(p){
+      var row = p.new; if(!row) return;
+      var m = chat.msgs.find(function(x){ return x.id === row.id; });
+      if(m){ m.read_at = row.read_at; renderChatThread(false); }
+    });
+    ch.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'messages' }, function(p){
+      var id = p.old && p.old.id; if(!id) return;
+      chat.msgs = chat.msgs.filter(function(x){ return x.id !== id; });
+      renderChatThread(false); chatRefreshUi();
+    });
+    ch.subscribe();
+    chat.msgCh = ch;
+  }
+
+  function chatViewing(key){
+    var panel = $c('panel-messages');
+    return !!(panel && panel.classList.contains('active') && document.visibilityState === 'visible' && chat.active === key);
+  }
+
+  function onChatIncoming(m){
+    if(!m || chat.msgs.some(function(x){ return x.id === m.id; })) return;
+    chat.msgs.push(m);
+    var key = chatKeyOf(m);
+    if(m.sender_id !== chat.uid){
+      if(chat.typing[key] && chat.typing[key][m.sender_id]){ clearTimeout(chat.typing[key][m.sender_id]); delete chat.typing[key][m.sender_id]; }
+      if(chatViewing(key)){ markChatRead(key); }
+      else { showToast('💬 ' + chatName(chatProfile(m.sender_id)) + ' : ' + String(m.body).slice(0, 60)); }
+    }
+    if(chat.active === key){ renderChatThread(true); renderChatTyping(); }
+    chatRefreshUi();
+  }
+
+  function markChatRead(key){
+    if(!key || !chatViewing(key)) return;
+    if(key === CHAT_GENERAL){
+      var msgs = chatMsgsOf(CHAT_GENERAL);
+      chatSetGeneralRead(msgs.length ? new Date(msgs[msgs.length - 1].created_at).getTime() : Date.now());
+      updateChatBadges(); renderChatList();
+      return;
+    }
+    var ids = chat.msgs.filter(function(m){ return m.recipient_id === chat.uid && m.sender_id === key && !m.read_at && !m._pending; }).map(function(m){ return m.id; });
+    if(!ids.length) return;
+    var nowIso = new Date().toISOString();
+    chat.msgs.forEach(function(m){ if(ids.indexOf(m.id) !== -1){ m.read_at = nowIso; } });
+    updateChatBadges(); renderChatList();
+    if(offlineMode) return;
+    sb.from('messages').update({ read_at: nowIso }).in('id', ids).then(function(){}, function(){});
+  }
+
+  async function sendChat(){
+    var inp = $c('chatInput');
+    var body = (inp.value || '').trim();
+    if(!body || !chat.active || !chat.started) return;
+    if(offlineMode || !navigator.onLine){ showToast(t('offlineBlocked')); return; }
+    if(body.length > 2000) body = body.slice(0, 2000);
+    var key = chat.active;
+    var recipient = key === CHAT_GENERAL ? null : key;
+    var tmp = { id: 'tmp-' + Date.now() + '-' + Math.random().toString(36).slice(2), sender_id: chat.uid, recipient_id: recipient, body: body, created_at: new Date().toISOString(), read_at: null, _pending: true };
+    chat.msgs.push(tmp);
+    inp.value = ''; chatAutosize();
+    renderChatThread(true); renderChatList();
+    var res;
+    try{ res = await sb.from('messages').insert({ sender_id: chat.uid, recipient_id: recipient, body: body }).select().single(); }
+    catch(err){ res = { error: err }; }
+    chat.msgs = chat.msgs.filter(function(x){ return x.id !== tmp.id; });
+    if(res.error || !res.data){
+      showToast('Erreur : ' + ((res.error && res.error.message) || 'envoi impossible'));
+      if(!inp.value) inp.value = body;
+      chatAutosize();
+    } else if(!chat.msgs.some(function(x){ return x.id === res.data.id; })){
+      chat.msgs.push(res.data);
+    }
+    renderChatThread(true); chatRefreshUi();
+  }
+
+  async function deleteChatMessage(id){
+    var m = chat.msgs.find(function(x){ return x.id === id; });
+    if(!m || m.sender_id !== chat.uid) return;
+    if(offlineMode || !navigator.onLine){ showToast(t('offlineBlocked')); return; }
+    chat.msgs = chat.msgs.filter(function(x){ return x.id !== id; });
+    renderChatThread(false); chatRefreshUi();
+    var r = await sb.from('messages').delete().eq('id', id);
+    if(r && r.error){
+      showToast('Erreur : ' + r.error.message);
+      chat.msgs.push(m);
+      chat.msgs.sort(function(a, b){ return new Date(a.created_at) - new Date(b.created_at); });
+      renderChatThread(false); chatRefreshUi();
+    }
+  }
+
+  function chatNotifyTyping(){
+    if(!chat.presenceCh || !chat.presenceReady || !chat.active || chatHidden()) return;
+    var now = Date.now();
+    if(now - chat.typingSentAt < 2500) return;
+    chat.typingSentAt = now;
+    try{ chat.presenceCh.send({ type: 'broadcast', event: 'typing', payload: { from: chat.uid, to: chat.active } }); }catch(e){}
+  }
+
+  // ---------- Rendu ----------
+  function updateChatBadges(){
+    var n = chat.started ? chatTotalUnread() : 0;
+    var txt = n > 99 ? '99+' : String(n);
+    ['msgBadgeNav', 'msgBadgeMobile'].forEach(function(id){
+      var el = $c(id); if(!el) return;
+      el.textContent = n ? txt : '';
+      el.classList.toggle('on', n > 0);
+    });
+  }
+
+  function chatConvEntries(){
+    var q = (chat.search || '').trim().toLowerCase();
+    var entries = chatPeers().map(function(p){
+      var list = chatMsgsOf(p.id);
+      return { key: p.id, profile: p, last: list.length ? list[list.length - 1] : null };
+    });
+    if(q){ entries = entries.filter(function(e){ return chatName(e.profile).toLowerCase().indexOf(q) !== -1; }); }
+    entries.sort(function(a, b){
+      var ta = a.last ? new Date(a.last.created_at).getTime() : 0;
+      var tb = b.last ? new Date(b.last.created_at).getTime() : 0;
+      if(ta !== tb) return tb - ta;
+      var oa = chat.online[a.key] ? 1 : 0, ob = chat.online[b.key] ? 1 : 0;
+      if(oa !== ob) return ob - oa;
+      return chatName(a.profile).localeCompare(chatName(b.profile));
+    });
+    return entries;
+  }
+
+  function chatPreview(m){
+    if(!m) return '';
+    return (m.sender_id === chat.uid ? t('chatYou') : '') + String(m.body).replace(/\s+/g, ' ');
+  }
+
+  function renderChatOnlineStrip(){
+    var box = $c('chatOnlineStrip'); if(!box) return;
+    var on = chatPeers().filter(function(p){ return chat.online[p.id]; });
+    box.innerHTML = on.map(function(p){
+      return '<button type="button" class="chat-online-item" data-conv="' + escapeHtml(p.id) + '">' + chatAvatar(p, '') + '<small>' + escapeHtml(chatName(p).split(' ')[0]) + '</small></button>';
+    }).join('');
+  }
+
+  function renderChatList(){
+    var box = $c('chatConvList'); if(!box) return;
+    var q = (chat.search || '').trim().toLowerCase();
+    var html = '';
+    if(!q || t('chatGeneral').toLowerCase().indexOf(q) !== -1){
+      var gl = chatMsgsOf(CHAT_GENERAL), gLast = gl.length ? gl[gl.length - 1] : null, gu = chatUnread(CHAT_GENERAL);
+      html += '<button type="button" class="chat-conv' + (chat.active === CHAT_GENERAL ? ' active' : '') + (gu ? ' unread' : '') + '" data-conv="' + CHAT_GENERAL + '">' +
+        chatGeneralAvatar('') +
+        '<span class="cc-main"><span class="cc-name">' + escapeHtml(t('chatGeneral')) + '</span><span class="cc-last">' + escapeHtml(gLast ? ((gLast.sender_id === chat.uid ? t('chatYou') : chatName(chatProfile(gLast.sender_id)).split(' ')[0] + ' : ') + String(gLast.body).replace(/\s+/g, ' ')) : t('chatGeneralSub')) + '</span></span>' +
+        '<span class="cc-side">' + (gLast ? '<span class="cc-time">' + escapeHtml(chatListTime(gLast.created_at)) + '</span>' : '') + (gu ? '<span class="cc-badge">' + gu + '</span>' : '') + '</span></button>';
+    }
+    var entries = chatConvEntries();
+    entries.forEach(function(e){
+      var u = chatUnread(e.key);
+      html += '<button type="button" class="chat-conv' + (chat.active === e.key ? ' active' : '') + (u ? ' unread' : '') + '" data-conv="' + escapeHtml(e.key) + '">' +
+        chatAvatar(e.profile, '') +
+        '<span class="cc-main"><span class="cc-name">' + escapeHtml(chatName(e.profile)) + '</span><span class="cc-last">' + escapeHtml(e.last ? chatPreview(e.last) : chatSeenText(e.key)) + '</span></span>' +
+        '<span class="cc-side">' + (e.last ? '<span class="cc-time">' + escapeHtml(chatListTime(e.last.created_at)) + '</span>' : '') + (u ? '<span class="cc-badge">' + u + '</span>' : '') + '</span></button>';
+    });
+    if(!entries.length && q){ html += '<div class="chat-no-people">' + escapeHtml(t('chatNoPeople')) + '</div>'; }
+    box.innerHTML = html;
+  }
+
+  function renderChatHead(){
+    var head = $c('chatHead'); if(!head) return;
+    var back = '<button type="button" class="chat-back" id="chatBackBtn" aria-label="' + escapeHtml(t('chatBack')) + '"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>';
+    if(!chat.active){ head.innerHTML = back; return; }
+    if(chat.active === CHAT_GENERAL){
+      var n = chatPeers().filter(function(p){ return chat.online[p.id]; }).length + (chat.online[chat.uid] ? 1 : 0);
+      head.innerHTML = back + chatGeneralAvatar('') + '<span class="ch-text"><span class="ch-name">' + escapeHtml(t('chatGeneral')) + '</span><span class="ch-sub' + (n ? ' on' : '') + '">' + n + ' ' + escapeHtml(t('chatOnline').toLowerCase()) + '</span></span>';
+      return;
+    }
+    var p = chatProfile(chat.active);
+    head.innerHTML = back + chatAvatar(p, '') + '<span class="ch-text"><span class="ch-name">' + escapeHtml(chatName(p)) + '</span><span class="ch-sub' + (chat.online[chat.active] ? ' on' : '') + '">' + escapeHtml(chatSeenText(chat.active)) + '</span></span>';
+  }
+
+  function renderChatTyping(){
+    var el = $c('chatTyping'); if(!el) return;
+    var names = [];
+    if(chat.active && chat.typing[chat.active]){
+      names = Object.keys(chat.typing[chat.active]).map(function(u){ return chatName(chatProfile(u)).split(' ')[0]; });
+    }
+    el.textContent = !names.length ? '' : (names.length === 1 ? names[0] + ' ' + t('chatTyping') : t('chatTypingMany'));
+  }
+
+  function renderChatThread(scrollEnd){
+    var body = $c('chatBody'); if(!body) return;
+    if(!chat.active){ body.innerHTML = '<div class="chat-empty">' + escapeHtml(t('chatPick')) + '</div>'; return; }
+    var list = chatMsgsOf(chat.active);
+    if(!list.length){ body.innerHTML = '<div class="chat-empty">' + escapeHtml(t('chatEmpty')) + '</div>'; return; }
+    var nearBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 80;
+    var general = chat.active === CHAT_GENERAL, html = '', prevDay = null, lastMine = -1;
+    list.forEach(function(m, i){ if(m.sender_id === chat.uid) lastMine = i; });
+    list.forEach(function(m, i){
+      var d = new Date(m.created_at), dayKey = d.toDateString();
+      if(dayKey !== prevDay){ html += '<div class="cm-day">' + escapeHtml(chatDayLabel(d)) + '</div>'; prevDay = dayKey; }
+      var mine = m.sender_id === chat.uid, prev = list[i - 1], next = list[i + 1];
+      var first = !prev || prev.sender_id !== m.sender_id || new Date(prev.created_at).toDateString() !== dayKey || (d - new Date(prev.created_at)) > 300000;
+      var last = !next || next.sender_id !== m.sender_id || new Date(next.created_at).toDateString() !== dayKey || (new Date(next.created_at) - d) > 300000;
+      var sender = chatProfile(m.sender_id);
+      html += '<div class="cm-row ' + (mine ? 'mine' : 'theirs') + (first ? ' first' : '') + (last ? ' last' : '') + '" data-id="' + escapeHtml(String(m.id)) + '">' +
+        (!mine ? '<div class="cm-av">' + (last ? chatAvatar(sender, 'avatar-sm') : '') + '</div>' : '') +
+        '<div class="cm-col">' +
+        (!mine && general && first ? '<div class="cm-name">' + escapeHtml(chatName(sender)) + '</div>' : '') +
+        '<div class="cm-bubble' + (m._pending ? ' pending' : '') + '">' + escapeHtml(m.body) + '</div>' +
+        (mine && !m._pending ? '<button type="button" class="cm-del" data-del="' + escapeHtml(String(m.id)) + '">' + escapeHtml(t('chatDelete')) + '</button>' : '') +
+        (last ? '<div class="cm-meta">' + escapeHtml(chatTime(m.created_at)) + (mine && !general && i === lastMine && m.read_at ? ' · ' + escapeHtml(t('chatSeen')) : '') + '</div>' : '') +
+        '</div></div>';
+    });
+    body.innerHTML = html;
+    if(scrollEnd || nearBottom){ body.scrollTop = body.scrollHeight; }
+  }
+
+  function chatRefreshUi(){
+    var pa = $c('profileAvatar');
+    if(pa) pa.classList.toggle('is-online', !!(chat.started && chat.online[chat.uid] && !offlineMode));
+    var inp = $c('chatInput'); if(inp) inp.placeholder = t('chatType');
+    var s = $c('chatSearch'); if(s) s.placeholder = t('chatSearch');
+    var hint = $c('chatHint'); if(hint){ hint.style.display = chat.failed ? '' : 'none'; hint.textContent = t('chatSqlHint'); }
+    var shell = $c('chatShell'); if(shell) shell.style.display = chat.failed ? 'none' : '';
+    var tg = $c('chatShowOnline'); if(tg) tg.checked = !chatHidden();
+    renderChatOnlineStrip(); renderChatList(); renderChatHead(); renderChatTyping(); updateChatBadges();
+  }
+
+  function openChat(key){
+    chat.active = key;
+    var shell = $c('chatShell'); if(shell) shell.classList.add('has-conv');
+    renderChatHead(); renderChatList(); renderChatThread(true); renderChatTyping();
+    markChatRead(key);
+    if(window.innerWidth > 768){ var inp = $c('chatInput'); if(inp) inp.focus(); }
+  }
+
+  function onChatTabShown(){
+    if(!chat.started) return;
+    refreshChatLastSeen();
+    if(!chat.active && window.innerWidth > 768){ openChat(CHAT_GENERAL); return; }
+    chatRefreshUi(); renderChatThread(true); markChatRead(chat.active);
+  }
+
+  function chatAutosize(){
+    var inp = $c('chatInput'); if(!inp) return;
+    inp.style.height = 'auto';
+    inp.style.height = Math.min(inp.scrollHeight, 120) + 'px';
+  }
+
+  // ---------- Événements ----------
+  $c('chatForm').addEventListener('submit', function(e){ e.preventDefault(); sendChat(); });
+  $c('chatInput').addEventListener('input', function(){ chatAutosize(); if(this.value) chatNotifyTyping(); });
+  $c('chatInput').addEventListener('keydown', function(e){
+    var coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+    if(e.key === 'Enter' && !e.shiftKey && !coarse && !e.isComposing){ e.preventDefault(); sendChat(); }
+  });
+  $c('chatSearch').addEventListener('input', function(){ chat.search = this.value; renderChatList(); });
+  $c('chatShowOnline').addEventListener('change', function(){
+    try{ localStorage.setItem(CHAT_HIDE_KEY, this.checked ? '0' : '1'); }catch(e){}
+    chatTrackPresence();
+    if(this.checked) chatPing(false);
+  });
+  function chatConvClick(e){
+    var b = e.target.closest('[data-conv]');
+    if(b){ openChat(b.getAttribute('data-conv')); }
+  }
+  $c('chatConvList').addEventListener('click', chatConvClick);
+  $c('chatOnlineStrip').addEventListener('click', chatConvClick);
+  $c('chatHead').addEventListener('click', function(e){
+    if(e.target.closest('#chatBackBtn')){
+      chat.active = null;
+      $c('chatShell').classList.remove('has-conv');
+      renderChatList(); renderChatHead(); renderChatThread(false);
+    }
+  });
+  $c('chatBody').addEventListener('click', function(e){
+    var del = e.target.closest('[data-del]');
+    if(del){ deleteChatMessage(del.getAttribute('data-del')); return; }
+    var bubble = e.target.closest('.cm-row.mine .cm-bubble');
+    if(bubble){ bubble.closest('.cm-row').classList.toggle('show-actions'); }
+  });
+
   function renderAll(){
     renderReunions();
     renderPersons();
@@ -4353,6 +4983,7 @@
     updatePendingBadge();
     applyStaticI18n();
     renderNetBanner();
+    chatRefreshUi();
   }
 
   document.querySelectorAll('nav.tabs button, .mobile-tabbar button').forEach(function(btn){
