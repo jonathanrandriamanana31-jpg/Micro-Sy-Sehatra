@@ -1199,6 +1199,34 @@
   .hm-row{display:flex;align-items:center;gap:8px;width:100%;border:none;background:none;text-align:left;font:inherit;font-size:14px;padding:8px 0;border-bottom:1px solid #EEF1F6;cursor:pointer;color:var(--ink);}
   .hm-row:last-child{border-bottom:none;} .hm-row time{margin-left:auto;font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
   .hm-task span{font-size:12.5px;}
+  /* Réservé aux admins : masqué pour les simples utilisateurs */
+  body:not(.is-admin) .square-footer-actions,
+  body:not(.is-admin) .generate-btn,
+  body:not(.is-admin) .undo-btn,
+  body:not(.is-admin) .unavail-open-btn,
+  body:not(.is-admin) #expandGenerateBtn,
+  body:not(.is-admin) #expandUnavailBtn,
+  body:not(.is-admin) #expandUndoBtn,
+  body:not(.is-admin) #panel-personnes .toolbar,
+  body:not(.is-admin) #openAddPerson,
+  body:not(.is-admin) .edit-person-btn,
+  body:not(.is-admin) .pause-toggle-btn,
+  body:not(.is-admin) .delete-person-btn,
+  body:not(.is-admin) .abs-del,
+  body:not(.is-admin) #panel-equite .toolbar,
+  body:not(.is-admin) #refreshEquiteBtn,
+  body:not(.is-admin) #refreshSubsBtn,
+  body:not(.is-admin) .toggle-resolve-btn,
+  body:not(.is-admin) .delete-debt-btn,
+  body:not(.is-admin) #panel-parametres > .section-title,
+  body:not(.is-admin) #panel-parametres > .inline-form,
+  body:not(.is-admin) .remove-exc,
+  body:not(.is-admin) #clearLogsBtn,
+  body:not(.is-admin) #profileMenu [data-action="accounts"]{display:none !important;}
+  body:not(.is-admin) .cap-check{pointer-events:none;}
+  .hm-pdf{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .hm-pdf p{margin:4px 0 0;color:var(--ink-soft);font-size:13px;}
+  .hm-pdf-btns{display:flex;gap:8px;}
   body.kb-open .mobile-tabbar-wrap{display:none !important;}
   body.kb-open .home-top-utility, body.kb-open .home-greeting-hero, body.kb-open nav.tabs{display:none !important;}
   @media (max-width:600px){ .notif-panel{left:12px;width:auto;max-width:none;} }
@@ -1884,6 +1912,8 @@
   Object.assign(I18N.en, {"tabAccueil": "Home", "pageSub_accueil": "Your feed: what concerns you and what is happening in the group.", "pageSub_reunions": "Upcoming meetings and rotations.", "hmBell": "Notifications", "hmMarkAll": "Mark all as read", "hmNotifTitle": "Stay informed", "hmNotifDesc": "Get alerted about your messages and your tasks (today / tomorrow).", "hmNotifEnable": "Turn on notifications", "hmNotifOn": "Notifications enabled", "hmNotifOnBody": "You will be alerted about messages and your tasks.", "hmNotifDenied": "Notifications are blocked: allow them in your browser settings for this site.", "hmNotifIos": "On iPhone: add the app to your Home Screen first (Share → Add to Home Screen), then reopen it.", "hmNotifNo": "This browser does not support notifications.", "hmNotifEmpty": "No notifications yet.", "hmComposePh": "What’s new, {n}?", "hmPublish": "Post", "hmForYou": "For you", "hmNoLink": "Your account is not linked to a person in the register yet: ask an admin to link it to see your tasks here.", "hmNoTask": "No upcoming task for you.", "hmAll": "All", "hmFMe": "About me", "hmFMsg": "Messages", "hmFAct": "Activity", "hmPrivate": "Private message", "hmGeneral": "General chat", "hmActivity": "Activity", "hmReply": "Reply", "hmEmpty": "Nothing to show yet.", "hmUpcoming": "Upcoming meetings", "hmYou": "You", "hmOnline": "Online", "hmNobody": "Nobody online.", "hmToday": "Today", "hmTomorrow": "Tomorrow", "hmInDays": "In {n} days", "hmNow": "Just now", "hmOwe": "Turns I owe", "hmDue": "Turns owed to me"});
   Object.assign(I18N.fr, {"hmNext": "Votre prochaine tâche", "hmUnread1": "message non lu", "hmUnreadN": "messages non lus", "hmOpenChat": "Ouvrir la messagerie", "hmYouOwe": "Vous devez un tour ({r}) à {n}", "hmOwesYou": "{n} vous doit un tour ({r})", "hmDebtsT": "Tours à rendre", "hmAboutYou": "Vous concernant", "hmDone": "Tours effectués", "hmRole": "Votre rôle"});
   Object.assign(I18N.en, {"hmNext": "Your next task", "hmUnread1": "unread message", "hmUnreadN": "unread messages", "hmOpenChat": "Open messages", "hmYouOwe": "You owe a turn ({r}) to {n}", "hmOwesYou": "{n} owes you a turn ({r})", "hmDebtsT": "Turns to give back", "hmAboutYou": "About you", "hmDone": "Turns done", "hmRole": "Your role"});
+  Object.assign(I18N.fr, {"hmPdfTitle": "Rotations en PDF", "hmPdfDesc": "{n} réunion(s) à venir avec leurs assignations.", "hmPdfNone": "Aucune rotation générée pour le moment.", "hmPdfView": "Voir le PDF", "hmPdfSave": "Télécharger"});
+  Object.assign(I18N.en, {"hmPdfTitle": "Rotations as PDF", "hmPdfDesc": "{n} upcoming meeting(s) with their assignments.", "hmPdfNone": "No rotation generated yet.", "hmPdfView": "View PDF", "hmPdfSave": "Download"});
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
 
   var weekdayNameToOffset = { lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4 };
@@ -2272,6 +2302,7 @@
       profiles = raw.profiles;
       currentProfile = profiles.find(function(p){ return p.id === currentUser.id; }) || null;
       isAdmin = !!(currentProfile && currentProfile.role === 'admin');
+      document.body.classList.toggle('is-admin', isAdmin);
       if(currentProfile && currentUser.email){ rememberAccount(currentUser.email, currentProfile.display_name, currentProfile.avatar_url); }
     }
 
@@ -2424,7 +2455,7 @@
 
   function resetToLogin(){
     stopMessaging();
-    currentUser = null; currentProfile = null; isAdmin = false; loaded = false;
+    currentUser = null; currentProfile = null; isAdmin = false; loaded = false; document.body.classList.remove('is-admin');
     offlineMode = false; snapshotSavedAt = null; renderNetBanner();
     profiles = []; people = []; assignments = []; debts = []; activityLogs = [];
     config = { weekdayOverrides:{}, manualSkips:[], recurringSkips:[], pairOverrides:[] };
@@ -4515,21 +4546,7 @@
   });
 
   // Export PDF
-  document.getElementById('selectAllGenerated').addEventListener('click', function(){
-    getUpcomingOccurrences(8).forEach(function(occ){
-      if(!occ.skipped && (assignmentsForDate(occ.dateStr,'baladeurs').length || assignmentsForDate(occ.dateStr,'principal').length)){ selectedMeetingDates.add(occ.dateStr); }
-    });
-    renderReunions();
-  });
-  document.getElementById('clearMeetingSelection').addEventListener('click', function(){ selectedMeetingDates.clear(); renderReunions(); });
-
-  document.getElementById('exportScheduleBtn').addEventListener('click', async function(){
-    if(selectedMeetingDates.size === 0){ showToast('Sélectionne au moins une réunion'); return; }
-    if(!window.jspdf || !window.jspdf.jsPDF){ showToast('Erreur PDF'); return; }
-    var dates = Array.from(selectedMeetingDates).sort().filter(function(d){
-      return assignmentsForDate(d, 'principal').length || assignmentsForDate(d, 'baladeurs').length;
-    });
-    if(dates.length === 0){ showToast('Aucune réunion générée dans la sélection'); return; }
+  function buildRotationsPdf(dates){
     var jsPDF = window.jspdf.jsPDF;
     var doc = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
     var pageW = 210, pageH = 297, margin = 20, indent = margin + 8, y = 20;
@@ -4583,6 +4600,25 @@
       y += 6 * microWrapped.length + 8;
     });
 
+    return doc;
+  }
+
+  document.getElementById('selectAllGenerated').addEventListener('click', function(){
+    getUpcomingOccurrences(8).forEach(function(occ){
+      if(!occ.skipped && (assignmentsForDate(occ.dateStr,'baladeurs').length || assignmentsForDate(occ.dateStr,'principal').length)){ selectedMeetingDates.add(occ.dateStr); }
+    });
+    renderReunions();
+  });
+  document.getElementById('clearMeetingSelection').addEventListener('click', function(){ selectedMeetingDates.clear(); renderReunions(); });
+
+  document.getElementById('exportScheduleBtn').addEventListener('click', async function(){
+    if(selectedMeetingDates.size === 0){ showToast('Sélectionne au moins une réunion'); return; }
+    if(!window.jspdf || !window.jspdf.jsPDF){ showToast('Erreur PDF'); return; }
+    var dates = Array.from(selectedMeetingDates).sort().filter(function(d){
+      return assignmentsForDate(d, 'principal').length || assignmentsForDate(d, 'baladeurs').length;
+    });
+    if(dates.length === 0){ showToast('Aucune réunion générée dans la sélection'); return; }
+    var doc = buildRotationsPdf(dates);
     doc.save('fizarana-anjara-' + todayStr() + '.pdf');
     await logActivity('EXPORT', 'pdf', dates.join(','), 'Export PDF pour ' + dates.length + ' réunion(s)');
     await syncFromSupabase();
@@ -5384,6 +5420,20 @@
     if(r.error){ showToast(r.error.message); return; }
     inp.value = ''; onChatIncoming(r.data); renderAccueil(true);
   }
+  function rotationDates(){
+    return getUpcomingOccurrences(8).filter(function(o){
+      return !o.skipped && (assignmentsForDate(o.dateStr, 'principal').length || assignmentsForDate(o.dateStr, 'baladeurs').length);
+    }).map(function(o){ return o.dateStr; });
+  }
+  function homePdf(mode){
+    if(!window.jspdf || !window.jspdf.jsPDF){ showToast('Erreur PDF'); return; }
+    var dates = rotationDates();
+    if(!dates.length){ showToast(t('hmPdfNone')); return; }
+    var doc = buildRotationsPdf(dates), name = 'fizarana-anjara-' + todayStr() + '.pdf';
+    if(mode === 'save'){ doc.save(name); return; }
+    var w = window.open(doc.output('bloburl'), '_blank');
+    if(!w){ doc.save(name); }
+  }
   function renderAccueil(force){
     var root = document.getElementById('accueilRoot'); if(!root) return;
     var pan = document.getElementById('panel-accueil');
@@ -5426,6 +5476,9 @@
         h += '<div class="card"><p class="hm-side-t">' + t('hmDebtsT') + '</p>' + dl.slice(0, 4).map(function(x){ return '<button type="button" class="hm-row" data-go="substitutions">' + escapeHtml(x) + '</button>'; }).join('') + '</div>';
       }
     }
+
+    var pdfDates = rotationDates();
+    h += '<div class="card hm-pdf"><div><b>📄 ' + t('hmPdfTitle') + '</b><p>' + (pdfDates.length ? t('hmPdfDesc').replace('{n}', pdfDates.length) : t('hmPdfNone')) + '</p></div>' + (pdfDates.length ? '<div class="hm-pdf-btns"><button type="button" class="btn btn-primary btn-small" data-pdf="view">' + t('hmPdfView') + '</button><button type="button" class="btn btn-small" data-pdf="save">' + t('hmPdfSave') + '</button></div>' : '') + '</div>';
 
     var about = activityLogs.filter(function(l){ return l.action !== 'AUTH' && concernsMe(l); }).slice(0, 4);
     if(about.length){
@@ -5495,6 +5548,7 @@
       root.addEventListener('click', function(e){
         if(e.target.closest('#homePostBtn')){ homePost(); return; }
         if(e.target.closest('.notif-enable')){ notifEnable(); return; }
+        var pf = e.target.closest('[data-pdf]'); if(pf){ homePdf(pf.getAttribute('data-pdf')); return; }
         var f = e.target.closest('[data-hf]'); if(f){ homeFilter = f.getAttribute('data-hf'); renderAccueil(true); return; }
         var g = e.target.closest('[data-go]'); if(g){ switchTab(g.getAttribute('data-go')); }
       });
@@ -5529,6 +5583,7 @@
   })();
 
   function renderAll(){
+    document.body.classList.toggle('is-admin', !!isAdmin);
     renderReunions();
     renderPersons();
     renderEquite();
