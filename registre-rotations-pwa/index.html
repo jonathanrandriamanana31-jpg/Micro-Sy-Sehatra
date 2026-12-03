@@ -1144,6 +1144,57 @@
     .home-greeting-sub{font-size:13px;margin-top:4px;}
     .chat-shell{height:calc(100dvh - 235px);}
   }
+  /* ===== Accueil (fil) + notifications ===== */
+  .bell-btn{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:8px;padding:0;box-shadow:0 3px 10px rgba(31,45,61,.08);}
+  .bell-btn svg{width:20px;height:20px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .notif-badge{display:none;position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#E41E3F;color:#fff;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;}
+  .notif-badge.on{display:block;}
+  .notif-panel{display:none;position:absolute;right:0;top:48px;width:350px;max-width:calc(100vw - 24px);max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(31,45,61,.2);z-index:60;}
+  .notif-panel.open{display:block;}
+  .notif-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px;}
+  .notif-link{border:none;background:none;color:var(--teal);font-weight:600;font-size:12.5px;cursor:pointer;}
+  .notif-item{display:flex;gap:10px;width:100%;text-align:left;border:none;background:#fff;padding:11px 14px;cursor:pointer;border-bottom:1px solid #EEF1F6;font-family:inherit;}
+  .notif-item.unread{background:#EEF4FF;}
+  .notif-ic{font-size:20px;line-height:1.2;}
+  .notif-tx{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ink);min-width:0;}
+  .notif-tx span{color:var(--ink-soft);overflow-wrap:anywhere;}
+  .notif-tx em{font-style:normal;font-size:11.5px;color:var(--teal);font-weight:600;}
+  .notif-empty,.hm-hint{color:var(--ink-soft);font-size:13px;margin:0;padding:14px;}
+  .notif-foot{padding:10px 14px;}
+  .home-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;}
+  .home-main,.home-side{min-width:0;}
+  .hm-compose{display:flex;align-items:center;gap:10px;}
+  .hm-compose input{flex:1;min-width:0;border:1px solid var(--line);background:#F0F2F5;border-radius:99px;padding:11px 16px;font:inherit;font-size:14px;}
+  .hm-notif{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#EEF4FF,#fff);}
+  .hm-notif p{margin:4px 0 0;color:var(--ink-soft);font-size:13px;}
+  .hm-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;}
+  .hm-task{flex:0 0 170px;display:flex;flex-direction:column;gap:3px;text-align:left;border:none;border-radius:14px;padding:14px;cursor:pointer;color:#fff;font:inherit;font-size:13px;background:linear-gradient(160deg,var(--teal),var(--navy));}
+  .hm-task-when{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.85;}
+  .hm-task b{font-size:15px;} .hm-task em{font-style:normal;opacity:.9;}
+  .hm-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;}
+  .hm-chip,.hm-filters button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);}
+  .hm-filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;}
+  .hm-filters button.on{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .hm-post.mine{border-left:4px solid var(--teal);}
+  .hm-head{display:flex;gap:10px;align-items:center;margin-bottom:8px;}
+  .hm-head>div{display:flex;flex-wrap:wrap;column-gap:8px;align-items:baseline;}
+  .hm-tag{font-size:11px;font-weight:700;background:#EEF1F6;color:var(--ink-soft);border-radius:99px;padding:2px 8px;}
+  .hm-head time{width:100%;font-size:12px;color:var(--ink-soft);}
+  .hm-body{margin:0 0 6px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .hm-foot{border-top:1px solid var(--line);margin-top:8px;padding-top:6px;}
+  .hm-act{border:none;background:none;color:var(--ink-soft);font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px;}
+  .hm-me{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;}
+  .hm-me .avatar{width:72px;height:72px;font-size:26px;}
+  .hm-me span{font-size:12.5px;color:var(--ink-soft);}
+  .hm-stats{display:flex;gap:10px;width:100%;margin-top:8px;}
+  .hm-stats div{flex:1;background:#F4F5F6;border-radius:10px;padding:8px 4px;font-size:11px;color:var(--ink-soft);}
+  .hm-stats b{display:block;font-size:20px;color:var(--ink);}
+  .hm-side-t{margin:0 0 8px;font-weight:800;font-size:14px;}
+  .hm-line{display:flex;align-items:center;gap:8px;width:100%;border:none;background:none;text-align:left;padding:7px 0;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink);justify-content:space-between;}
+  .hm-line span{display:flex;flex-direction:column;} .hm-line small{color:var(--ink-soft);font-size:11.5px;}
+  .hm-line .av-wrap{margin-right:2px;} .hm-line:has(.av-wrap){justify-content:flex-start;}
+  .hm-you{font-style:normal;background:var(--teal);color:#fff;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px;}
+  @media (max-width:860px){ .home-grid{grid-template-columns:1fr;} .home-side{order:2;} }
 </style>
 </head>
 <body>
@@ -1238,6 +1289,18 @@
       </div>
 
       <div style="position:relative;">
+        <button type="button" class="bell-btn" id="notifBtn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+          <span class="notif-badge" id="notifBadge"></span>
+        </button>
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-head"><b data-i18n="hmBell">Notifications</b><button type="button" class="notif-link" id="notifAllRead" data-i18n="hmMarkAll">Tout marquer comme lu</button></div>
+          <div id="notifList"></div>
+          <div class="notif-foot" id="notifPerm"></div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
         <button type="button" class="profile-btn" id="profileBtn" aria-label="Profil" style="padding:0;border:none;background:none;box-shadow:none;">
           <span class="avatar" id="profileAvatar" style="width:40px;height:40px;font-size:14px;box-shadow:0 3px 10px rgba(31,45,61,0.14);"></span>
         </button>
@@ -1261,7 +1324,8 @@
     </section>
 
     <nav class="tabs">
-      <button data-tab="reunions" class="active" data-i18n="tabReunions">Réunions</button>
+      <button data-tab="accueil" class="active" data-i18n="tabAccueil">Accueil</button>
+      <button data-tab="reunions" data-i18n="tabReunions">Réunions</button>
       <button data-tab="personnes" data-i18n="tabPersonnes">Personnes</button>
       <button data-tab="messages"><span data-i18n="tabMessages">Messages</span><span class="tab-badge" id="msgBadgeNav"></span></button>
       <button data-tab="equite" data-i18n="tabEquite">Équité</button>
@@ -1270,7 +1334,9 @@
       <button data-tab="activites" data-i18n="tabActivites">Activités</button>
     </nav>
 
-    <section class="panel active" id="panel-reunions">
+    <section class="panel active" id="panel-accueil"><div id="accueilRoot"></div></section>
+
+    <section class="panel" id="panel-reunions">
       <div class="toolbar">
         <button class="btn icon-action-btn" id="selectAllGenerated" data-i18n-title="btnSelectGenerated" title="Sélectionner les réunions générées" aria-label="Sélectionner les réunions générées">
           <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
@@ -1408,7 +1474,11 @@
     <!-- BARRE DE NAVIGATION MOBILE FLOTTANTE EN BAS -->
     <div class="mobile-tabbar-wrap" id="mobileTabBarWrap">
       <nav class="mobile-tabbar" id="mobileTabBar" aria-label="Navigation mobile">
-        <button type="button" class="mobile-tab-btn active" data-tab="reunions">
+        <button type="button" class="mobile-tab-btn active" data-tab="accueil">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span class="m-tab-label" data-i18n="tabAccueil">Accueil</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-tab="reunions">
           <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
           <span class="m-tab-label" data-i18n="tabReunions">Réunions</span>
         </button>
@@ -1616,8 +1686,8 @@
   // État global en mémoire (synchronisé avec Supabase)
   var currentUser = null;
   var pageGreeting = '';
-  var currentTabName = 'reunions';
-  var TAB_TITLE_KEY = { reunions:'tabReunions', personnes:'tabPersonnes', messages:'tabMessages', equite:'tabEquite', substitutions:'tabSubstitutions', parametres:'tabParametres', activites:'tabActivites' };
+  var currentTabName = 'accueil';
+  var TAB_TITLE_KEY = { accueil:'tabAccueil', reunions:'tabReunions', personnes:'tabPersonnes', messages:'tabMessages', equite:'tabEquite', substitutions:'tabSubstitutions', parametres:'tabParametres', activites:'tabActivites' };
   var currentProfile = null;
   var profiles = [];
   var people = [];
@@ -1802,6 +1872,8 @@
     chatSqlHint:'Tsy azo ampiasaina ny hafatra: ampidiro ny messagerie.sql ao Supabase (SQL Editor), avy eo avereno ny pejy.'
   });
 
+  Object.assign(I18N.fr, {"tabAccueil": "Accueil", "pageSub_accueil": "Votre fil : ce qui vous concerne et ce qui bouge dans le groupe.", "pageSub_reunions": "Réunions à venir et rotations.", "hmBell": "Notifications", "hmMarkAll": "Tout marquer comme lu", "hmNotifTitle": "Restez informé", "hmNotifDesc": "Recevez une alerte pour vos messages et vos tâches (aujourd’hui / demain).", "hmNotifEnable": "Activer les notifications", "hmNotifOn": "Notifications activées", "hmNotifOnBody": "Vous serez alerté des messages et de vos tâches.", "hmNotifDenied": "Les notifications sont bloquées : autorisez-les dans les réglages du navigateur pour ce site.", "hmNotifIos": "Sur iPhone : installez d’abord l’application (Partager → Sur l’écran d’accueil), puis rouvrez-la pour activer les notifications.", "hmNotifNo": "Ce navigateur ne gère pas les notifications.", "hmNotifEmpty": "Aucune notification pour le moment.", "hmComposePh": "Quoi de neuf, {n} ?", "hmPublish": "Publier", "hmForYou": "Pour vous", "hmNoLink": "Votre compte n’est pas encore lié à une personne du registre : demandez à un admin de l’affilier pour voir vos tâches ici.", "hmNoTask": "Aucune tâche à venir pour vous.", "hmAll": "Tout", "hmFMe": "Me concerne", "hmFMsg": "Messages", "hmFAct": "Activité", "hmPrivate": "Message privé", "hmGeneral": "Discussion générale", "hmActivity": "Activité", "hmReply": "Répondre", "hmEmpty": "Rien à afficher pour le moment.", "hmUpcoming": "Prochaines réunions", "hmYou": "Vous", "hmOnline": "En ligne", "hmNobody": "Personne en ligne.", "hmToday": "Aujourd’hui", "hmTomorrow": "Demain", "hmInDays": "Dans {n} j", "hmNow": "À l’instant", "hmOwe": "Tours que je dois", "hmDue": "Tours qu’on me doit"});
+  Object.assign(I18N.en, {"tabAccueil": "Home", "pageSub_accueil": "Your feed: what concerns you and what is happening in the group.", "pageSub_reunions": "Upcoming meetings and rotations.", "hmBell": "Notifications", "hmMarkAll": "Mark all as read", "hmNotifTitle": "Stay informed", "hmNotifDesc": "Get alerted about your messages and your tasks (today / tomorrow).", "hmNotifEnable": "Turn on notifications", "hmNotifOn": "Notifications enabled", "hmNotifOnBody": "You will be alerted about messages and your tasks.", "hmNotifDenied": "Notifications are blocked: allow them in your browser settings for this site.", "hmNotifIos": "On iPhone: install the app first (Share → Add to Home Screen), then reopen it to enable notifications.", "hmNotifNo": "This browser does not support notifications.", "hmNotifEmpty": "No notifications yet.", "hmComposePh": "What’s new, {n}?", "hmPublish": "Post", "hmForYou": "For you", "hmNoLink": "Your account is not linked to a person in the register yet: ask an admin to link it to see your tasks here.", "hmNoTask": "No upcoming task for you.", "hmAll": "All", "hmFMe": "About me", "hmFMsg": "Messages", "hmFAct": "Activity", "hmPrivate": "Private message", "hmGeneral": "General chat", "hmActivity": "Activity", "hmReply": "Reply", "hmEmpty": "Nothing to show yet.", "hmUpcoming": "Upcoming meetings", "hmYou": "You", "hmOnline": "Online", "hmNobody": "Nobody online.", "hmToday": "Today", "hmTomorrow": "Tomorrow", "hmInDays": "In {n} d", "hmNow": "Just now", "hmOwe": "Turns I owe", "hmDue": "Turns owed to me"});
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
 
   var weekdayNameToOffset = { lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4 };
@@ -2500,7 +2572,7 @@
   function renderPageHead(){
     var tl = document.getElementById('homeGreetingTitle'), sub = document.getElementById('homeGreetingSub');
     if(!tl || !sub) return;
-    if(currentTabName === 'reunions'){
+    if(currentTabName === 'accueil'){
       tl.textContent = pageGreeting || (t('greetingPrefix') + ' !');
       sub.textContent = t('appSubtitle');
     } else {
@@ -3341,7 +3413,7 @@
   function personName(id){ var p = people.find(function(pp){ return pp.id === id; }); return p ? p.name : '—'; }
   function meetingLabel(occ){ return occ.type === 'weekend' ? t('meetingWeekend') : t('meetingMidweek'); }
 
-  var TAB_ORDER = ['reunions', 'personnes', 'messages', 'equite', 'substitutions', 'parametres', 'activites'];
+  var TAB_ORDER = ['accueil', 'reunions', 'personnes', 'messages', 'equite', 'substitutions', 'parametres', 'activites'];
   var MORE_TABS = ['substitutions', 'parametres', 'activites'];
 
   function switchTab(name){
@@ -3364,6 +3436,7 @@
     document.querySelectorAll('.more-item').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === name); });
     closeMoreSheet();
     if(name === 'messages'){ onChatTabShown(); }
+    if(name === 'accueil'){ renderAccueil(true); }
   }
 
   function closeMoreSheet(){
@@ -4885,7 +4958,10 @@
     if(m.sender_id !== chat.uid){
       if(chat.typing[key] && chat.typing[key][m.sender_id]){ clearTimeout(chat.typing[key][m.sender_id]); delete chat.typing[key][m.sender_id]; }
       if(chatViewing(key)){ markChatRead(key); }
-      else { showToast('💬 ' + chatName(chatProfile(m.sender_id)) + ' : ' + String(m.body).slice(0, 60)); }
+      else {
+        showToast('💬 ' + chatName(chatProfile(m.sender_id)) + ' : ' + String(m.body).slice(0, 60));
+        notifAdd({ id:'msg:' + m.id, icon:'💬', tab:'messages', title:chatName(chatProfile(m.sender_id)) + (m.recipient_id ? '' : ' · ' + t('hmGeneral')), body:String(m.body).slice(0, 120) });
+      }
     }
     if(chat.active === key){ renderChatThread(true); renderChatTyping(); }
     chatRefreshUi();
@@ -5081,6 +5157,7 @@
     var shell = $c('chatShell'); if(shell) shell.style.display = chat.failed ? 'none' : '';
     var tg = $c('chatShowOnline'); if(tg) tg.checked = !chatHidden();
     renderChatOnlineStrip(); renderChatList(); renderChatHead(); renderChatTyping(); updateChatBadges();
+    renderAccueil(false);
   }
 
   function openChat(key){
@@ -5137,6 +5214,284 @@
     if(bubble){ bubble.closest('.cm-row').classList.toggle('show-actions'); }
   });
 
+  // =========================================================================
+  // ACCUEIL (fil personnalisé) + NOTIFICATIONS
+  // =========================================================================
+  var VAPID_PUBLIC_KEY = '';   // clé publique VAPID (notifications push, appli fermée) — voir README ; vide = alertes locales seulement
+  var NOTIF_KEY = 'registre_notifs';
+  var notif = { uid:null, items:[], seen:{}, ch:null };
+  var homeFilter = 'all';
+
+  function timeAgo(x){
+    var ms = new Date(x).getTime(), s = Math.max(0, (Date.now() - ms) / 1000);
+    if(s < 60) return t('hmNow');
+    if(s < 3600) return Math.floor(s / 60) + ' min';
+    if(s < 86400) return Math.floor(s / 3600) + ' h';
+    if(s < 604800) return Math.floor(s / 86400) + ' j';
+    return new Date(ms).toLocaleDateString(chatLocale(), { day:'numeric', month:'short' });
+  }
+  function firstNameOf(){
+    var meta = (currentUser && currentUser.user_metadata && currentUser.user_metadata.first_name) || '';
+    var parts = ((currentProfile && currentProfile.display_name) || '').trim().split(/\s+/);
+    return meta || (parts.length > 1 ? parts[parts.length - 1] : parts[0]) || '';
+  }
+  function myNames(){
+    var a = [], pid = myPersonId();
+    if(pid){ a.push(personName(pid).toLowerCase()); }
+    if(currentProfile && currentProfile.display_name){ a.push(currentProfile.display_name.toLowerCase()); }
+    return a.filter(function(x){ return x && x !== '—'; });
+  }
+  function concernsMe(l){
+    var s = String(l.summary || '').toLowerCase();
+    return myNames().some(function(n){ return s.indexOf(n) !== -1; });
+  }
+  function taskLabelOf(k){ return k === 'principal' ? t('capPrincipal') : t('capBaladeurs'); }
+
+  // ---- Notifications ------------------------------------------------------
+  function notifLoad(){
+    try{ var o = JSON.parse(localStorage.getItem(NOTIF_KEY + ':' + notif.uid) || '{}'); notif.items = o.items || []; notif.seen = o.seen || {}; }
+    catch(e){ notif.items = []; notif.seen = {}; }
+  }
+  function notifSave(){
+    var ks = Object.keys(notif.seen);
+    if(ks.length > 500){ var keep = { __logs: notif.seen.__logs || 0 }; notif.items.forEach(function(i){ keep[i.id] = 1; }); notif.seen = keep; }
+    try{ localStorage.setItem(NOTIF_KEY + ':' + notif.uid, JSON.stringify({ items: notif.items.slice(0, 60), seen: notif.seen })); }catch(e){}
+  }
+  function notifUnread(){ return notif.items.filter(function(n){ return !n.read; }).length; }
+  function notifAdd(n){
+    if(!notif.uid || notif.seen[n.id]) return;
+    notif.seen[n.id] = 1;
+    n.ts = n.ts || Date.now(); n.read = false;
+    notif.items.unshift(n);
+    notifSave(); notifRenderBell(); notifSystem(n);
+  }
+  function notifSystem(n){
+    if(!('Notification' in window) || Notification.permission !== 'granted' || document.visibilityState === 'visible') return;
+    var opts = { body:n.body || '', icon:'icons/icon-192.png', badge:'icons/icon-192.png', tag:n.id, data:{ tab:n.tab || 'accueil' } };
+    if(navigator.serviceWorker && navigator.serviceWorker.ready){
+      navigator.serviceWorker.ready.then(function(r){ return r.showNotification(n.title, opts); }).catch(function(){});
+    } else { try{ new Notification(n.title, opts); }catch(e){} }
+  }
+  function notifPermState(){
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    if(ios && !standalone) return 'ios';
+    if(!('Notification' in window)) return 'unsupported';
+    return Notification.permission;
+  }
+  function notifPermHtml(){
+    var s = notifPermState();
+    if(s === 'granted') return '';
+    if(s === 'default') return '<button type="button" class="btn btn-primary btn-small notif-enable">🔔 ' + t('hmNotifEnable') + '</button>';
+    return '<p class="hm-hint" style="padding:0;">' + t(s === 'denied' ? 'hmNotifDenied' : s === 'ios' ? 'hmNotifIos' : 'hmNotifNo') + '</p>';
+  }
+  function b64ToU8(s){
+    var b = (s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'), r = atob(b), o = new Uint8Array(r.length);
+    for(var i = 0; i < r.length; i++){ o[i] = r.charCodeAt(i); }
+    return o;
+  }
+  async function notifSubscribePush(){
+    if(!VAPID_PUBLIC_KEY || !sb || !currentUser || offlineMode || !('PushManager' in window) || !navigator.serviceWorker) return;
+    try{
+      var reg = await navigator.serviceWorker.ready;
+      var sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64ToU8(VAPID_PUBLIC_KEY) }));
+      var j = sub.toJSON();
+      await sb.from('push_subscriptions').upsert({ user_id:currentUser.id, endpoint:j.endpoint, subscription:j }, { onConflict:'endpoint' });
+    }catch(e){ console.warn('push:', e); }
+  }
+  async function notifEnable(){
+    if(!('Notification' in window)) return;
+    var p = await Notification.requestPermission();
+    if(p === 'granted'){
+      await notifSubscribePush();
+      showToast('🔔 ' + t('hmNotifOn'));
+      notifAdd({ id:'welcome:' + Date.now(), icon:'🔔', tab:'accueil', title:t('hmNotifOn'), body:t('hmNotifOnBody') });
+    } else { showToast(t('hmNotifDenied')); }
+    notifRenderBell(); renderAccueil(true);
+  }
+  function notifRenderBell(){
+    var n = notifUnread(), b = document.getElementById('notifBadge');
+    if(b){ b.textContent = n > 9 ? '9+' : n; b.classList.toggle('on', n > 0); }
+    try{ if(n > 0 && navigator.setAppBadge){ navigator.setAppBadge(n); } else if(navigator.clearAppBadge){ navigator.clearAppBadge(); } }catch(e){}
+    var l = document.getElementById('notifList'); if(!l) return;
+    l.innerHTML = notif.items.length ? notif.items.slice(0, 30).map(function(it, i){
+      return '<button type="button" class="notif-item' + (it.read ? '' : ' unread') + '" data-i="' + i + '"><span class="notif-ic">' + it.icon + '</span><span class="notif-tx"><b>' + escapeHtml(it.title) + '</b><span>' + escapeHtml(it.body || '') + '</span><em>' + timeAgo(it.ts) + '</em></span></button>';
+    }).join('') : '<p class="notif-empty">' + t('hmNotifEmpty') + '</p>';
+    var pf = document.getElementById('notifPerm'); if(pf){ pf.innerHTML = notifPermHtml(); pf.style.display = pf.innerHTML ? '' : 'none'; }
+  }
+  function notifScan(){
+    if(!notif.uid || !loaded || !currentProfile) return;
+    var pid = myPersonId(), ts = todayStr(), tm = isoDateStr(addDays(new Date(), 1));
+    if(pid){
+      assignments.forEach(function(a){
+        if((a.date !== ts && a.date !== tm) || a.performedBy.indexOf(pid) === -1) return;
+        var d0 = a.date === ts;
+        notifAdd({ id:'rem:' + a.id + ':' + (d0 ? 0 : 1), icon:'📅', tab:'reunions',
+          title:(d0 ? t('hmToday') : t('hmTomorrow')) + ' · ' + (a.meetingType === 'weekend' ? t('meetingWeekend') : t('meetingMidweek')), body:taskLabelOf(a.taskType) });
+      });
+    }
+    var base = notif.seen.__logs || 0, newest = base;
+    activityLogs.slice().reverse().forEach(function(l){
+      var ms = new Date(l.created_at).getTime();
+      if(ms <= base) return;
+      newest = Math.max(newest, ms);
+      if(base && l.action !== 'AUTH' && l.actor_id !== currentUser.id && concernsMe(l)){
+        notifAdd({ id:'log:' + l.id, ts:ms, icon:'🔁', tab:'accueil', title:l.actor_name || t('hmActivity'), body:l.summary || '' });
+      }
+    });
+    if(newest !== base){ notif.seen.__logs = newest; notifSave(); }
+    if(isAdmin){
+      var pend = profiles.filter(function(p){ return p.status === 'pending'; }).map(function(p){ return p.id; }).sort();
+      if(pend.length){ notifAdd({ id:'pend:' + pend.join(','), icon:'👤', tab:'accueil', title:pend.length + ' ' + t('pendingAccountsToast'), body:'' }); }
+    }
+  }
+  function notifRealtime(){
+    if(notif.ch || !sb || offlineMode) return;
+    var tmr = null;
+    notif.ch = sb.channel('registre-notifs-' + notif.uid)
+      .on('postgres_changes', { event:'INSERT', schema:'public', table:'activity_logs' }, function(){
+        clearTimeout(tmr);
+        tmr = setTimeout(function(){ if(!document.querySelector('.overlay.open, .meeting-expand-backdrop.open')){ refreshData(true); } }, 1500);
+      }).subscribe();
+  }
+  function notifInit(){
+    if(!currentUser || notif.uid === currentUser.id) return;
+    if(notif.ch){ try{ sb.removeChannel(notif.ch); }catch(e){} notif.ch = null; }
+    notif.uid = currentUser.id; notifLoad(); notifRealtime();
+    if(notifPermState() === 'granted'){ notifSubscribePush(); }
+  }
+
+  // ---- Fil d'accueil ------------------------------------------------------
+  function hmHead(av, name, tag, ts){
+    return '<header class="hm-head">' + av + '<div><b>' + escapeHtml(name) + '</b><span class="hm-tag">' + tag + '</span><time>' + timeAgo(ts) + '</time></div></header>';
+  }
+  async function homePost(){
+    var inp = document.getElementById('homePostInput'); if(!inp) return;
+    var body = inp.value.trim(); if(!body) return;
+    if(offlineMode || !sb){ showToast(t('offlineBlocked')); return; }
+    inp.disabled = true;
+    var r = await sb.from('messages').insert({ sender_id:currentUser.id, recipient_id:null, body:body }).select().single();
+    inp.disabled = false;
+    if(r.error){ showToast(r.error.message); return; }
+    inp.value = ''; onChatIncoming(r.data); renderAccueil(true);
+  }
+  function renderAccueil(force){
+    var root = document.getElementById('accueilRoot'); if(!root) return;
+    var pan = document.getElementById('panel-accueil');
+    if(!force && !(pan && pan.classList.contains('active'))) return;
+    if(!loaded || !currentProfile){ root.innerHTML = ''; return; }
+    var me = currentProfile, pid = myPersonId(), ts = todayStr();
+    var old = document.getElementById('homePostInput'), keep = old ? old.value : '', focus = !!old && document.activeElement === old;
+    var meP = people.find(function(p){ return p.id === pid; }) || null;
+    var h = '<div class="home-grid"><div class="home-main">';
+
+    h += '<div class="card hm-compose">' + chatAvatar(me, '') + '<input id="homePostInput" type="text" maxlength="2000" autocomplete="off" placeholder="' + escapeHtml(t('hmComposePh').replace('{n}', firstNameOf())) + '"><button type="button" class="btn btn-primary btn-small" id="homePostBtn">' + t('hmPublish') + '</button></div>';
+
+    if(notifPermState() !== 'granted'){
+      h += '<div class="card hm-notif"><div><b>🔔 ' + t('hmNotifTitle') + '</b><p>' + t('hmNotifDesc') + '</p></div>' + notifPermHtml() + '</div>';
+    }
+
+    h += '<p class="home-section-label">' + t('hmForYou') + '</p>';
+    var mine = pid ? assignments.filter(function(a){ return a.date >= ts && a.performedBy.indexOf(pid) !== -1; }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).slice(0, 4) : [];
+    if(!pid){ h += '<div class="card hm-hint">' + t('hmNoLink') + '</div>'; }
+    else if(!mine.length){ h += '<div class="card hm-hint">' + t('hmNoTask') + '</div>'; }
+    else {
+      h += '<div class="hm-strip">';
+      mine.forEach(function(a){
+        var d = new Date(a.date + 'T00:00:00'), n = Math.round((d - new Date(ts + 'T00:00:00')) / 86400000);
+        h += '<button type="button" class="hm-task" data-go="reunions"><span class="hm-task-when">' + (n === 0 ? t('hmToday') : n === 1 ? t('hmTomorrow') : t('hmInDays').replace('{n}', n)) + '</span><b>' + escapeHtml(a.meetingType === 'weekend' ? t('meetingWeekend') : t('meetingMidweek')) + '</b><span>' + escapeHtml(frDate(d)) + '</span><em>' + escapeHtml(taskLabelOf(a.taskType)) + '</em></button>';
+      });
+      h += '</div>';
+    }
+    if(pid){
+      var owe = debts.filter(function(d){ return d.debtorId === pid && isDebtActive(d); }).length;
+      var due = debts.filter(function(d){ return d.creditorId === pid && isDebtActive(d); }).length;
+      if(owe || due){
+        h += '<div class="hm-chips">' + (owe ? '<button type="button" class="hm-chip" data-go="substitutions">↩ ' + t('hmOwe') + ' : ' + owe + '</button>' : '') + (due ? '<button type="button" class="hm-chip" data-go="substitutions">↪ ' + t('hmDue') + ' : ' + due + '</button>' : '') + '</div>';
+      }
+    }
+
+    h += '<div class="hm-filters">' + [['all', 'hmAll'], ['me', 'hmFMe'], ['msg', 'hmFMsg'], ['act', 'hmFAct']].map(function(f){
+      return '<button type="button" data-hf="' + f[0] + '" class="' + (homeFilter === f[0] ? 'on' : '') + '">' + t(f[1]) + '</button>';
+    }).join('') + '</div>';
+
+    var items = [];
+    chat.msgs.forEach(function(m){
+      if(m.recipient_id && m.recipient_id !== me.id && m.sender_id !== me.id) return;
+      items.push({ k:'msg', ts:new Date(m.created_at).getTime(), m:m, mine:m.recipient_id === me.id });
+    });
+    activityLogs.forEach(function(l){
+      if(l.action === 'AUTH') return;
+      items.push({ k:'log', ts:new Date(l.created_at).getTime(), l:l, mine:(l.actor_id === me.id || concernsMe(l)) });
+    });
+    items = items.filter(function(it){
+      return homeFilter === 'all' || (homeFilter === 'me' && it.mine) || (homeFilter === 'msg' && it.k === 'msg') || (homeFilter === 'act' && it.k === 'log');
+    }).sort(function(a, b){ return b.ts - a.ts; }).slice(0, 30);
+
+    h += items.length ? items.map(function(it){
+      if(it.k === 'msg'){
+        var m = it.m, sp = chatProfile(m.sender_id);
+        return '<article class="card hm-post">' + hmHead(chatAvatar(sp, ''), chatName(sp), m.recipient_id ? t('hmPrivate') : t('hmGeneral'), it.ts) + '<p class="hm-body">' + escapeHtml(m.body) + '</p><div class="hm-foot"><button type="button" class="hm-act" data-go="messages">💬 ' + t('hmReply') + '</button></div></article>';
+      }
+      var l = it.l, ap = chatProfile(l.actor_id);
+      var av = ap ? chatAvatar(ap, '') : '<span class="avatar">' + escapeHtml((l.actor_name || '?').charAt(0).toUpperCase()) + '</span>';
+      return '<article class="card hm-post' + (it.mine ? ' mine' : '') + '">' + hmHead(av, l.actor_name || '—', t('hmActivity'), it.ts) + '<p class="hm-body">' + escapeHtml(l.summary || '') + '</p></article>';
+    }).join('') : '<div class="card hm-hint">' + t('hmEmpty') + '</div>';
+    h += '</div>';
+
+    h += '<aside class="home-side"><div class="card hm-me">' + chatAvatar(me, '') + '<b>' + escapeHtml(chatName(me)) + '</b><span>' + (isAdmin ? 'Admin' : '') + (meP ? (isAdmin ? ' · ' : '') + escapeHtml(meP.name) : '') + '</span>';
+    if(meP){
+      h += '<div class="hm-stats"><div><b>' + (meP.baladeursDates.length + meP.baseBaladeurs) + '</b>' + t('capBaladeurs') + '</div><div><b>' + (meP.principalDates.length + meP.basePrincipal) + '</b>' + t('capPrincipal') + '</div></div>';
+    }
+    h += '</div>';
+    h += '<div class="card"><p class="hm-side-t">' + t('hmUpcoming') + '</p>' + getUpcomingOccurrences(4).map(function(o){
+      var inv = !!pid && !o.skipped && assignmentsForDate(o.dateStr, 'principal').concat(assignmentsForDate(o.dateStr, 'baladeurs')).some(function(r){ return r.performedBy.indexOf(pid) !== -1; });
+      return '<button type="button" class="hm-line" data-go="reunions"><span>' + escapeHtml(frDate(o.date)) + '<small>' + escapeHtml(meetingLabel(o)) + (o.skipped ? ' · ' + t('noMeeting') : '') + '</small></span>' + (inv ? '<i class="hm-you">' + t('hmYou') + '</i>' : '') + '</button>';
+    }).join('') + '</div>';
+    var on = chatPeers().filter(function(p){ return chat.online[p.id]; }).slice(0, 8);
+    h += '<div class="card"><p class="hm-side-t">' + t('hmOnline') + '</p>' + (on.length ? on.map(function(p){
+      return '<button type="button" class="hm-line" data-go="messages">' + chatAvatar(p, 'avatar-sm') + '<span>' + escapeHtml(chatName(p)) + '</span></button>';
+    }).join('') : '<p class="hm-hint" style="padding:0;">' + t('hmNobody') + '</p>') + '</div></aside></div>';
+
+    root.innerHTML = h;
+    var inp = document.getElementById('homePostInput');
+    if(inp && keep){ inp.value = keep; if(focus){ inp.focus(); } }
+  }
+
+  (function bindHomeAndBell(){
+    var root = document.getElementById('accueilRoot');
+    if(root){
+      root.addEventListener('click', function(e){
+        if(e.target.closest('#homePostBtn')){ homePost(); return; }
+        if(e.target.closest('.notif-enable')){ notifEnable(); return; }
+        var f = e.target.closest('[data-hf]'); if(f){ homeFilter = f.getAttribute('data-hf'); renderAccueil(true); return; }
+        var g = e.target.closest('[data-go]'); if(g){ switchTab(g.getAttribute('data-go')); }
+      });
+      root.addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target.id === 'homePostInput'){ e.preventDefault(); homePost(); } });
+    }
+    var btn = document.getElementById('notifBtn'), panel = document.getElementById('notifPanel');
+    if(btn && panel){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        document.getElementById('profileMenu').classList.remove('open');
+        panel.classList.toggle('open');
+        notifRenderBell();
+      });
+      panel.addEventListener('click', function(e){
+        e.stopPropagation();
+        var it = e.target.closest('.notif-item');
+        if(it){ var n = notif.items[Number(it.getAttribute('data-i'))]; if(n){ n.read = true; notifSave(); notifRenderBell(); panel.classList.remove('open'); switchTab(n.tab || 'accueil'); } return; }
+        if(e.target.closest('#notifAllRead')){ notif.items.forEach(function(n){ n.read = true; }); notifSave(); notifRenderBell(); return; }
+        if(e.target.closest('.notif-enable')){ notifEnable(); }
+      });
+      document.addEventListener('click', function(){ panel.classList.remove('open'); });
+    }
+    if(navigator.serviceWorker){
+      navigator.serviceWorker.addEventListener('message', function(e){
+        if(e.data && e.data.type === 'NAV' && currentUser){ switchTab(e.data.tab || 'accueil'); }
+      });
+    }
+  })();
+
   function renderAll(){
     renderReunions();
     renderPersons();
@@ -5148,6 +5503,7 @@
     applyStaticI18n();
     renderNetBanner();
     chatRefreshUi();
+    notifInit(); notifScan(); notifRenderBell(); renderAccueil(true);
   }
 
   document.querySelectorAll('nav.tabs button, .mobile-tabbar button, .more-item').forEach(function(btn){

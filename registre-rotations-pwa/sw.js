@@ -1,5 +1,5 @@
 /* Registre des rotations — PWA Service Worker */
-const CACHE_NAME = 'registre-rotations-v8';
+const CACHE_NAME = 'registre-rotations-v9';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 // Bibliothèques externes : mises en cache pour que l'application s'ouvre aussi hors ligne.
 const CDN_LIBS = [
@@ -83,4 +83,25 @@ self.addEventListener('fetch', event => {
   const isAppAsset = /\.(?:html|css|js|webmanifest|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
   if (!isAppAsset) return;
   event.respondWith(staleWhileRevalidate(request));
+});
+
+// Notifications push (appli fermée) : envoyées par la fonction Supabase « send-push » (voir README).
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : '' }; }
+  event.waitUntil(self.registration.showNotification(d.title || 'Registre des rotations', {
+    body: d.body || '', icon: './icons/icon-192.png', badge: './icons/icon-192.png',
+    tag: d.tag || undefined, data: { tab: d.tab || 'accueil' }
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const tab = (event.notification.data && event.notification.data.tab) || 'accueil';
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) {
+      if ('focus' in c) { c.postMessage({ type: 'NAV', tab }); return c.focus(); }
+    }
+    return self.clients.openWindow('./index.html');
+  }));
 });
