@@ -36,12 +36,10 @@ La clé publique/publishable côté navigateur n'est pas une clé `service_role`
 - Notifications du système : bouton « Activer les notifications » (accueil ou cloche). Elles s'affichent quand
   l'application est ouverte en arrière-plan. Sur iPhone : installer d'abord l'application sur l'écran d'accueil.
 
-### Notifications push application fermée (facultatif, nécessite Supabase)
-1. SQL Editor : exécuter `push.sql`.
-2. Générer des clés VAPID : `npx web-push generate-vapid-keys`.
-3. Coller la clé PUBLIQUE dans index.html : `var VAPID_PUBLIC_KEY = '...'`.
-4. Déployer la fonction : `supabase functions deploy send-push`, puis
-   `supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:vous@exemple.com`.
-5. Dashboard -> Database -> Webhooks : créer un webhook sur `public.messages` (INSERT) vers la fonction `send-push`.
-Sans ces étapes, les alertes restent locales (appli ouverte ou en arrière-plan). Les rappels de tâches ne sont pas
-envoyés par push (il faudrait une tâche planifiée côté serveur).
+### Notifications push application fermée (messages)
+1. Supabase -> SQL Editor : coller et exécuter push.sql (crée la table et l'envoi automatique à chaque message).
+2. Supabase -> Edge Functions -> nouvelle fonction `send-push` : coller send-push-A-COLLER-DANS-SUPABASE.ts (fichier fourni à part,
+   il contient la clé privée : ne pas le mettre sur GitHub), désactiver « Verify JWT », puis Deploy.
+3. Sur chaque téléphone : installer l'application (iPhone : Partager -> Sur l'écran d'accueil), l'ouvrir depuis l'icône,
+   puis « Activer les notifications ».
+Les rappels de tâches ne sont pas envoyés par push.

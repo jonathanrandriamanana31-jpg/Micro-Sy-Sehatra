@@ -1149,7 +1149,7 @@
   .bell-btn svg{width:20px;height:20px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
   .notif-badge{display:none;position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#E41E3F;color:#fff;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;}
   .notif-badge.on{display:block;}
-  .notif-panel{display:none;position:absolute;right:0;top:48px;width:350px;max-width:calc(100vw - 24px);max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(31,45,61,.2);z-index:60;}
+  .notif-panel{display:none;position:fixed;right:12px;top:64px;width:350px;max-width:calc(100vw - 24px);max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(31,45,61,.2);z-index:60;}
   .notif-panel.open{display:block;}
   .notif-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px;}
   .notif-link{border:none;background:none;color:var(--teal);font-weight:600;font-size:12.5px;cursor:pointer;}
@@ -1199,6 +1199,7 @@
   .hm-row{display:flex;align-items:center;gap:8px;width:100%;border:none;background:none;text-align:left;font:inherit;font-size:14px;padding:8px 0;border-bottom:1px solid #EEF1F6;cursor:pointer;color:var(--ink);}
   .hm-row:last-child{border-bottom:none;} .hm-row time{margin-left:auto;font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
   .hm-task span{font-size:12.5px;}
+  @media (max-width:600px){ .notif-panel{left:12px;width:auto;max-width:none;} }
   @media (max-width:860px){ .home-grid{grid-template-columns:1fr;} .home-side{order:2;} }
 </style>
 </head>
@@ -5224,7 +5225,7 @@
   // =========================================================================
   // ACCUEIL (fil personnalisé) + NOTIFICATIONS
   // =========================================================================
-  var VAPID_PUBLIC_KEY = '';   // clé publique VAPID (notifications push, appli fermée) — voir README ; vide = alertes locales seulement
+  var VAPID_PUBLIC_KEY = 'BCLXo9HhO0igK95_lVpUDva3Ga2utV1Z1r5gG1nxF8EXi3lQ6IZJQusB-tIO1tInmT8Uj-_e3nrbaJTg6pnhwhU';   // clé publique VAPID (notifications push, appli fermée) — voir README ; vide = alertes locales seulement
   var NOTIF_KEY = 'registre_notifs';
   var notif = { uid:null, items:[], seen:{}, ch:null };
   var homeFilter = 'all';
@@ -5464,9 +5465,13 @@
     }
     var btn = document.getElementById('notifBtn'), panel = document.getElementById('notifPanel');
     if(btn && panel){
+      document.body.appendChild(panel);
       btn.addEventListener('click', function(e){
         e.stopPropagation();
         document.getElementById('profileMenu').classList.remove('open');
+        var r = btn.getBoundingClientRect();
+        panel.style.top = (r.bottom + 8) + 'px';
+        panel.style.right = (window.innerWidth <= 600 ? 12 : Math.max(12, window.innerWidth - r.right)) + 'px';
         panel.classList.toggle('open');
         notifRenderBell();
       });

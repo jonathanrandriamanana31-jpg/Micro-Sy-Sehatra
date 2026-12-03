@@ -20,3 +20,11 @@ drop policy if exists "push_update_own" on public.push_subscriptions;
 create policy "push_update_own" on public.push_subscriptions for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 drop policy if exists "push_delete_own" on public.push_subscriptions;
 create policy "push_delete_own" on public.push_subscriptions for delete to authenticated using (user_id = auth.uid());
+
+-- Envoi automatique d'une notification push à chaque nouveau message (remplace le « webhook » à créer à la main).
+-- Si une erreur dit que le schéma supabase_functions n'existe pas : Database -> Webhooks -> « Enable webhooks », puis relancer.
+drop trigger if exists send_push_on_message on public.messages;
+create trigger send_push_on_message after insert on public.messages
+  for each row execute function supabase_functions.http_request(
+    'https://nkknemgijsswfztnidhx.supabase.co/functions/v1/send-push', 'POST',
+    '{"Content-Type":"application/json"}', '{}', '5000');
