@@ -1194,6 +1194,11 @@
   .hm-line span{display:flex;flex-direction:column;} .hm-line small{color:var(--ink-soft);font-size:11.5px;}
   .hm-line .av-wrap{margin-right:2px;} .hm-line:has(.av-wrap){justify-content:flex-start;}
   .hm-you{font-style:normal;background:var(--teal);color:#fff;font-size:10.5px;font-weight:800;border-radius:99px;padding:2px 8px;}
+  .hm-msg{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:14.5px;cursor:pointer;border-left:4px solid #E41E3F;}
+  .hm-msg span{margin-left:auto;color:var(--teal);font-weight:700;font-size:13px;}
+  .hm-row{display:flex;align-items:center;gap:8px;width:100%;border:none;background:none;text-align:left;font:inherit;font-size:14px;padding:8px 0;border-bottom:1px solid #EEF1F6;cursor:pointer;color:var(--ink);}
+  .hm-row:last-child{border-bottom:none;} .hm-row time{margin-left:auto;font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
+  .hm-task span{font-size:12.5px;}
   @media (max-width:860px){ .home-grid{grid-template-columns:1fr;} .home-side{order:2;} }
 </style>
 </head>
@@ -1872,8 +1877,10 @@
     chatSqlHint:'Tsy azo ampiasaina ny hafatra: ampidiro ny messagerie.sql ao Supabase (SQL Editor), avy eo avereno ny pejy.'
   });
 
-  Object.assign(I18N.fr, {"tabAccueil": "Accueil", "pageSub_accueil": "Votre fil : ce qui vous concerne et ce qui bouge dans le groupe.", "pageSub_reunions": "Réunions à venir et rotations.", "hmBell": "Notifications", "hmMarkAll": "Tout marquer comme lu", "hmNotifTitle": "Restez informé", "hmNotifDesc": "Recevez une alerte pour vos messages et vos tâches (aujourd’hui / demain).", "hmNotifEnable": "Activer les notifications", "hmNotifOn": "Notifications activées", "hmNotifOnBody": "Vous serez alerté des messages et de vos tâches.", "hmNotifDenied": "Les notifications sont bloquées : autorisez-les dans les réglages du navigateur pour ce site.", "hmNotifIos": "Sur iPhone : installez d’abord l’application (Partager → Sur l’écran d’accueil), puis rouvrez-la pour activer les notifications.", "hmNotifNo": "Ce navigateur ne gère pas les notifications.", "hmNotifEmpty": "Aucune notification pour le moment.", "hmComposePh": "Quoi de neuf, {n} ?", "hmPublish": "Publier", "hmForYou": "Pour vous", "hmNoLink": "Votre compte n’est pas encore lié à une personne du registre : demandez à un admin de l’affilier pour voir vos tâches ici.", "hmNoTask": "Aucune tâche à venir pour vous.", "hmAll": "Tout", "hmFMe": "Me concerne", "hmFMsg": "Messages", "hmFAct": "Activité", "hmPrivate": "Message privé", "hmGeneral": "Discussion générale", "hmActivity": "Activité", "hmReply": "Répondre", "hmEmpty": "Rien à afficher pour le moment.", "hmUpcoming": "Prochaines réunions", "hmYou": "Vous", "hmOnline": "En ligne", "hmNobody": "Personne en ligne.", "hmToday": "Aujourd’hui", "hmTomorrow": "Demain", "hmInDays": "Dans {n} j", "hmNow": "À l’instant", "hmOwe": "Tours que je dois", "hmDue": "Tours qu’on me doit"});
-  Object.assign(I18N.en, {"tabAccueil": "Home", "pageSub_accueil": "Your feed: what concerns you and what is happening in the group.", "pageSub_reunions": "Upcoming meetings and rotations.", "hmBell": "Notifications", "hmMarkAll": "Mark all as read", "hmNotifTitle": "Stay informed", "hmNotifDesc": "Get alerted about your messages and your tasks (today / tomorrow).", "hmNotifEnable": "Turn on notifications", "hmNotifOn": "Notifications enabled", "hmNotifOnBody": "You will be alerted about messages and your tasks.", "hmNotifDenied": "Notifications are blocked: allow them in your browser settings for this site.", "hmNotifIos": "On iPhone: install the app first (Share → Add to Home Screen), then reopen it to enable notifications.", "hmNotifNo": "This browser does not support notifications.", "hmNotifEmpty": "No notifications yet.", "hmComposePh": "What’s new, {n}?", "hmPublish": "Post", "hmForYou": "For you", "hmNoLink": "Your account is not linked to a person in the register yet: ask an admin to link it to see your tasks here.", "hmNoTask": "No upcoming task for you.", "hmAll": "All", "hmFMe": "About me", "hmFMsg": "Messages", "hmFAct": "Activity", "hmPrivate": "Private message", "hmGeneral": "General chat", "hmActivity": "Activity", "hmReply": "Reply", "hmEmpty": "Nothing to show yet.", "hmUpcoming": "Upcoming meetings", "hmYou": "You", "hmOnline": "Online", "hmNobody": "Nobody online.", "hmToday": "Today", "hmTomorrow": "Tomorrow", "hmInDays": "In {n} d", "hmNow": "Just now", "hmOwe": "Turns I owe", "hmDue": "Turns owed to me"});
+  Object.assign(I18N.fr, {"tabAccueil": "Accueil", "pageSub_accueil": "Votre fil : ce qui vous concerne et ce qui bouge dans le groupe.", "pageSub_reunions": "Réunions à venir et rotations.", "hmBell": "Notifications", "hmMarkAll": "Tout marquer comme lu", "hmNotifTitle": "Restez informé", "hmNotifDesc": "Recevez une alerte pour vos messages et vos tâches (aujourd’hui / demain).", "hmNotifEnable": "Activer les notifications", "hmNotifOn": "Notifications activées", "hmNotifOnBody": "Vous serez alerté des messages et de vos tâches.", "hmNotifDenied": "Les notifications sont bloquées : autorisez-les dans les réglages du navigateur pour ce site.", "hmNotifIos": "Sur iPhone : ajoutez d’abord l’app à l’écran d’accueil (Partager → Sur l’écran d’accueil), puis rouvrez-la.", "hmNotifNo": "Ce navigateur ne gère pas les notifications.", "hmNotifEmpty": "Aucune notification pour le moment.", "hmComposePh": "Quoi de neuf, {n} ?", "hmPublish": "Publier", "hmForYou": "Pour vous", "hmNoLink": "Votre compte n’est pas encore lié à une personne du registre : demandez à un admin de l’affilier pour voir vos tâches ici.", "hmNoTask": "Aucune tâche à venir pour vous.", "hmAll": "Tout", "hmFMe": "Me concerne", "hmFMsg": "Messages", "hmFAct": "Activité", "hmPrivate": "Message privé", "hmGeneral": "Discussion générale", "hmActivity": "Activité", "hmReply": "Répondre", "hmEmpty": "Rien à afficher pour le moment.", "hmUpcoming": "Prochaines réunions", "hmYou": "Vous", "hmOnline": "En ligne", "hmNobody": "Personne en ligne.", "hmToday": "Aujourd’hui", "hmTomorrow": "Demain", "hmInDays": "Dans {n} jours", "hmNow": "À l’instant", "hmOwe": "Tours que je dois", "hmDue": "Tours qu’on me doit"});
+  Object.assign(I18N.en, {"tabAccueil": "Home", "pageSub_accueil": "Your feed: what concerns you and what is happening in the group.", "pageSub_reunions": "Upcoming meetings and rotations.", "hmBell": "Notifications", "hmMarkAll": "Mark all as read", "hmNotifTitle": "Stay informed", "hmNotifDesc": "Get alerted about your messages and your tasks (today / tomorrow).", "hmNotifEnable": "Turn on notifications", "hmNotifOn": "Notifications enabled", "hmNotifOnBody": "You will be alerted about messages and your tasks.", "hmNotifDenied": "Notifications are blocked: allow them in your browser settings for this site.", "hmNotifIos": "On iPhone: add the app to your Home Screen first (Share → Add to Home Screen), then reopen it.", "hmNotifNo": "This browser does not support notifications.", "hmNotifEmpty": "No notifications yet.", "hmComposePh": "What’s new, {n}?", "hmPublish": "Post", "hmForYou": "For you", "hmNoLink": "Your account is not linked to a person in the register yet: ask an admin to link it to see your tasks here.", "hmNoTask": "No upcoming task for you.", "hmAll": "All", "hmFMe": "About me", "hmFMsg": "Messages", "hmFAct": "Activity", "hmPrivate": "Private message", "hmGeneral": "General chat", "hmActivity": "Activity", "hmReply": "Reply", "hmEmpty": "Nothing to show yet.", "hmUpcoming": "Upcoming meetings", "hmYou": "You", "hmOnline": "Online", "hmNobody": "Nobody online.", "hmToday": "Today", "hmTomorrow": "Tomorrow", "hmInDays": "In {n} days", "hmNow": "Just now", "hmOwe": "Turns I owe", "hmDue": "Turns owed to me"});
+  Object.assign(I18N.fr, {"hmNext": "Votre prochaine tâche", "hmUnread1": "message non lu", "hmUnreadN": "messages non lus", "hmOpenChat": "Ouvrir la messagerie", "hmYouOwe": "Vous devez un tour ({r}) à {n}", "hmOwesYou": "{n} vous doit un tour ({r})", "hmDebtsT": "Tours à rendre", "hmAboutYou": "Vous concernant", "hmDone": "Tours effectués", "hmRole": "Votre rôle"});
+  Object.assign(I18N.en, {"hmNext": "Your next task", "hmUnread1": "unread message", "hmUnreadN": "unread messages", "hmOpenChat": "Open messages", "hmYouOwe": "You owe a turn ({r}) to {n}", "hmOwesYou": "{n} owes you a turn ({r})", "hmDebtsT": "Turns to give back", "hmAboutYou": "About you", "hmDone": "Turns done", "hmRole": "Your role"});
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
 
   var weekdayNameToOffset = { lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4 };
@@ -5380,67 +5387,54 @@
     if(!force && !(pan && pan.classList.contains('active'))) return;
     if(!loaded || !currentProfile){ root.innerHTML = ''; return; }
     var me = currentProfile, pid = myPersonId(), ts = todayStr();
-    var old = document.getElementById('homePostInput'), keep = old ? old.value : '', focus = !!old && document.activeElement === old;
     var meP = people.find(function(p){ return p.id === pid; }) || null;
     var h = '<div class="home-grid"><div class="home-main">';
-
-    h += '<div class="card hm-compose">' + chatAvatar(me, '') + '<input id="homePostInput" type="text" maxlength="2000" autocomplete="off" placeholder="' + escapeHtml(t('hmComposePh').replace('{n}', firstNameOf())) + '"><button type="button" class="btn btn-primary btn-small" id="homePostBtn">' + t('hmPublish') + '</button></div>';
 
     if(notifPermState() !== 'granted'){
       h += '<div class="card hm-notif"><div><b>🔔 ' + t('hmNotifTitle') + '</b><p>' + t('hmNotifDesc') + '</p></div>' + notifPermHtml() + '</div>';
     }
 
-    h += '<p class="home-section-label">' + t('hmForYou') + '</p>';
-    var mine = pid ? assignments.filter(function(a){ return a.date >= ts && a.performedBy.indexOf(pid) !== -1; }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).slice(0, 4) : [];
+    var unread = chat.ready ? chatTotalUnread() : 0;
+    if(unread){
+      h += '<button type="button" class="card hm-msg" data-go="messages">💬 <b>' + unread + ' ' + t(unread > 1 ? 'hmUnreadN' : 'hmUnread1') + '</b><span>' + t('hmOpenChat') + ' ›</span></button>';
+    }
+
+    h += '<p class="home-section-label">' + t('hmNext') + '</p>';
+    var mine = pid ? assignments.filter(function(a){ return a.date >= ts && a.performedBy.indexOf(pid) !== -1; }).sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).slice(0, 3) : [];
     if(!pid){ h += '<div class="card hm-hint">' + t('hmNoLink') + '</div>'; }
     else if(!mine.length){ h += '<div class="card hm-hint">' + t('hmNoTask') + '</div>'; }
     else {
       h += '<div class="hm-strip">';
       mine.forEach(function(a){
         var d = new Date(a.date + 'T00:00:00'), n = Math.round((d - new Date(ts + 'T00:00:00')) / 86400000);
-        h += '<button type="button" class="hm-task" data-go="reunions"><span class="hm-task-when">' + (n === 0 ? t('hmToday') : n === 1 ? t('hmTomorrow') : t('hmInDays').replace('{n}', n)) + '</span><b>' + escapeHtml(a.meetingType === 'weekend' ? t('meetingWeekend') : t('meetingMidweek')) + '</b><span>' + escapeHtml(frDate(d)) + '</span><em>' + escapeHtml(taskLabelOf(a.taskType)) + '</em></button>';
+        h += '<button type="button" class="hm-task" data-go="reunions"><span class="hm-task-when">' + (n === 0 ? t('hmToday') : n === 1 ? t('hmTomorrow') : t('hmInDays').replace('{n}', n)) + '</span><b>' + escapeHtml(taskLabelOf(a.taskType)) + '</b><span>' + escapeHtml(a.meetingType === 'weekend' ? t('meetingWeekend') : t('meetingMidweek')) + '</span><span>' + escapeHtml(frDate(d)) + '</span></button>';
       });
       h += '</div>';
     }
+
     if(pid){
-      var owe = debts.filter(function(d){ return d.debtorId === pid && isDebtActive(d); }).length;
-      var due = debts.filter(function(d){ return d.creditorId === pid && isDebtActive(d); }).length;
-      if(owe || due){
-        h += '<div class="hm-chips">' + (owe ? '<button type="button" class="hm-chip" data-go="substitutions">↩ ' + t('hmOwe') + ' : ' + owe + '</button>' : '') + (due ? '<button type="button" class="hm-chip" data-go="substitutions">↪ ' + t('hmDue') + ' : ' + due + '</button>' : '') + '</div>';
+      var dl = [];
+      debts.forEach(function(d){
+        if(d.resolved) return;
+        if(d.debtorId === pid){ dl.push(t('hmYouOwe').replace('{r}', taskLabelOf(d.taskType)).replace('{n}', personName(d.creditorId))); }
+        else if(d.creditorId === pid){ dl.push(t('hmOwesYou').replace('{r}', taskLabelOf(d.taskType)).replace('{n}', personName(d.debtorId))); }
+      });
+      if(dl.length){
+        h += '<div class="card"><p class="hm-side-t">' + t('hmDebtsT') + '</p>' + dl.slice(0, 4).map(function(x){ return '<button type="button" class="hm-row" data-go="substitutions">' + escapeHtml(x) + '</button>'; }).join('') + '</div>';
       }
     }
 
-    h += '<div class="hm-filters">' + [['all', 'hmAll'], ['me', 'hmFMe'], ['msg', 'hmFMsg'], ['act', 'hmFAct']].map(function(f){
-      return '<button type="button" data-hf="' + f[0] + '" class="' + (homeFilter === f[0] ? 'on' : '') + '">' + t(f[1]) + '</button>';
-    }).join('') + '</div>';
-
-    var items = [];
-    chat.msgs.forEach(function(m){
-      if(m.recipient_id && m.recipient_id !== me.id && m.sender_id !== me.id) return;
-      items.push({ k:'msg', ts:new Date(m.created_at).getTime(), m:m, mine:m.recipient_id === me.id });
-    });
-    activityLogs.forEach(function(l){
-      if(l.action === 'AUTH') return;
-      items.push({ k:'log', ts:new Date(l.created_at).getTime(), l:l, mine:(l.actor_id === me.id || concernsMe(l)) });
-    });
-    items = items.filter(function(it){
-      return homeFilter === 'all' || (homeFilter === 'me' && it.mine) || (homeFilter === 'msg' && it.k === 'msg') || (homeFilter === 'act' && it.k === 'log');
-    }).sort(function(a, b){ return b.ts - a.ts; }).slice(0, 30);
-
-    h += items.length ? items.map(function(it){
-      if(it.k === 'msg'){
-        var m = it.m, sp = chatProfile(m.sender_id);
-        return '<article class="card hm-post">' + hmHead(chatAvatar(sp, ''), chatName(sp), m.recipient_id ? t('hmPrivate') : t('hmGeneral'), it.ts) + '<p class="hm-body">' + escapeHtml(m.body) + '</p><div class="hm-foot"><button type="button" class="hm-act" data-go="messages">💬 ' + t('hmReply') + '</button></div></article>';
-      }
-      var l = it.l, ap = chatProfile(l.actor_id);
-      var av = ap ? chatAvatar(ap, '') : '<span class="avatar">' + escapeHtml((l.actor_name || '?').charAt(0).toUpperCase()) + '</span>';
-      return '<article class="card hm-post' + (it.mine ? ' mine' : '') + '">' + hmHead(av, l.actor_name || '—', t('hmActivity'), it.ts) + '<p class="hm-body">' + escapeHtml(l.summary || '') + '</p></article>';
-    }).join('') : '<div class="card hm-hint">' + t('hmEmpty') + '</div>';
+    var about = activityLogs.filter(function(l){ return l.action !== 'AUTH' && concernsMe(l); }).slice(0, 4);
+    if(about.length){
+      h += '<div class="card"><p class="hm-side-t">' + t('hmAboutYou') + '</p>' + about.map(function(l){
+        return '<div class="hm-row" style="cursor:default;">' + escapeHtml(l.summary || '') + '<time>' + timeAgo(l.created_at) + '</time></div>';
+      }).join('') + '</div>';
+    }
     h += '</div>';
 
     h += '<aside class="home-side"><div class="card hm-me">' + chatAvatar(me, '') + '<b>' + escapeHtml(chatName(me)) + '</b><span>' + (isAdmin ? 'Admin' : '') + (meP ? (isAdmin ? ' · ' : '') + escapeHtml(meP.name) : '') + '</span>';
     if(meP){
-      h += '<div class="hm-stats"><div><b>' + (meP.baladeursDates.length + meP.baseBaladeurs) + '</b>' + t('capBaladeurs') + '</div><div><b>' + (meP.principalDates.length + meP.basePrincipal) + '</b>' + t('capPrincipal') + '</div></div>';
+      h += '<span style="margin-top:6px;font-weight:700;">' + t('hmDone') + '</span><div class="hm-stats"><div><b>' + (meP.baladeursDates.length + meP.baseBaladeurs) + '</b>' + t('capBaladeurs') + '</div><div><b>' + (meP.principalDates.length + meP.basePrincipal) + '</b>' + t('capPrincipal') + '</div></div>';
     }
     h += '</div>';
     h += '<div class="card"><p class="hm-side-t">' + t('hmUpcoming') + '</p>' + getUpcomingOccurrences(4).map(function(o){
@@ -5448,13 +5442,13 @@
       return '<button type="button" class="hm-line" data-go="reunions"><span>' + escapeHtml(frDate(o.date)) + '<small>' + escapeHtml(meetingLabel(o)) + (o.skipped ? ' · ' + t('noMeeting') : '') + '</small></span>' + (inv ? '<i class="hm-you">' + t('hmYou') + '</i>' : '') + '</button>';
     }).join('') + '</div>';
     var on = chatPeers().filter(function(p){ return chat.online[p.id]; }).slice(0, 8);
-    h += '<div class="card"><p class="hm-side-t">' + t('hmOnline') + '</p>' + (on.length ? on.map(function(p){
-      return '<button type="button" class="hm-line" data-go="messages">' + chatAvatar(p, 'avatar-sm') + '<span>' + escapeHtml(chatName(p)) + '</span></button>';
-    }).join('') : '<p class="hm-hint" style="padding:0;">' + t('hmNobody') + '</p>') + '</div></aside></div>';
-
+    if(on.length){
+      h += '<div class="card"><p class="hm-side-t">' + t('hmOnline') + '</p>' + on.map(function(p){
+        return '<button type="button" class="hm-line" data-go="messages">' + chatAvatar(p, 'avatar-sm') + '<span>' + escapeHtml(chatName(p)) + '</span></button>';
+      }).join('') + '</div>';
+    }
+    h += '</aside></div>';
     root.innerHTML = h;
-    var inp = document.getElementById('homePostInput');
-    if(inp && keep){ inp.value = keep; if(focus){ inp.focus(); } }
   }
 
   (function bindHomeAndBell(){
