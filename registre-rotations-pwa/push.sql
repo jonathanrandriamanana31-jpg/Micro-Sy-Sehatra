@@ -21,10 +21,24 @@ create policy "push_update_own" on public.push_subscriptions for update to authe
 drop policy if exists "push_delete_own" on public.push_subscriptions;
 create policy "push_delete_own" on public.push_subscriptions for delete to authenticated using (user_id = auth.uid());
 
--- Envoi automatique d'une notification push à chaque nouveau message (remplace le « webhook » à créer à la main).
--- Si une erreur dit que le schéma supabase_functions n'existe pas : Database -> Webhooks -> « Enable webhooks », puis relancer.
+-- Envoi automatique à la fonction « quick-service » (adaptez le nom si votre fonction s'appelle autrement)
+create extension if not exists pg_net;
+
+create or replace function public.notify_push_on_message()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  begin
+    perform net.http_post(
+      url := 'https://nkknemgijsswfztnidhx.supabase.co/functions/v1/quick-service',
+      headers := '{"Content-Type":"application/json"}'::jsonb,
+      body := jsonb_build_object('record', jsonb_build_object('id', new.id))
+    );
+  exception when others then
+    null; -- une erreur d'envoi ne doit jamais bloquer l'envoi du message
+  end;
+  return new;
+end $$;
+
 drop trigger if exists send_push_on_message on public.messages;
 create trigger send_push_on_message after insert on public.messages
-  for each row execute function supabase_functions.http_request(
-    'https://nkknemgijsswfztnidhx.supabase.co/functions/v1/send-push', 'POST',
-    '{"Content-Type":"application/json"}', '{}', '5000');
+  for each row execute function public.notify_push_on_message();
