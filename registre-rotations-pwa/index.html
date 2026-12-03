@@ -1200,6 +1200,7 @@
   .hm-row:last-child{border-bottom:none;} .hm-row time{margin-left:auto;font-size:11.5px;color:var(--ink-soft);white-space:nowrap;}
   .hm-task span{font-size:12.5px;}
   body.kb-open .mobile-tabbar-wrap{display:none !important;}
+  body.kb-open .home-top-utility, body.kb-open .home-greeting-hero, body.kb-open nav.tabs{display:none !important;}
   @media (max-width:600px){ .notif-panel{left:12px;width:auto;max-width:none;} }
   @media (max-width:860px){ .home-grid{grid-template-columns:1fr;} .home-side{order:2;} }
 </style>
@@ -5453,17 +5454,38 @@
     root.innerHTML = h;
   }
 
-  // Messagerie : la barre de navigation se cache quand le clavier est ouvert
+  // Messagerie : clavier ouvert -> barre du bas et en-tête masqués, la discussion remplit l'espace jusqu'au clavier
   (function hideNavOnKeyboard(){
     var panel = document.getElementById('panel-messages');
-    function set(on){ document.body.classList.toggle('kb-open', on); }
     function isField(el){ return !!(el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') && panel && panel.contains(el)); }
+    function fit(){
+      var sh = document.getElementById('chatShell'); if(!sh) return;
+      if(!document.body.classList.contains('kb-open')){ sh.style.height = ''; sh.style.minHeight = ''; return; }
+      var vv = window.visualViewport, h = vv ? vv.height : window.innerHeight;
+      sh.style.minHeight = '0';
+      var top = sh.getBoundingClientRect().top - (vv ? vv.offsetTop : 0);
+      sh.style.height = Math.max(200, h - top - 8) + 'px';
+    }
+    function set(on){
+      document.body.classList.toggle('kb-open', on);
+      fit();
+      if(on){
+        [60, 250, 500].forEach(function(ms){ setTimeout(function(){
+          if(!document.body.classList.contains('kb-open')) return;
+          var sh = document.getElementById('chatShell');
+          if(sh){ window.scrollTo(0, sh.getBoundingClientRect().top + window.scrollY - 6); }
+          fit();
+          try{ renderChatThread(true); }catch(e){}
+        }, ms); });
+      }
+    }
     document.addEventListener('focusin', function(e){ if(isField(e.target)){ set(true); } });
     document.addEventListener('focusout', function(e){
       if(isField(e.target)){ setTimeout(function(){ if(!isField(document.activeElement)){ set(false); } }, 80); }
     });
     if(window.visualViewport){
-      window.visualViewport.addEventListener('resize', function(){ if(!isField(document.activeElement)){ set(false); } });
+      window.visualViewport.addEventListener('resize', function(){ if(!isField(document.activeElement)){ set(false); } else { fit(); } });
+      window.visualViewport.addEventListener('scroll', fit);
     }
   })();
 
