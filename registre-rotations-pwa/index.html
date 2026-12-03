@@ -943,9 +943,17 @@
   .abs-chip{display:inline-flex;align-items:center;gap:4px;background:var(--line);border-radius:999px;padding:2px 8px;font-size:12px;margin-right:4px;}
   .abs-del{border:none;background:transparent;cursor:pointer;color:var(--ink-soft);font-size:12px;padding:0 2px;}
   .abs-del:hover{color:var(--rust);}
+  .net-banner{position:fixed;top:0;left:0;right:0;z-index:400;font-size:13px;}
+  .net-banner .nb{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:7px 14px;padding-top:calc(7px + env(safe-area-inset-top, 0px));text-align:center;line-height:1.35;}
+  .net-banner .nb + .nb{padding-top:7px;}
+  .nb-off{background:#fff3d6;color:#6b4b00;border-bottom:1px solid #f0d58a;}
+  .nb-stale{background:#fde1dc;color:#8a1f12;border-bottom:1px solid #f1b3a9;}
+  .nb-update{background:#1f2d3d;color:#fff;}
+  .nb-btn{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:3px 12px;font:inherit;font-weight:700;cursor:pointer;}
 </style>
 </head>
 <body>
+<div id="netBanner" class="net-banner" style="display:none;"></div>
 
 <!-- ÉCRAN D'AUTHENTIFICATION SUPABASE -->
 <div class="login-screen" id="loginScreen">
@@ -1037,6 +1045,7 @@
         </button>
         <div class="profile-menu" id="profileMenu">
           <div id="profileMenuIdentity" style="padding:8px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);"></div>
+          <button data-action="refresh" data-i18n="refreshNow">Actualiser</button>
           <button data-action="accounts"><span data-i18n="menuViewAccounts">Voir les comptes</span> <span id="pendingCountBadge" class="status-badge status-tier2" style="display:none;margin-left:6px;"></span></button>
           <button data-action="editself" data-i18n="menuEditSelf">Modifier mon profil</button>
           <button data-action="password" data-i18n="menuChangePassword">Changer mon mot de passe</button>
@@ -1434,7 +1443,7 @@
       menuChangePassword:'Changer mon mot de passe',
       noPhoto:'Aucune photo', roleBadgeAdmin:'Administrateur', roleBadgeUser:'Utilisateur',
       promoteBtn:'Désigner admin', demoteBtn:'Rétrograder utilisateur', editBtnShort:'Modifier',
-      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', participatesLabel:'Participes-tu aux rotations ?', participatesYes:'Oui', participatesNo:'Non', participatesHint:'Un administrateur reliera ton compte à ta fiche dans la liste des personnes.', participatesBadgeYes:'Participe', participatesBadgeNo:'Ne participe pas', linkPersonLabel:'Affilié à', noPerson:'— Aucune personne —', createPersonOpt:'➕ Créer la personne', alreadyLinked:'(déjà lié)', linkSaved:'Affiliation enregistrée.', linkedAccountBadge:'Compte lié', meTag:'Moi', notLinkedLabel:'Non affilié', affilSqlHint:'Affiliation indisponible : exécute le SQL d’affiliation dans Supabase.', participatesRequired:'Indique si tu participes aux rotations.', pauseFromLabel:'Du', pauseUntilLabel:'Jusqu’au (optionnel)', pauseApplyLabel:'Réunions déjà générées', pauseApplyNow:'Appliquer tout de suite : replacer ses tours dans les réunions déjà générées', pauseApplyLater:'À la prochaine génération seulement : les réunions déjà générées ne changent pas', pauseDateError:'La date de fin doit être après la date de début.', pauseSqlHint:'Exécute le SQL « équité » dans Supabase (colonnes manquantes).', pauseReplaced:'tour(s) replacé(s)', pauseNotReplaced:'sans remplaçant disponible', pauseUntilShort:'jusqu’au', absencesLabel:'Absences prévues :', absenceDelete:'Supprimer cette absence', colTypes:'Sem. / Dim.', colSwaps:'Remplacements', swapsDid:'a remplacé', swapsGot:'remplacé', kpiBal:'Écart baladeurs', kpiPri:'Écart principal', kpiType:'Écart semaine/dimanche', kpiHint:'Plus c’est proche de 0, plus la répartition est équitable.', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
+      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', participatesLabel:'Participes-tu aux rotations ?', participatesYes:'Oui', participatesNo:'Non', participatesHint:'Un administrateur reliera ton compte à ta fiche dans la liste des personnes.', participatesBadgeYes:'Participe', participatesBadgeNo:'Ne participe pas', linkPersonLabel:'Affilié à', noPerson:'— Aucune personne —', createPersonOpt:'➕ Créer la personne', alreadyLinked:'(déjà lié)', linkSaved:'Affiliation enregistrée.', linkedAccountBadge:'Compte lié', meTag:'Moi', notLinkedLabel:'Non affilié', affilSqlHint:'Affiliation indisponible : exécute le SQL d’affiliation dans Supabase.', participatesRequired:'Indique si tu participes aux rotations.', pauseFromLabel:'Du', pauseUntilLabel:'Jusqu’au (optionnel)', pauseApplyLabel:'Réunions déjà générées', pauseApplyNow:'Appliquer tout de suite : replacer ses tours dans les réunions déjà générées', pauseApplyLater:'À la prochaine génération seulement : les réunions déjà générées ne changent pas', pauseDateError:'La date de fin doit être après la date de début.', pauseSqlHint:'Exécute le SQL « équité » dans Supabase (colonnes manquantes).', pauseReplaced:'tour(s) replacé(s)', pauseNotReplaced:'sans remplaçant disponible', pauseUntilShort:'jusqu’au', absencesLabel:'Absences prévues :', absenceDelete:'Supprimer cette absence', colTypes:'Sem. / Dim.', colSwaps:'Remplacements', swapsDid:'a remplacé', swapsGot:'remplacé', kpiBal:'Écart baladeurs', kpiPri:'Écart principal', kpiType:'Écart semaine/dimanche', kpiHint:'Plus c’est proche de 0, plus la répartition est équitable.', offlineTitle:'Hors ligne', offlineDataFrom:'données du', offlineReadonly:'lecture seule', offlineStale:'données anciennes : reconnecte-toi pour les mettre à jour', offlineBlocked:'Hors ligne : modification impossible. Reconnecte-toi pour modifier.', offlineToast:'Mode hors ligne : tu vois les dernières données enregistrées.', refreshNow:'Actualiser', stillOffline:'Toujours hors ligne.', dataUpdated:'Données mises à jour.', backOnline:'Connexion rétablie — données mises à jour.', updateAvailable:'Une nouvelle version de l’application est disponible.', updateNow:'Mettre à jour', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
     },
     en: {
       eyebrow:'REGISTRY', appTitle:'Rotation Register',
@@ -1471,7 +1480,7 @@
       menuChangePassword:'Change my password',
       noPhoto:'No photo', roleBadgeAdmin:'Administrator', roleBadgeUser:'User',
       promoteBtn:'Promote to admin', demoteBtn:'Demote to user', editBtnShort:'Edit',
-      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', participatesLabel:'Do you take part in the rotations?', participatesYes:'Yes', participatesNo:'No', participatesHint:'An administrator will link your account to your entry in the people list.', participatesBadgeYes:'Takes part', participatesBadgeNo:'Does not take part', linkPersonLabel:'Linked to', noPerson:'— No person —', createPersonOpt:'➕ Create the person', alreadyLinked:'(already linked)', linkSaved:'Link saved.', linkedAccountBadge:'Linked account', meTag:'Me', notLinkedLabel:'Not linked', affilSqlHint:'Linking unavailable: run the linking SQL in Supabase.', participatesRequired:'Please say whether you take part in the rotations.', pauseFromLabel:'From', pauseUntilLabel:'Until (optional)', pauseApplyLabel:'Already generated meetings', pauseApplyNow:'Apply now: move their turns in already generated meetings', pauseApplyLater:'Next generation only: already generated meetings stay unchanged', pauseDateError:'The end date must be after the start date.', pauseSqlHint:'Run the “fairness” SQL in Supabase (missing columns).', pauseReplaced:'turn(s) reassigned', pauseNotReplaced:'without an available replacement', pauseUntilShort:'until', absencesLabel:'Planned absences:', absenceDelete:'Remove this absence', colTypes:'Wk / Sun', colSwaps:'Swaps', swapsDid:'covered', swapsGot:'replaced', kpiBal:'Baladeurs spread', kpiPri:'Principal spread', kpiType:'Weekday/Sunday spread', kpiHint:'The closer to 0, the fairer the distribution.', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
+      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', participatesLabel:'Do you take part in the rotations?', participatesYes:'Yes', participatesNo:'No', participatesHint:'An administrator will link your account to your entry in the people list.', participatesBadgeYes:'Takes part', participatesBadgeNo:'Does not take part', linkPersonLabel:'Linked to', noPerson:'— No person —', createPersonOpt:'➕ Create the person', alreadyLinked:'(already linked)', linkSaved:'Link saved.', linkedAccountBadge:'Linked account', meTag:'Me', notLinkedLabel:'Not linked', affilSqlHint:'Linking unavailable: run the linking SQL in Supabase.', participatesRequired:'Please say whether you take part in the rotations.', pauseFromLabel:'From', pauseUntilLabel:'Until (optional)', pauseApplyLabel:'Already generated meetings', pauseApplyNow:'Apply now: move their turns in already generated meetings', pauseApplyLater:'Next generation only: already generated meetings stay unchanged', pauseDateError:'The end date must be after the start date.', pauseSqlHint:'Run the “fairness” SQL in Supabase (missing columns).', pauseReplaced:'turn(s) reassigned', pauseNotReplaced:'without an available replacement', pauseUntilShort:'until', absencesLabel:'Planned absences:', absenceDelete:'Remove this absence', colTypes:'Wk / Sun', colSwaps:'Swaps', swapsDid:'covered', swapsGot:'replaced', kpiBal:'Baladeurs spread', kpiPri:'Principal spread', kpiType:'Weekday/Sunday spread', kpiHint:'The closer to 0, the fairer the distribution.', offlineTitle:'Offline', offlineDataFrom:'data from', offlineReadonly:'read-only', offlineStale:'outdated data: reconnect to update it', offlineBlocked:'Offline: editing is not possible. Reconnect to make changes.', offlineToast:'Offline mode: showing the last saved data.', refreshNow:'Refresh', stillOffline:'Still offline.', dataUpdated:'Data updated.', backOnline:'Back online — data updated.', updateAvailable:'A new version of the app is available.', updateNow:'Update', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
     },
     mg: {
       eyebrow:'BOKY', appTitle:'Bokin’ny Fizarana Anjara',
@@ -1508,7 +1517,7 @@
       menuChangePassword:'Ovay ny teny miafina',
       noPhoto:'Tsy misy sary', roleBadgeAdmin:'Admin', roleBadgeUser:'Mpampiasa',
       promoteBtn:'Anondroy ho admin', demoteBtn:'Avereno ho mpampiasa', editBtnShort:'Ovay',
-      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', participatesLabel:'Mandray anjara amin’ny fihodinana ve ianao?', participatesYes:'Eny', participatesNo:'Tsia', participatesHint:'Hampifandraisin’ny administratera amin’ny fanampiny ao amin’ny lisitry ny olona ny kaontinao.', participatesBadgeYes:'Mandray anjara', participatesBadgeNo:'Tsy mandray anjara', linkPersonLabel:'Mifandray amin’i', noPerson:'— Tsy misy olona —', createPersonOpt:'➕ Forony ny olona', alreadyLinked:'(efa mifandray)', linkSaved:'Voatahiry ny fifandraisana.', linkedAccountBadge:'Kaonty mifandray', meTag:'Aho', notLinkedLabel:'Tsy mifandray', affilSqlHint:'Tsy azo ampiasaina ny fifandraisana: ampidiro ny SQL ao Supabase.', participatesRequired:'Lazao raha mandray anjara ianao.', pauseFromLabel:'Manomboka', pauseUntilLabel:'Hatramin’ny (tsy voatery)', pauseApplyLabel:'Fihaonana efa voaforona', pauseApplyNow:'Ampiharo avy hatrany: soloy ny anjarany ao amin’ny fihaonana efa voaforona', pauseApplyLater:'Amin’ny fiforonana manaraka ihany: tsy miova ny fihaonana efa voaforona', pauseDateError:'Tsy maintsy aorian’ny daty fanombohana ny daty farany.', pauseSqlHint:'Ampidiro ny SQL « fitovian-jo » ao Supabase (tsy ampy ny tsanganana).', pauseReplaced:'anjara voasoloka', pauseNotReplaced:'tsy nisy solon-tena', pauseUntilShort:'hatramin’ny', absencesLabel:'Tsy fanatrehana voalahatra:', absenceDelete:'Fafao ity tsy fanatrehana ity', colTypes:'Asa. / Alah.', colSwaps:'Fanoloana', swapsDid:'nisolo', swapsGot:'nosoloina', kpiBal:'Elanelana baladeurs', kpiPri:'Elanelana principal', kpiType:'Elanelana andro asa/Alahady', kpiHint:'Arakaraka ny akaikin’ny 0 no marina kokoa ny fizarana.', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
+      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', participatesLabel:'Mandray anjara amin’ny fihodinana ve ianao?', participatesYes:'Eny', participatesNo:'Tsia', participatesHint:'Hampifandraisin’ny administratera amin’ny fanampiny ao amin’ny lisitry ny olona ny kaontinao.', participatesBadgeYes:'Mandray anjara', participatesBadgeNo:'Tsy mandray anjara', linkPersonLabel:'Mifandray amin’i', noPerson:'— Tsy misy olona —', createPersonOpt:'➕ Forony ny olona', alreadyLinked:'(efa mifandray)', linkSaved:'Voatahiry ny fifandraisana.', linkedAccountBadge:'Kaonty mifandray', meTag:'Aho', notLinkedLabel:'Tsy mifandray', affilSqlHint:'Tsy azo ampiasaina ny fifandraisana: ampidiro ny SQL ao Supabase.', participatesRequired:'Lazao raha mandray anjara ianao.', pauseFromLabel:'Manomboka', pauseUntilLabel:'Hatramin’ny (tsy voatery)', pauseApplyLabel:'Fihaonana efa voaforona', pauseApplyNow:'Ampiharo avy hatrany: soloy ny anjarany ao amin’ny fihaonana efa voaforona', pauseApplyLater:'Amin’ny fiforonana manaraka ihany: tsy miova ny fihaonana efa voaforona', pauseDateError:'Tsy maintsy aorian’ny daty fanombohana ny daty farany.', pauseSqlHint:'Ampidiro ny SQL « fitovian-jo » ao Supabase (tsy ampy ny tsanganana).', pauseReplaced:'anjara voasoloka', pauseNotReplaced:'tsy nisy solon-tena', pauseUntilShort:'hatramin’ny', absencesLabel:'Tsy fanatrehana voalahatra:', absenceDelete:'Fafao ity tsy fanatrehana ity', colTypes:'Asa. / Alah.', colSwaps:'Fanoloana', swapsDid:'nisolo', swapsGot:'nosoloina', kpiBal:'Elanelana baladeurs', kpiPri:'Elanelana principal', kpiType:'Elanelana andro asa/Alahady', kpiHint:'Arakaraka ny akaikin’ny 0 no marina kokoa ny fizarana.', offlineTitle:'Tsy misy aterineto', offlineDataFrom:'angona tamin’ny', offlineReadonly:'famakiana fotsiny', offlineStale:'angona efa tranainy: mifandraisa mba hanavao azy', offlineBlocked:'Tsy misy aterineto: tsy azo ovaina. Mifandraisa vao manova.', offlineToast:'Tsy misy aterineto: aseho ny angona voatahiry farany.', refreshNow:'Havaozina', stillOffline:'Mbola tsy misy aterineto.', dataUpdated:'Voavao ny angona.', backOnline:'Niverina ny aterineto — voavao ny angona.', updateAvailable:'Misy dikan-teny vaovao ny rindrambaiko.', updateNow:'Havaozina', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
     }
   };
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
@@ -1631,7 +1640,7 @@
     return false;
   }
   async function logActivity(action, entityType, entityId, summary, metadata){
-    if(!sb || !currentUser) return;
+    if(!sb || !currentUser || offlineMode) return;
     try{
       var actorName = (currentProfile && currentProfile.display_name) || currentUser.email || 'Utilisateur';
       var r = await sb.from('activity_logs').insert({
@@ -1650,6 +1659,223 @@
   // =========================================================================
   // CHARGEMENT DES DONNÉES DEPUIS SUPABASE
   // =========================================================================
+  // =========================================================================
+  // MODE HORS LIGNE : dernières données enregistrées sur l'appareil (lecture seule)
+  // + détection des mises à jour de l'application
+  // =========================================================================
+  var offlineMode = false;       // true : on affiche la copie locale, modifications bloquées
+  var snapshotSavedAt = null;    // date (ISO) des données affichées
+  var lastSyncAt = 0;            // dernière synchro réussie (ms)
+  var updateAvailable = false;   // nouvelle version de l'application détectée
+  var buildSig = null;
+  var STALE_MS = 24 * 3600 * 1000;
+
+  function idbOpen(){
+    return new Promise(function(resolve, reject){
+      var req = indexedDB.open('registre-cache', 1);
+      req.onupgradeneeded = function(){ req.result.createObjectStore('kv'); };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ reject(req.error); };
+    });
+  }
+  async function idbSet(key, value){
+    var db = await idbOpen();
+    return new Promise(function(resolve, reject){
+      var tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(value, key);
+      tx.oncomplete = function(){ db.close(); resolve(); };
+      tx.onerror = function(){ db.close(); reject(tx.error); };
+    });
+  }
+  async function idbGet(key){
+    var db = await idbOpen();
+    return new Promise(function(resolve, reject){
+      var rq = db.transaction('kv', 'readonly').objectStore('kv').get(key);
+      rq.onsuccess = function(){ db.close(); resolve(rq.result); };
+      rq.onerror = function(){ db.close(); reject(rq.error); };
+    });
+  }
+  async function idbDel(key){
+    var db = await idbOpen();
+    return new Promise(function(resolve, reject){
+      var tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').delete(key);
+      tx.oncomplete = function(){ db.close(); resolve(); };
+      tx.onerror = function(){ db.close(); reject(tx.error); };
+    });
+  }
+
+  function isNetworkError(err){
+    if(typeof navigator !== 'undefined' && navigator.onLine === false) return true;
+    var m = String((err && (err.message || err.details)) || err || '');
+    return /failed to fetch|networkerror|network request failed|load failed|fetch failed|err_internet|offline/i.test(m);
+  }
+
+  async function saveSnapshot(raw){
+    if(!currentUser) return;
+    try{
+      await idbSet('snapshot:' + currentUser.id, { savedAt: snapshotSavedAt || new Date().toISOString(), raw: raw });
+      await idbSet('lastUser', { id: currentUser.id, email: currentUser.email || '', meta: currentUser.user_metadata || {} });
+    }catch(e){ console.warn('Copie locale non enregistrée:', e); }
+  }
+  async function loadOfflineSnapshot(){
+    var uid = currentUser && currentUser.id;
+    if(!uid){
+      var lu = await idbGet('lastUser');
+      if(!lu) return false;
+      currentUser = { id: lu.id, email: lu.email, user_metadata: lu.meta || {} };
+      uid = lu.id;
+    }
+    var snap = await idbGet('snapshot:' + uid);
+    if(!snap || !snap.raw) return false;
+    applyRawData(snap.raw);
+    offlineMode = true;
+    snapshotSavedAt = snap.savedAt;
+    return true;
+  }
+  async function clearOfflineCache(uid){
+    try{
+      if(uid){ await idbDel('snapshot:' + uid); }
+      await idbDel('lastUser');
+    }catch(e){}
+  }
+  // Déconnexion qui marche aussi sans réseau, et qui efface la copie locale de cet appareil
+  async function forceLocalSignOut(){
+    var uid = currentUser && currentUser.id;
+    try{ if(sb){ await sb.auth.signOut({ scope: 'local' }); } }catch(e){}
+    try{
+      Object.keys(localStorage).forEach(function(k){ if(/^sb-.*-auth-token/.test(k)){ localStorage.removeItem(k); } });
+    }catch(e){}
+    await clearOfflineCache(uid);
+  }
+
+  // Modifications impossibles hors ligne : toute écriture renvoie une erreur claire
+  function offlineQueryStub(){
+    var res = { data: null, error: { message: t('offlineBlocked') } };
+    var q = {};
+    ['select','insert','update','delete','upsert','eq','neq','gte','lte','in','order','limit','single','maybeSingle'].forEach(function(m){ q[m] = function(){ return q; }; });
+    q.then = function(ok, ko){ return Promise.resolve(res).then(ok, ko); };
+    return q;
+  }
+  if(sb){
+    var rawFrom = sb.from.bind(sb);
+    sb.from = function(table){ return offlineMode ? offlineQueryStub() : rawFrom(table); };
+    var rawRpc = sb.rpc.bind(sb);
+    sb.rpc = function(){
+      if(offlineMode){ return Promise.resolve({ data: null, error: { message: t('offlineBlocked') } }); }
+      return rawRpc.apply(null, arguments);
+    };
+  }
+
+  function fmtDateTime(iso){
+    try{
+      return new Date(iso).toLocaleString(currentLang === 'en' ? 'en-GB' : 'fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }catch(e){ return iso; }
+  }
+  function renderNetBanner(){
+    var el = document.getElementById('netBanner');
+    if(!el) return;
+    var rows = [];
+    if(updateAvailable){
+      rows.push('<div class="nb nb-update"><span>' + escapeHtml(t('updateAvailable')) + '</span><button type="button" class="nb-btn" data-nb="update">' + escapeHtml(t('updateNow')) + '</button></div>');
+    }
+    if(offlineMode){
+      var age = snapshotSavedAt ? Date.now() - new Date(snapshotSavedAt).getTime() : Infinity;
+      var stale = age > STALE_MS;
+      rows.push('<div class="nb ' + (stale ? 'nb-stale' : 'nb-off') + '"><span>📴 ' + escapeHtml(t('offlineTitle')) +
+        (snapshotSavedAt ? ' · ' + escapeHtml(t('offlineDataFrom')) + ' ' + escapeHtml(fmtDateTime(snapshotSavedAt)) : '') +
+        ' · ' + escapeHtml(t('offlineReadonly')) + (stale ? ' ⚠ ' + escapeHtml(t('offlineStale')) : '') + '</span>' +
+        (navigator.onLine ? '<button type="button" class="nb-btn" data-nb="refresh">' + escapeHtml(t('refreshNow')) + '</button>' : '') + '</div>');
+    }
+    el.innerHTML = rows.join('');
+    el.style.display = rows.length ? 'block' : 'none';
+    document.body.style.paddingTop = rows.length ? el.offsetHeight + 'px' : '';
+  }
+  document.getElementById('netBanner').addEventListener('click', function(e){
+    var b = e.target.closest('[data-nb]');
+    if(!b) return;
+    if(b.getAttribute('data-nb') === 'update'){ applyAppUpdate(); }
+    else if(b.getAttribute('data-nb') === 'refresh'){ refreshData(false); }
+  });
+
+  function finishOfflineEntry(){
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('pendingScreen').style.display = 'none';
+    document.getElementById('appRoot').style.display = 'block';
+    renderAll();
+    renderNetBanner();
+    showToast(t('offlineToast'));
+  }
+
+  // Remet les données à jour depuis Supabase (si on est en ligne)
+  async function refreshData(silent){
+    if(!sb || !currentUser) return;
+    if(!navigator.onLine){ showToast(t('stillOffline')); return; }
+    var wasOffline = offlineMode;
+    offlineMode = false;
+    try{
+      var gate = await checkApproval();
+      if(gate !== 'approved'){ renderNetBanner(); showPendingScreen(gate); return; }
+      await syncFromSupabase();
+      renderAll();
+      renderNetBanner();
+      if(!silent || wasOffline){ showToast(wasOffline ? t('backOnline') : t('dataUpdated')); }
+    }catch(err){
+      if(isNetworkError(err)){ offlineMode = true; renderNetBanner(); showToast(t('stillOffline')); }
+      else { offlineMode = wasOffline; renderNetBanner(); showToast('Erreur : ' + (err && err.message ? err.message : 'actualisation impossible')); }
+    }
+  }
+
+  window.addEventListener('online', function(){
+    if(currentUser && loaded){ refreshData(false); } else { renderNetBanner(); }
+    checkAppUpdate();
+  });
+  window.addEventListener('offline', function(){
+    if(currentUser && loaded){
+      offlineMode = true;
+      if(!snapshotSavedAt){ snapshotSavedAt = new Date(lastSyncAt || Date.now()).toISOString(); }
+      renderNetBanner();
+      showToast(t('offlineToast'));
+    }
+  });
+
+  // --- Mises à jour de l'application ------------------------------------------
+  async function readBuildSig(){
+    try{
+      var r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' });
+      if(!r.ok) return null;
+      return r.headers.get('etag') || r.headers.get('last-modified') || null;
+    }catch(e){ return null; }
+  }
+  async function checkAppUpdate(){
+    if(!navigator.onLine) return;
+    var sig = await readBuildSig();
+    if(!sig) return;
+    if(buildSig === null){ buildSig = sig; return; }
+    if(sig !== buildSig && !updateAvailable){ updateAvailable = true; renderNetBanner(); }
+  }
+  async function applyAppUpdate(){
+    try{
+      if('serviceWorker' in navigator){
+        var reg = await navigator.serviceWorker.getRegistration();
+        if(reg){ await reg.update(); if(reg.waiting){ reg.waiting.postMessage('SKIP_WAITING'); } }
+      }
+    }catch(e){}
+    location.reload();
+  }
+  window.__onAppUpdate = function(){ updateAvailable = true; renderNetBanner(); };
+  setTimeout(checkAppUpdate, 4000);
+  setInterval(checkAppUpdate, 15 * 60 * 1000);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState !== 'visible') return;
+    checkAppUpdate();
+    // De retour sur l'application après un moment : on remet les données à jour si rien n'est en cours d'édition
+    if(navigator.onLine && currentUser && loaded && !offlineMode && Date.now() - lastSyncAt > 10 * 60 * 1000 &&
+       !document.querySelector('.overlay.open, .meeting-expand-backdrop.open')){
+      refreshData(true);
+    }
+  });
+
   async function syncFromSupabase(){
     if(!sb || !currentUser) return;
 
@@ -1668,14 +1894,24 @@
       throw firstErr;
     }
 
-    if(profRes.data){
-      profiles = profRes.data;
+    var raw = { profiles: profRes.data, people: pplRes.data, assignments: assRes.data, debts: debtRes.data, config: cfgRes.data, logs: logRes.data };
+    applyRawData(raw);
+    offlineMode = false;
+    lastSyncAt = Date.now();
+    snapshotSavedAt = new Date().toISOString();
+    saveSnapshot(raw);   // copie locale pour le mode hors ligne
+  }
+
+  // Remplit l'état de l'application à partir des données brutes (réseau ou copie locale)
+  function applyRawData(raw){
+    if(raw.profiles){
+      profiles = raw.profiles;
       currentProfile = profiles.find(function(p){ return p.id === currentUser.id; }) || null;
       isAdmin = !!(currentProfile && currentProfile.role === 'admin');
       if(currentProfile && currentUser.email){ rememberAccount(currentUser.email, currentProfile.display_name, currentProfile.avatar_url); }
     }
 
-    people = (pplRes.data || []).map(function(r){
+    people = (raw.people || []).map(function(r){
       return {
         id: r.id,
         name: r.full_name,
@@ -1696,7 +1932,7 @@
       };
     });
 
-    assignments = (assRes.data || []).map(function(r){
+    assignments = (raw.assignments || []).map(function(r){
       return {
         id: r.id,
         date: r.meeting_date,
@@ -1710,7 +1946,7 @@
       };
     });
 
-    debts = (debtRes.data || []).map(function(r){
+    debts = (raw.debts || []).map(function(r){
       return {
         id: r.id,
         debtorId: r.debtor_id,
@@ -1723,7 +1959,7 @@
     });
 
     config = { weekdayOverrides:{}, manualSkips:[], recurringSkips:[], pairOverrides:[] };
-    (cfgRes.data || []).forEach(function(r){
+    (raw.config || []).forEach(function(r){
       if(r.kind === 'weekday' && r.week_key){
         config.weekdayOverrides[r.week_key] = { id: r.id, day: r.weekday_name };
       } else if(r.kind === 'skip_once'){
@@ -1735,7 +1971,7 @@
       }
     });
 
-    activityLogs = logRes.data || [];
+    activityLogs = raw.logs || [];
     loaded = true;
     applyStaticI18n();
   }
@@ -1824,6 +2060,7 @@
 
   function resetToLogin(){
     currentUser = null; currentProfile = null; isAdmin = false; loaded = false;
+    offlineMode = false; snapshotSavedAt = null; renderNetBanner();
     profiles = []; people = []; assignments = []; debts = []; activityLogs = [];
     config = { weekdayOverrides:{}, manualSkips:[], recurringSkips:[], pairOverrides:[] };
     selectedMeetingDates.clear();
@@ -1846,7 +2083,7 @@
     }finally{ btn.disabled = false; }
   });
   document.getElementById('pendingLogoutBtn').addEventListener('click', async function(){
-    try{ await sb.auth.signOut(); }catch(e){}
+    await forceLocalSignOut();
     resetToLogin();
   });
 
@@ -1891,6 +2128,7 @@
     document.getElementById('pendingScreen').style.display = 'none';
     document.getElementById('appRoot').style.display = 'block';
     try{
+      if(!navigator.onLine && await loadOfflineSnapshot()){ finishOfflineEntry(); return; }
       var gate = await checkApproval();
       if(gate !== 'approved'){ showPendingScreen(gate); return; }
       await syncFromSupabase();
@@ -1904,6 +2142,9 @@
       if(undone > 0){ showToast(undone + ' — ' + t('pendingBadge')); }
       else if(pendingAccountsCount() > 0){ showToast(pendingAccountsCount() + ' ' + t('pendingAccountsToast')); }
     }catch(err){
+      if(isNetworkError(err)){
+        try{ if(await loadOfflineSnapshot()){ finishOfflineEntry(); return; } }catch(e2){ console.warn('copie locale:', e2); }
+      }
       console.error('enterApp error:', err);
       showToast('Erreur : ' + (err && err.message ? err.message : 'chargement impossible'));
       document.getElementById('appRoot').style.display = 'none';
@@ -1915,11 +2156,20 @@
   (async function initAuth(){
     applyStaticI18n();
     renderKnownAccounts();
-    if(!sb) return;
-    var { data } = await sb.auth.getSession();
-    if(data && data.session && data.session.user){
-      currentUser = data.session.user;
+    var session = null;
+    if(sb){
+      try{ var r = await sb.auth.getSession(); session = r && r.data && r.data.session; }
+      catch(e){ console.warn('getSession:', e); }
+    }
+    if(session && session.user){
+      currentUser = session.user;
       await enterApp(false);
+      return;
+    }
+    // Pas de session lisible (hors ligne, jeton expiré, bibliothèque non chargée) : copie locale si elle existe
+    if(!navigator.onLine || !sb){
+      try{ if(await loadOfflineSnapshot()){ finishOfflineEntry(); } }
+      catch(e){ console.warn('démarrage hors ligne:', e); }
     }
   })();
 
@@ -1988,6 +2238,7 @@
   });
 
   function requireAdmin(){
+    if(offlineMode){ showToast(t('offlineBlocked')); return false; }
     if(!isAdmin){ showToast(t('adminRequired')); return false; }
     return true;
   }
@@ -2016,7 +2267,7 @@
 
     if(action === 'logout'){
       await logActivity('AUTH', 'profile', currentUser.id, 'Déconnexion du registre');
-      await sb.auth.signOut();
+      await forceLocalSignOut();
       resetToLogin();
     } else if(action === 'accounts'){
       renderAccountsList();
@@ -2041,6 +2292,8 @@
       document.getElementById('editAcctLastName').value = lastVal;
       setAvatarPreviewGeneric('editAvatarPreview', 'editAvatarPreviewEmpty', editSelfPhotoData);
       document.getElementById('acctEditOverlay').classList.add('open');
+    } else if(action === 'refresh'){
+      refreshData(false);
     } else if(action === 'deleteaccount'){
       var adminCount = profiles.filter(function(p){ return p.role === 'admin' && (p.status || 'approved') === 'approved'; }).length;
       if(isAdmin && adminCount <= 1){ showToast(t('lastAdminWarning')); return; }
@@ -2304,7 +2557,7 @@
         errEl.textContent = msg.indexOf('last_admin') !== -1 ? t('lastAdminWarning') : msg;
         return;
       }
-      try{ await sb.auth.signOut({ scope: 'local' }); }catch(e){}
+      await forceLocalSignOut();
       document.getElementById('deleteAcctOverlay').classList.remove('open');
       if(currentUser && currentUser.email){ forgetAccount(currentUser.email); }
       resetToLogin();
@@ -4099,6 +4352,7 @@
     renderActivityLogs();
     updatePendingBadge();
     applyStaticI18n();
+    renderNetBanner();
   }
 
   document.querySelectorAll('nav.tabs button, .mobile-tabbar button').forEach(function(btn){
@@ -4121,6 +4375,17 @@ document.addEventListener('touchmove', function (e) {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(function (reg) {
+        // Nouvelle version du service worker prête : on prévient l'utilisateur
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller && window.__onAppUpdate) { window.__onAppUpdate(); }
+          });
+        });
+        setInterval(function () { reg.update().catch(function () {}); }, 30 * 60 * 1000);
+      })
       .catch(function (error) { console.warn('Enregistrement PWA impossible :', error); });
   });
 }
