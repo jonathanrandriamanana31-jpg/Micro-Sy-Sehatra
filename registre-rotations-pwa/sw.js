@@ -1,5 +1,5 @@
 /* Registre des rotations — PWA Service Worker */
-const CACHE_NAME = 'registre-rotations-v7';
+const CACHE_NAME = 'registre-rotations-v8';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 // Bibliothèques externes : mises en cache pour que l'application s'ouvre aussi hors ligne.
 const CDN_LIBS = [
