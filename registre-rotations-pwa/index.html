@@ -1035,6 +1035,13 @@
     .chat-form textarea{font-size:16px;}
     .cm-col{max-width:80%;}
   }
+
+  /* Menu « Plus » de la barre mobile */
+  .more-sheet{display:none;position:absolute;right:12px;bottom:calc(100% + 8px);min-width:230px;background:#14121D;border-radius:18px;padding:6px;box-shadow:0 10px 28px rgba(20,18,29,0.32);pointer-events:auto;}
+  .more-sheet.open{display:block;}
+  .more-item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;color:#D5D2E0;font-family:var(--font-body);font-size:14px;font-weight:600;padding:12px 14px;border-radius:12px;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;}
+  .more-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+  .more-item.active{background:rgba(255,255,255,0.12);color:#fff;}
 </style>
 </head>
 <body>
@@ -1151,11 +1158,11 @@
     <nav class="tabs">
       <button data-tab="reunions" class="active" data-i18n="tabReunions">Réunions</button>
       <button data-tab="personnes" data-i18n="tabPersonnes">Personnes</button>
+      <button data-tab="messages"><span data-i18n="tabMessages">Messages</span><span class="tab-badge" id="msgBadgeNav"></span></button>
       <button data-tab="equite" data-i18n="tabEquite">Équité</button>
       <button data-tab="substitutions" data-i18n="tabSubstitutions">Substitutions</button>
       <button data-tab="parametres" data-i18n="tabParametres">Semaines sans réunion</button>
       <button data-tab="activites" data-i18n="tabActivites">Activités</button>
-      <button data-tab="messages"><span data-i18n="tabMessages">Messages</span><span class="tab-badge" id="msgBadgeNav"></span></button>
     </nav>
 
     <section class="panel active" id="panel-reunions">
@@ -1304,28 +1311,25 @@
           <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           <span class="m-tab-label" data-i18n="tabPersonnes">Personnes</span>
         </button>
-        <button type="button" class="mobile-tab-btn" data-tab="equite">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-          <span class="m-tab-label" data-i18n="tabEquite">Équité</span>
-        </button>
-        <button type="button" class="mobile-tab-btn" data-tab="substitutions">
-          <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-          <span class="m-tab-label" data-i18n="tabSubstitutions">Substitutions</span>
-        </button>
-        <button type="button" class="mobile-tab-btn" data-tab="parametres">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-          <span class="m-tab-label" data-i18n="tabParametres">Semaines sans réunion</span>
-        </button>
-        <button type="button" class="mobile-tab-btn" data-tab="activites">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-          <span class="m-tab-label" data-i18n="tabActivites">Activités</span>
-        </button>
         <button type="button" class="mobile-tab-btn" data-tab="messages">
           <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
           <span class="m-tab-label" data-i18n="tabMessages">Messages</span>
           <span class="m-tab-badge" id="msgBadgeMobile"></span>
         </button>
+        <button type="button" class="mobile-tab-btn" data-tab="equite">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span class="m-tab-label" data-i18n="tabEquite">Équité</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" id="moreTabBtn" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
+          <span class="m-tab-label" data-i18n="moreBtn">Plus</span>
+        </button>
       </nav>
+      <div class="more-sheet" id="moreSheet" role="menu">
+      <button type="button" class="more-item" data-tab="substitutions"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg><span data-i18n="tabSubstitutions">Substitutions</span></button>
+      <button type="button" class="more-item" data-tab="parametres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span data-i18n="tabParametres">Semaines sans réunion</span></button>
+      <button type="button" class="more-item" data-tab="activites"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg><span data-i18n="tabActivites">Activités</span></button>
+      </div>
     </div>
 </div>
 
@@ -1636,6 +1640,7 @@
     }
   };
   Object.assign(I18N.fr, {
+    moreBtn:'Plus',
     tabMessages:'Messages', chatTitle:'Discussions', chatGeneral:'Discussion générale', chatGeneralSub:'Tout le monde',
     chatSearch:'Rechercher une personne', chatType:'Écrivez un message…', chatSend:'Envoyer',
     chatEmpty:'Aucun message pour l’instant. Dites bonjour 👋', chatPick:'Choisissez une discussion',
@@ -1646,6 +1651,7 @@
     chatSqlHint:'Messagerie indisponible : exécute le fichier messagerie.sql dans Supabase (SQL Editor), puis recharge.'
   });
   Object.assign(I18N.en, {
+    moreBtn:'More',
     tabMessages:'Messages', chatTitle:'Chats', chatGeneral:'General chat', chatGeneralSub:'Everyone',
     chatSearch:'Search people', chatType:'Type a message…', chatSend:'Send',
     chatEmpty:'No messages yet. Say hello 👋', chatPick:'Select a conversation',
@@ -1656,6 +1662,7 @@
     chatSqlHint:'Messaging unavailable: run messagerie.sql in Supabase (SQL Editor), then reload.'
   });
   Object.assign(I18N.mg, {
+    moreBtn:'Hafa',
     tabMessages:'Hafatra', chatTitle:'Resaka', chatGeneral:'Resaka ankapobeny', chatGeneralSub:'Ny rehetra',
     chatSearch:'Hikaroka olona', chatType:'Soraty ny hafatra…', chatSend:'Alefa',
     chatEmpty:'Mbola tsy misy hafatra. Miarahaba 👋', chatPick:'Fidio ny resaka',
@@ -3190,7 +3197,8 @@
   function personName(id){ var p = people.find(function(pp){ return pp.id === id; }); return p ? p.name : '—'; }
   function meetingLabel(occ){ return occ.type === 'weekend' ? t('meetingWeekend') : t('meetingMidweek'); }
 
-  var TAB_ORDER = ['reunions', 'personnes', 'equite', 'substitutions', 'parametres', 'activites', 'messages'];
+  var TAB_ORDER = ['reunions', 'personnes', 'messages', 'equite', 'substitutions', 'parametres', 'activites'];
+  var MORE_TABS = ['substitutions', 'parametres', 'activites'];
 
   function switchTab(name){
     if(TAB_ORDER.indexOf(name) === -1) return;
@@ -3205,7 +3213,17 @@
       p.style.opacity = '';
       p.classList.toggle('active', p.id === 'panel-' + name);
     });
+    var moreBtn = document.getElementById('moreTabBtn');
+    if(moreBtn){ moreBtn.classList.toggle('active', MORE_TABS.indexOf(name) !== -1); }
+    document.querySelectorAll('.more-item').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === name); });
+    closeMoreSheet();
     if(name === 'messages'){ onChatTabShown(); }
+  }
+
+  function closeMoreSheet(){
+    var sh = document.getElementById('moreSheet'), mb = document.getElementById('moreTabBtn');
+    if(sh) sh.classList.remove('open');
+    if(mb) mb.setAttribute('aria-expanded', 'false');
   }
 
   (function initMobileSwipeNavigation(){
@@ -4986,9 +5004,17 @@
     chatRefreshUi();
   }
 
-  document.querySelectorAll('nav.tabs button, .mobile-tabbar button').forEach(function(btn){
-    btn.addEventListener('click', function(){ switchTab(btn.getAttribute('data-tab')); });
+  document.querySelectorAll('nav.tabs button, .mobile-tabbar button, .more-item').forEach(function(btn){
+    btn.addEventListener('click', function(){ if(btn.getAttribute('data-tab')) switchTab(btn.getAttribute('data-tab')); });
   });
+  document.getElementById('moreTabBtn').addEventListener('click', function(e){
+    e.stopPropagation();
+    var sh = document.getElementById('moreSheet');
+    var open = !sh.classList.contains('open');
+    sh.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){ if(!e.target.closest('#moreSheet')) closeMoreSheet(); });
 })();
 </script>
 
