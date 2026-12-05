@@ -1327,6 +1327,14 @@
   body.kb-open .home-top-utility, body.kb-open .home-greeting-hero, body.kb-open nav.tabs{display:none !important;}
   @media (max-width:600px){ .notif-panel{left:12px;width:auto;max-width:none;top:calc(64px + env(safe-area-inset-top));max-height:calc(100vh - 170px - env(safe-area-inset-top));max-height:calc(100dvh - 170px - env(safe-area-inset-top));} }
   @media (max-width:860px){ .home-grid{grid-template-columns:1fr;} .home-side{order:2;} }
+
+  /* Liste des personnes : le badge « En pause » reste à côté du nom (lignes de même hauteur) */
+  .pr-head{min-height:64px;}
+  .pr-id{display:flex;align-items:center;gap:8px;min-width:0;}
+  .pr-id .person-name{flex:0 1 auto;min-width:0;}
+  .pr-sub{margin:0;flex:none;}
+  .pr2.open .pr-sub{margin:0;}
+  .pr-sub .status-badge{display:inline-block;flex:none;max-width:none;overflow:visible;font-size:10px;padding:3px 9px;line-height:1.3;}
 </style>
 </head>
 <body>
@@ -2071,10 +2079,16 @@
     var encoded = encodeURI(url).replace(/'/g, "%27");
     return encoded.replace(/"/g, "%22");
   }
+  // Photo d'une personne : celle du compte lié (mise à jour automatiquement), sinon celle de la fiche
+  function personPhoto(p){
+    if(!p) return '';
+    var pr = profiles.find(function(x){ return x.person_id === p.id && x.avatar_url; });
+    return (pr && pr.avatar_url) || p.photo || '';
+  }
   function renderSmallAvatar(personId, fallbackName){
     var p = people.find(function(pp){ return pp.id === personId; });
     var displayName = (p && p.name) || fallbackName || '—';
-    var url = p && p.photo ? safeCssUrl(p.photo) : '';
+    var url = p && personPhoto(p) ? safeCssUrl(personPhoto(p)) : '';
     if(url){
       return '<span class="avatar avatar-sm" style="background-image:url(\'' + url + '\');"></span>';
     }
@@ -3922,7 +3936,7 @@
       scroll.innerHTML = '<p style="font-size:12.5px;color:var(--ink-soft);">Aucun remplaçant disponible.</p>';
     } else {
       scroll.innerHTML = candidates.map(function(p){
-        var safeCandPhoto = safeCssUrl(p.photo);
+        var safeCandPhoto = safeCssUrl(personPhoto(p));
         var av = safeCandPhoto
           ? '<div class="avatar" style="background-image:url(\'' + safeCandPhoto + '\');"></div>'
           : '<div class="avatar">' + escapeHtml((p.name||'?').charAt(0).toUpperCase()) + '</div>';
@@ -4114,7 +4128,7 @@
     var CHEV = '<svg class="pr-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     var html = sorted.length ? '' : '<div class="empty"><p>' + t('pNoResult') + '</p></div>';
     sorted.forEach(function(p){
-      var safePersonPhoto = safeCssUrl(p.photo);
+      var safePersonPhoto = safeCssUrl(personPhoto(p));
       var avatarHtml = safePersonPhoto
         ? '<div class="avatar" style="background-image:url(\'' + safePersonPhoto + '\');"></div>'
         : '<div class="avatar">' + escapeHtml((p.name||'?').charAt(0).toUpperCase()) + '</div>';
