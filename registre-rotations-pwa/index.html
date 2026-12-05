@@ -1268,9 +1268,64 @@
   .hm-notif b .ic,.hm-msg .ic{color:#E41E3F;margin-right:2px;}
   #toast .ic{margin-right:6px;}
   .close-x svg,.meeting-expand-close svg,.known-forget svg,.abs-del svg{pointer-events:none;vertical-align:middle;}
+  .pr-tools{margin:0 0 12px;}
+  .pr-tools input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:#fff;border-radius:99px;padding:11px 16px;font:inherit;font-size:14px;}
+  .pr-chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;}
+  .pr-chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);white-space:nowrap;}
+  .pr-chips button span{opacity:.6;font-weight:700;margin-left:2px;}
+  .pr-chips button.on{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .person-row.pr2{display:block;padding:0;}
+  .pr-head{display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;padding:12px 2px;text-align:left;font:inherit;color:inherit;cursor:pointer;}
+  .pr-id{flex:1;min-width:0;}
+  .pr-id .person-name{margin:0;font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pr-counts-in{margin:0 0 10px;}
+  .pr-sub{margin:4px 0 0;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;min-width:0;}
+  .pr-sub .status-badge{display:block;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;padding:3px 9px;line-height:1.3;}
+  .pr-sub .status-badge:nth-child(2){flex:none;}
+  .pr2.open .pr-sub .status-badge:first-child{display:none;}
+  .pr2.open .pr-sub{margin:0;}
+  .pr-counts{display:flex;gap:6px;flex:none;}
+  .pr-counts span{display:flex;flex-direction:column;align-items:center;min-width:46px;background:#F4F5F6;border-radius:10px;padding:5px 6px;font-size:10px;color:var(--ink-soft);line-height:1.25;}
+  .pr-counts b{font-size:16px;color:var(--ink);}
+  .pr-chev{flex:none;color:var(--ink-soft);transition:transform .25s ease;}
+  .pr2.open .pr-chev{transform:rotate(180deg);}
+  .pr-body{display:none;padding:0 2px 14px 58px;}
+  .pr2.open .pr-body{display:block;animation:riseIn .28s cubic-bezier(.2,.7,.2,1);}
+  .pr-body .person-flags{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;}
+  .pr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  body:not(.is-admin) .pr-actions{display:none !important;}
+  @media (max-width:420px){ .pr-body{padding-left:2px;} .pr-counts span{min-width:40px;} }
+  #panel-personnes .toolbar{height:0;min-height:0;margin:0;padding:0;}
+  .fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:none;padding:0;display:none;align-items:center;justify-content:center;background:var(--teal);color:#fff;cursor:pointer;box-shadow:0 8px 22px rgba(31,45,61,.32);z-index:40;transition:transform .15s ease,box-shadow .2s ease;}
+  body[data-tab="personnes"] .fab{display:flex;}
+  .fab:active{transform:scale(.92);}
+  @media (min-width:769px){ .fab{right:28px;bottom:28px;} }
+  #personsCard{margin-bottom:88px;}
+  body.kb-open .fab{display:none !important;}
+  @keyframes sheetUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  .profile-menu{min-width:270px;padding:8px;border-radius:16px;box-shadow:0 18px 48px rgba(31,45,61,.22);}
+  .profile-menu.open{animation:popIn .18s ease-out;transform-origin:top right;}
+  .pm-head{display:flex;align-items:center;gap:12px;padding:10px 10px 12px;}
+  .pm-av{width:46px;height:46px;font-size:17px;flex:none;}
+  .pm-who{display:flex;flex-direction:column;min-width:0;}
+  .pm-who b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .pm-role{font-size:12px;color:var(--ink-soft);}
+  .pm-role.admin{color:var(--teal);font-weight:700;}
+  .pm-group{border-top:1px solid var(--line);padding:6px 0;}
+  .profile-menu button[data-action]{display:flex;align-items:center;gap:12px;font-size:14.5px;padding:12px 10px;}
+  .profile-menu button svg{width:19px;height:19px;flex:none;color:var(--ink-soft);}
+  .profile-menu .pm-danger,.profile-menu .pm-danger svg{color:var(--rust);}
+  .profile-menu .pm-delete{border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:12px;font-size:12.5px;color:var(--ink-soft);}
+  .profile-menu .pm-delete svg{width:16px;height:16px;}
+  @media (max-width:768px){
+    .profile-menu{position:fixed;left:10px;right:10px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));min-width:0;border-radius:22px;padding:10px 12px 12px;z-index:140;
+      max-height:calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+    .profile-menu.open{animation:sheetUp .25s cubic-bezier(.2,.7,.2,1);}
+    body.pm-open::after{content:'';position:fixed;inset:0;background:rgba(20,25,35,.38);z-index:135;pointer-events:none;}
+  }
   body.kb-open .mobile-tabbar-wrap{display:none !important;}
   body.kb-open .home-top-utility, body.kb-open .home-greeting-hero, body.kb-open nav.tabs{display:none !important;}
-  @media (max-width:600px){ .notif-panel{left:12px;width:auto;max-width:none;} }
+  @media (max-width:600px){ .notif-panel{left:12px;width:auto;max-width:none;top:calc(64px + env(safe-area-inset-top));max-height:calc(100vh - 170px - env(safe-area-inset-top));max-height:calc(100dvh - 170px - env(safe-area-inset-top));} }
   @media (max-width:860px){ .home-grid{grid-template-columns:1fr;} .home-side{order:2;} }
 </style>
 </head>
@@ -1382,13 +1437,20 @@
           <span class="avatar" id="profileAvatar" style="width:40px;height:40px;font-size:14px;box-shadow:0 3px 10px rgba(31,45,61,0.14);"></span>
         </button>
         <div class="profile-menu" id="profileMenu">
-          <div id="profileMenuIdentity" style="padding:8px 10px 6px;border-bottom:1px solid var(--line);margin-bottom:4px;font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);"></div>
-          <button data-action="refresh" data-i18n="refreshNow">Actualiser</button>
-          <button data-action="accounts"><span data-i18n="menuViewAccounts">Voir les comptes</span> <span id="pendingCountBadge" class="status-badge status-tier2" style="display:none;margin-left:6px;"></span></button>
-          <button data-action="editself" data-i18n="menuEditSelf">Modifier mon profil</button>
-          <button data-action="password" data-i18n="menuChangePassword">Changer mon mot de passe</button>
-          <button data-action="deleteaccount" style="color:var(--rust);" data-i18n="menuDeleteAccount">Supprimer mon compte</button>
-          <button data-action="logout" style="color:var(--rust);" data-i18n="logoutBtn">Déconnexion</button>
+          <div class="pm-head"><span class="avatar pm-av" id="pmAvatar"></span><div class="pm-who"><b id="pmName"></b><span class="pm-role" id="pmRole"></span></div></div>
+          <div id="profileMenuIdentity" style="display:none;"></div>
+          <div class="pm-group">
+            <button data-action="editself"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="menuEditSelf">Modifier mon profil</span></button>
+            <button data-action="password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="menuChangePassword">Changer mon mot de passe</span></button>
+          </div>
+          <div class="pm-group">
+            <button data-action="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="menuViewAccounts">Voir les comptes</span><span id="pendingCountBadge" class="status-badge status-tier2" style="display:none;margin-left:auto;"></span></button>
+            <button data-action="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg><span data-i18n="refreshNow">Actualiser</span></button>
+          </div>
+          <div class="pm-group">
+            <button data-action="logout" class="pm-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span data-i18n="logoutBtn">Déconnexion</span></button>
+          </div>
+          <button data-action="deleteaccount" class="pm-delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span data-i18n="menuDeleteAccount">Supprimer mon compte</span></button>
         </div>
       </div>
     </div>
@@ -1430,8 +1492,9 @@
 
     <section class="panel" id="panel-personnes">
       <div class="toolbar">
-        <button class="btn btn-primary" id="openAddPerson" data-i18n="btnNewPerson">＋ Nouvelle personne</button>
+        <button type="button" class="fab" id="openAddPerson" data-i18n-title="btnNewPerson" title="Nouvelle personne" aria-label="Nouvelle personne"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </div>
+      <div class="pr-tools"><input type="search" id="personSearch" autocomplete="off"><div class="pr-chips" id="personChips"></div></div>
       <div class="card" id="personsCard"></div>
     </section>
 
@@ -1793,7 +1856,7 @@
       noMeeting:'Pas de réunion', assignedBadge:'Assigné', pendingBadge:'À générer',
       meetingMidweek:'Réunion de semaine', meetingWeekend:'Réunion du dimanche',
       colPerson:'Personne', colBaladeurs:'Baladeurs', colLast:'Dernier tour', colPrincipal:'Principal', colStatus:'Statut',
-      emptyPersons:'Aucune personne enregistrée', emptyPersonsHint:'Ajoute la première personne ci-dessus pour démarrer le registre.',
+      emptyPersons:'Aucune personne enregistrée', emptyPersonsHint:'Appuie sur + pour ajouter la première personne.',
       emptyEquite:'Rien à afficher', emptyEquiteHint:"Ajoute des personnes dans l'onglet Personnes.",
       choosePhoto:'Choisir une photo', removePhoto:'Retirer', nameLabel:'Nom', emailLabel:'Adresse e-mail', statusLabel:'Statut dans le groupe',
       tasksLabel:'Tâches', capBaladeurs:'Baladeurs', capPrincipal:'Principal', cancelBtn:'Annuler', saveBtn:'Enregistrer', confirmBtn:'Confirmer', backBtn:'Retour',
@@ -1830,7 +1893,7 @@
       noMeeting:'No meeting', assignedBadge:'Assigned', pendingBadge:'To generate',
       meetingMidweek:'Midweek meeting', meetingWeekend:'Sunday meeting',
       colPerson:'Person', colBaladeurs:'Mics (pairs)', colLast:'Last turn', colPrincipal:'Main mic', colStatus:'Status',
-      emptyPersons:'No one registered yet', emptyPersonsHint:'Add the first person above to start the register.',
+      emptyPersons:'No one registered yet', emptyPersonsHint:'Tap + to add the first person.',
       emptyEquite:'Nothing to show', emptyEquiteHint:'Add people in the People tab.',
       choosePhoto:'Choose a photo', removePhoto:'Remove', nameLabel:'Name', emailLabel:'Email address', statusLabel:'Status in the group',
       tasksLabel:'Tasks', capBaladeurs:'Wireless mics', capPrincipal:'Main mic', cancelBtn:'Cancel', saveBtn:'Save', confirmBtn:'Confirm', backBtn:'Back',
@@ -1867,7 +1930,7 @@
       noMeeting:'Tsy misy fivoriana', assignedBadge:'Voatokana', pendingBadge:'Mbola hotokanana',
       meetingMidweek:'Fivoriana anivon’ny herinandro', meetingWeekend:'Fivoriana amin’ny alahady',
       colPerson:'Olona', colBaladeurs:'Baladeurs', colLast:'Anjara farany', colPrincipal:'Sehatra', colStatus:'Sata',
-      emptyPersons:'Tsy mbola misy olona voasoratra', emptyPersonsHint:'Ampio ny olona voalohany etsy ambony mba hanombohana.',
+      emptyPersons:'Tsy mbola misy olona voasoratra', emptyPersonsHint:'Tsindrio ny + hanampiana ny olona voalohany.',
       emptyEquite:'Tsy misy aseho', emptyEquiteHint:'Ampio olona ao amin’ny fizarana Olona.',
       choosePhoto:'Misafidiana sary', removePhoto:'Esory', nameLabel:'Anarana', emailLabel:'Adiresy mailaka', statusLabel:'Sata ao amin’ny vondrona',
       tasksLabel:'Adidy', capBaladeurs:'Baladeurs', capPrincipal:'Sehatra', cancelBtn:'Aoka', saveBtn:'Tehirizo', confirmBtn:'Ekeo', backBtn:'Miverina',
@@ -1957,6 +2020,10 @@
   Object.assign(I18N.en, {"hmPdfTitle": "Rotations as PDF", "hmPdfDesc": "{n} upcoming meeting(s) with their assignments.", "hmPdfNone": "No rotation generated yet.", "hmPdfView": "View PDF", "hmPdfSave": "Download"});
   Object.assign(I18N.fr, {"hmRotations": "Rotations à venir"});
   Object.assign(I18N.en, {"hmRotations": "Upcoming rotations"});
+  Object.assign(I18N.fr, {"pSearchPh": "Rechercher une personne", "pFilterAll": "Tous", "pFilterActive": "Disponibles", "pFilterPaused": "En pause", "pNoResult": "Aucune personne trouvée.", "pPausedBadge": "En pause"});
+  Object.assign(I18N.en, {"pSearchPh": "Search a person", "pFilterAll": "All", "pFilterActive": "Available", "pFilterPaused": "Paused", "pNoResult": "No one found.", "pPausedBadge": "Paused"});
+  Object.assign(I18N.fr, {"pmAdmin": "Administrateur", "pmMember": "Membre"});
+  Object.assign(I18N.en, {"pmAdmin": "Administrator", "pmMember": "Member"});
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
 
   var weekdayNameToOffset = { lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4 };
@@ -2666,6 +2733,9 @@
       if(menuIdEl){
         menuIdEl.textContent = currentProfile.display_name + (isAdmin ? ' · Admin' : '');
       }
+      var pmN = document.getElementById('pmName'); if(pmN){ pmN.textContent = currentProfile.display_name || ''; }
+      var pmR = document.getElementById('pmRole'); if(pmR){ pmR.textContent = t(isAdmin ? 'pmAdmin' : 'pmMember'); pmR.className = 'pm-role' + (isAdmin ? ' admin' : ''); }
+      var pmA = document.getElementById('pmAvatar'); if(pmA){ setAvatarEl(pmA, currentProfile.avatar_url, currentProfile.display_name); }
     }
     renderPageHead();
   }
@@ -2676,10 +2746,10 @@
     if(!tl || !sub) return;
     if(currentTabName === 'accueil'){
       tl.textContent = pageGreeting || (t('greetingPrefix') + ' !');
-      sub.textContent = t('appSubtitle');
+      sub.textContent = '';
     } else {
       tl.textContent = t(TAB_TITLE_KEY[currentTabName] || 'tabReunions');
-      sub.textContent = t('pageSub_' + currentTabName);
+      sub.textContent = '';
     }
     sub.style.display = sub.textContent ? '' : 'none';
   }
@@ -2723,6 +2793,11 @@
   }
 
   // Menu profil
+  (function pmBackdrop(){
+    var m = document.getElementById('profileMenu');
+    if(!m || !window.MutationObserver) return;
+    new MutationObserver(function(){ document.body.classList.toggle('pm-open', m.classList.contains('open')); }).observe(m, { attributes:true, attributeFilter:['class'] });
+  })();
   document.getElementById('profileBtn').addEventListener('click', function(e){
     e.stopPropagation();
     var langPop = document.getElementById('homeLangPopover');
@@ -3532,6 +3607,7 @@
       p.classList.toggle('active', p.id === 'panel-' + name);
     });
     currentTabName = name;
+    document.body.setAttribute('data-tab', name);
     renderPageHead();
     var moreBtn = document.getElementById('moreTabBtn');
     if(moreBtn){ moreBtn.classList.toggle('active', MORE_TABS.indexOf(name) !== -1); }
@@ -4007,6 +4083,7 @@
     });
   }
 
+  var personQuery = '', personFilter = 'all', openPersonId = null;
   function renderPersons(){
     var container = document.getElementById('personsCard');
     if(!loaded){ container.innerHTML = ''; return; }
@@ -4014,18 +4091,37 @@
       container.innerHTML = '<div class="empty"><h2>' + t('emptyPersons') + '</h2><p>' + t('emptyPersonsHint') + '</p></div>';
       return;
     }
-    var sorted = people.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
-    var html = '';
+    var q = (personQuery || '').trim().toLowerCase();
+    var all = people.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
+    var nPaused = all.filter(function(p){ return p.paused; }).length;
+    if(personFilter === 'paused' && nPaused === 0){ personFilter = 'all'; }
+    var chips = document.getElementById('personChips');
+    var showSearch = all.length > 15, showChips = nPaused > 0;
+    var tools = document.querySelector('.pr-tools');
+    if(tools){ tools.style.display = (showSearch || showChips) ? '' : 'none'; }
+    if(chips){ chips.style.display = showChips ? '' : 'none'; }
+    if(chips){
+      chips.innerHTML = [['all', t('pFilterAll'), all.length], ['active', t('pFilterActive'), all.length - nPaused], ['paused', t('pFilterPaused'), nPaused]]
+        .filter(function(x){ return x[0] !== 'paused' || nPaused > 0 || personFilter === 'paused'; })
+        .map(function(x){ return '<button type="button" data-pf="' + x[0] + '" class="' + (personFilter === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+    }
+    var si = document.getElementById('personSearch'); if(si){ si.placeholder = t('pSearchPh'); si.style.display = showSearch ? '' : 'none'; }
+    var sorted = all.filter(function(p){
+      if(personFilter === 'active' && p.paused) return false;
+      if(personFilter === 'paused' && !p.paused) return false;
+      return !q || (p.name || '').toLowerCase().indexOf(q) !== -1 || (p.status || '').toLowerCase().indexOf(q) !== -1;
+    });
+    var CHEV = '<svg class="pr-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var html = sorted.length ? '' : '<div class="empty"><p>' + t('pNoResult') + '</p></div>';
     sorted.forEach(function(p){
       var safePersonPhoto = safeCssUrl(p.photo);
       var avatarHtml = safePersonPhoto
         ? '<div class="avatar" style="background-image:url(\'' + safePersonPhoto + '\');"></div>'
         : '<div class="avatar">' + escapeHtml((p.name||'?').charAt(0).toUpperCase()) + '</div>';
       var tierClass = STATUS_TIER_CLASS[p.status] || 'status-tier1';
-      html += '<div class="person-row">';
-      html += '<div class="person-main">' + avatarHtml + '<div>';
-      html += '<p class="person-name">' + escapeHtml(p.name) + linkedBadge(p.id) + (p.paused ? ' <span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('pauseBtn') + '</span>' : '') + '<span class="status-badge ' + tierClass + '">' + escapeHtml(p.status || STATUS_OPTIONS[0]) + '</span></p>';
-      html += '<p class="person-meta">' + t('colBaladeurs') + ': ' + taskCount(p,'baladeurs') + ' · ' + t('colPrincipal') + ': ' + taskCount(p,'principal') + '</p>';
+      html += '<div class="person-row pr2' + (openPersonId === p.id ? ' open' : '') + '" data-pid="' + p.id + '">';
+      html += '<button type="button" class="pr-head">' + avatarHtml + '<div class="pr-id"><p class="person-name">' + escapeHtml(p.name) + '</p>' + (p.paused ? '<p class="pr-sub"><span class="status-badge" style="background:var(--line);color:var(--ink-soft);">' + t('pPausedBadge') + '</span></p>' : '') + '</div>' + CHEV + '</button>';
+      html += '<div class="pr-body"><div class="pr-counts pr-counts-in"><span><b>' + taskCount(p,'baladeurs') + '</b>' + t('colBaladeurs') + '</span><span><b>' + taskCount(p,'principal') + '</b>' + t('colPrincipal') + '</span></div><p class="person-meta"><span class="status-badge ' + tierClass + '">' + escapeHtml(p.status || STATUS_OPTIONS[0]) + '</span>' + (linkedBadge(p.id) ? ' ' + linkedBadge(p.id) : '') + '</p>';
       if(p.paused && (p.pauseReason || p.pauseUntil)){
         html += '<p class="pause-note">' + escapeHtml(p.pauseReason || '') + (p.pauseUntil ? (p.pauseReason ? ' · ' : '') + t('pauseUntilShort') + ' ' + fmtYMD(p.pauseUntil) : '') + '</p>';
       }
@@ -4038,16 +4134,31 @@
       }
       var links = renderDebtLinks(p.id);
       if(links){ html += '<p class="person-meta">' + links + '</p>'; }
-      html += '</div></div>';
       html += '<div class="person-flags">';
       html += '<label><input type="checkbox" class="cap-check" data-id="' + p.id + '" data-cap="can_baladeurs" ' + (p.canBaladeurs?'checked':'') + '> ' + t('capBaladeurs') + '</label>';
       html += '<label><input type="checkbox" class="cap-check" data-id="' + p.id + '" data-cap="can_principal" ' + (p.canPrincipal?'checked':'') + '> ' + t('capPrincipal') + '</label>';
+      html += '</div><div class="pr-actions">';
       html += '<button class="btn btn-small edit-person-btn" data-id="' + p.id + '">' + t('editBtn') + '</button>';
       html += '<button class="btn btn-small pause-toggle-btn" data-id="' + p.id + '">' + (p.paused ? t('reactivateBtn') : t('pauseBtn')) + '</button>';
       html += '<button class="btn btn-small btn-danger delete-person-btn" data-id="' + p.id + '">' + t('deleteBtn') + '</button>';
-      html += '</div></div>';
+      html += '</div></div></div>';
     });
     container.innerHTML = html;
+    if(!container._pr){
+      container._pr = true;
+      container.addEventListener('click', function(e){
+        var hd = e.target.closest('.pr-head'); if(!hd) return;
+        var row = hd.parentNode, id = row.getAttribute('data-pid'), was = row.classList.contains('open');
+        container.querySelectorAll('.pr2.open').forEach(function(r){ r.classList.remove('open'); });
+        openPersonId = was ? null : id;
+        if(!was){ row.classList.add('open'); }
+      });
+      document.getElementById('personChips').addEventListener('click', function(e){
+        var bt = e.target.closest('[data-pf]'); if(bt){ personFilter = bt.getAttribute('data-pf'); renderPersons(); }
+      });
+      var sInp = document.getElementById('personSearch');
+      sInp.addEventListener('input', function(){ personQuery = sInp.value; renderPersons(); });
+    }
     attachGotoSubstListeners(container);
 
     container.querySelectorAll('.edit-person-btn').forEach(function(btn){ btn.addEventListener('click', function(){ openEditPerson(btn.getAttribute('data-id')); }); });
@@ -4297,8 +4408,7 @@
     function kpi(label, value, good, warn){
       return '<div class="kpi ' + (value <= good ? 'good' : (value > warn ? 'warn' : '')) + '"><b>' + value + '</b><span>' + label + '</span></div>';
     }
-    return '<div class="equite-kpis">' + kpi(t('kpiBal'), spread('baladeurs'), 1, 3) + kpi(t('kpiPri'), spread('principal'), 1, 3) + kpi(t('kpiType'), typeSpread, 2, 5) + '</div>' +
-      '<p class="person-meta" style="margin:-6px 0 14px;">' + t('kpiHint') + '</p>';
+    return '<div class="equite-kpis">' + kpi(t('kpiBal'), spread('baladeurs'), 1, 3) + kpi(t('kpiPri'), spread('principal'), 1, 3) + kpi(t('kpiType'), typeSpread, 2, 5) + '</div>';
   }
 
   function renderEquite(){
@@ -5607,6 +5717,13 @@
       }
     }
   }
+
+  // Le bouton « + » est placé directement dans <body> : ainsi il reste fixe à l'écran, sans suivre le défilement ni les glissements de page
+  (function moveFab(){
+    var f = document.getElementById('openAddPerson');
+    if(f){ document.body.appendChild(f); }
+    document.body.setAttribute('data-tab', currentTabName);
+  })();
 
   // Messagerie : clavier ouvert -> barre du bas et en-tête masqués, la discussion remplit l'espace jusqu'au clavier
   (function hideNavOnKeyboard(){
