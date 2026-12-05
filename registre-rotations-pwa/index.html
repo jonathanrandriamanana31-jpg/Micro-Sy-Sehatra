@@ -1236,6 +1236,38 @@
   .a4-d{font-weight:700;height:calc(var(--mm)*7);line-height:calc(var(--mm)*7);}
   .a4-r{margin-left:calc(var(--mm)*8);line-height:calc(var(--mm)*6);overflow-wrap:anywhere;}
   .a4-e{margin-bottom:calc(var(--mm)*8);}
+  /* ===== Animations ===== */
+  @keyframes panelIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(14px) scale(.985);}to{opacity:1;transform:none;}}
+  @keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.96);}to{opacity:1;transform:none;}}
+  @keyframes badgePop{0%{transform:scale(.4);}60%{transform:scale(1.3);}100%{transform:scale(1);}}
+  @keyframes bellRing{0%,100%{transform:rotate(0);}15%{transform:rotate(16deg);}30%{transform:rotate(-14deg);}45%{transform:rotate(10deg);}60%{transform:rotate(-8deg);}75%{transform:rotate(4deg);}}
+  @keyframes tabPop{0%{transform:translateY(4px) scale(.8);}60%{transform:translateY(-2px) scale(1.12);}100%{transform:none;}}
+  .panel.active{animation:panelIn .32s cubic-bezier(.2,.7,.2,1) backwards;}
+  .hm-anim .home-main>*,.hm-anim .home-side>*,.hm-anim .a4-wrap,.hm-anim .hm-rot-head{animation:riseIn .5s cubic-bezier(.2,.7,.2,1) backwards;}
+  .hm-anim .home-main>*:nth-child(2),.hm-anim .home-side>*:nth-child(2){animation-delay:.07s;}
+  .hm-anim .home-main>*:nth-child(3),.hm-anim .home-side>*:nth-child(3){animation-delay:.14s;}
+  .hm-anim .home-main>*:nth-child(4),.hm-anim .home-side>*:nth-child(4){animation-delay:.21s;}
+  .hm-anim .home-main>*:nth-child(n+5){animation-delay:.28s;}
+  .hm-anim .a4-e{animation:riseIn .45s cubic-bezier(.2,.7,.2,1) backwards;}
+  .hm-anim .a4-e:nth-child(1){animation-delay:.3s;} .hm-anim .a4-e:nth-child(2){animation-delay:.37s;} .hm-anim .a4-e:nth-child(3){animation-delay:.44s;}
+  .hm-anim .a4-e:nth-child(4){animation-delay:.51s;} .hm-anim .a4-e:nth-child(5){animation-delay:.58s;} .hm-anim .a4-e:nth-child(n+6){animation-delay:.65s;}
+  .notif-panel.open{animation:popIn .18s ease-out;transform-origin:top right;}
+  .notif-badge.pop{animation:badgePop .45s ease-out;}
+  .bell-btn.ring svg{animation:bellRing .9s ease-in-out;transform-origin:50% 10%;}
+  .mobile-tab-btn.active svg{animation:tabPop .38s cubic-bezier(.2,.9,.3,1.3);}
+  .btn,.hm-task,.hm-chip,.hm-line,.hm-row,.hm-dl,.a4,.hm-filters button{transition:transform .14s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease;}
+  .btn:active,.hm-task:active,.hm-chip:active,.hm-line:active,.hm-row:active,.hm-dl:active{transform:scale(.97);}
+  .a4:active{transform:scale(.992);}
+  .notif-item{transition:background-color .2s ease;}
+  @media (hover:hover){.hm-task:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(31,45,61,.22);} .a4:hover{box-shadow:0 10px 30px rgba(31,45,61,.22);}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}}
+  .ic{display:inline-block;vertical-align:-3px;flex:none;}
+  .btn .ic{vertical-align:-2px;margin-right:2px;}
+  .notif-ic{display:flex;color:var(--teal);}
+  .hm-notif b .ic,.hm-msg .ic{color:#E41E3F;margin-right:2px;}
+  #toast .ic{margin-right:6px;}
+  .close-x svg,.meeting-expand-close svg,.known-forget svg,.abs-del svg{pointer-events:none;vertical-align:middle;}
   body.kb-open .mobile-tabbar-wrap{display:none !important;}
   body.kb-open .home-top-utility, body.kb-open .home-greeting-hero, body.kb-open nav.tabs{display:none !important;}
   @media (max-width:600px){ .notif-panel{left:12px;width:auto;max-width:none;} }
@@ -1556,7 +1588,7 @@
 <!-- MODALE PERSONNE -->
 <div class="overlay" id="personOverlay">
   <div class="modal wide">
-    <button class="close-x" id="personClose">✕</button>
+    <button class="close-x" id="personClose"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3 id="personModalTitle">Nouvelle personne</h3>
     <form id="personForm">
       <div class="avatar-picker">
@@ -1595,7 +1627,7 @@
 <!-- MODALE PAUSE -->
 <div class="overlay" id="pauseOverlay">
   <div class="modal">
-    <button class="close-x" id="pauseClose">✕</button>
+    <button class="close-x" id="pauseClose"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3 id="pauseTitle">Mettre en pause</h3>
     <div class="field"><label for="pauseReason" data-i18n="reasonLabel">Raison (optionnel)</label><input type="text" id="pauseReason" placeholder="ex. Absence prolongée"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
@@ -1617,7 +1649,7 @@
 <!-- MODALE INDISPONIBILITÉ -->
 <div class="overlay" id="unavailOverlay">
   <div class="modal wide">
-    <button class="close-x" id="unavailClose">✕</button>
+    <button class="close-x" id="unavailClose"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3 id="unavailTitle" data-i18n="unavailTitle1">Qui est indisponible ?</h3>
     <div id="unavailStep1"></div>
     <div id="unavailStep2" style="display:none;">
@@ -1634,7 +1666,7 @@
 <!-- MODALE LISTE DES COMPTES -->
 <div class="overlay" id="accountsOverlay">
   <div class="modal wide">
-    <button class="close-x" id="accountsClose">✕</button>
+    <button class="close-x" id="accountsClose"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3 data-i18n="menuViewAccounts">Voir les comptes</h3>
     <div id="accountsList"></div>
   </div>
@@ -1643,7 +1675,7 @@
 <!-- MODALE ÉDITION PROFIL -->
 <div class="overlay" id="acctEditOverlay">
   <div class="modal">
-    <button type="button" class="close-x" id="editAcctClose">✕</button>
+    <button type="button" class="close-x" id="editAcctClose"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3 data-i18n="menuEditSelf">Modifier mon profil</h3>
     <div class="avatar-picker">
       <div class="avatar-preview" id="editAvatarPreview"><span id="editAvatarPreviewEmpty" data-i18n="noPhoto">Aucune<br>photo</span></div>
@@ -1667,7 +1699,7 @@
 <!-- MODALE MOT DE PASSE -->
 <div class="overlay" id="acctPwOverlay">
   <div class="modal">
-    <button class="close-x" id="acctPwClose">✕</button>
+    <button class="close-x" id="acctPwClose"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3 data-i18n="menuChangePassword">Changer mon mot de passe</h3>
     <div class="field"><label data-i18n="newPasswordLabel">Nouveau mot de passe</label><input type="password" id="newAcctPw"></div>
     <div class="field"><label data-i18n="passwordConfirmLabel">Confirme le mot de passe</label><input type="password" id="newAcctPwConfirm"></div>
@@ -1682,7 +1714,7 @@
 <!-- MODALE SUPPRESSION DE COMPTE -->
 <div class="overlay" id="deleteAcctOverlay">
   <div class="modal">
-    <button type="button" class="close-x" id="deleteAcctClose">✕</button>
+    <button type="button" class="close-x" id="deleteAcctClose"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     <h3 data-i18n="deleteAccountTitle">Supprimer mon compte</h3>
     <p style="font-size:13px;color:var(--ink-soft);margin:0 0 14px;" data-i18n="deleteAccountWarn">Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.</p>
     <div class="field"><label id="deleteAcctLabel" for="deleteAcctInput"></label><input type="text" id="deleteAcctInput" autocomplete="off"></div>
@@ -1785,7 +1817,7 @@
       menuChangePassword:'Changer mon mot de passe',
       noPhoto:'Aucune photo', roleBadgeAdmin:'Administrateur', roleBadgeUser:'Utilisateur',
       promoteBtn:'Désigner admin', demoteBtn:'Rétrograder utilisateur', editBtnShort:'Modifier',
-      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', participatesLabel:'Participes-tu aux rotations ?', participatesYes:'Oui', participatesNo:'Non', participatesHint:'Un administrateur reliera ton compte à ta fiche dans la liste des personnes.', participatesBadgeYes:'Participe', participatesBadgeNo:'Ne participe pas', linkPersonLabel:'Affilié à', noPerson:'— Aucune personne —', createPersonOpt:'➕ Créer la personne', alreadyLinked:'(déjà lié)', linkSaved:'Affiliation enregistrée.', linkedAccountBadge:'Compte lié', meTag:'Moi', notLinkedLabel:'Non affilié', affilSqlHint:'Affiliation indisponible : exécute le SQL d’affiliation dans Supabase.', participatesRequired:'Indique si tu participes aux rotations.', pauseFromLabel:'Du', pauseUntilLabel:'Jusqu’au (optionnel)', pauseApplyLabel:'Réunions déjà générées', pauseApplyNow:'Appliquer tout de suite : replacer ses tours dans les réunions déjà générées', pauseApplyLater:'À la prochaine génération seulement : les réunions déjà générées ne changent pas', pauseDateError:'La date de fin doit être après la date de début.', pauseSqlHint:'Exécute le SQL « équité » dans Supabase (colonnes manquantes).', pauseReplaced:'tour(s) replacé(s)', pauseNotReplaced:'sans remplaçant disponible', pauseUntilShort:'jusqu’au', absencesLabel:'Absences prévues :', absenceDelete:'Supprimer cette absence', colTypes:'Sem. / Dim.', colSwaps:'Remplacements', swapsDid:'a remplacé', swapsGot:'remplacé', kpiBal:'Écart baladeurs', kpiPri:'Écart principal', kpiType:'Écart semaine/dimanche', kpiHint:'Plus c’est proche de 0, plus la répartition est équitable.', offlineTitle:'Hors ligne', offlineDataFrom:'données du', offlineReadonly:'lecture seule', offlineStale:'données anciennes : reconnecte-toi pour les mettre à jour', offlineBlocked:'Hors ligne : modification impossible. Reconnecte-toi pour modifier.', offlineToast:'Mode hors ligne : tu vois les dernières données enregistrées.', refreshNow:'Actualiser', stillOffline:'Toujours hors ligne.', dataUpdated:'Données mises à jour.', backOnline:'Connexion rétablie — données mises à jour.', updateAvailable:'Une nouvelle version de l’application est disponible.', updateNow:'Mettre à jour', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
+      lastAdminWarning:'Impossible : il doit rester au moins un administrateur.', accountUpdated:'Compte mis à jour.', passwordUpdated:'Mot de passe mis à jour.', approveBtn:'Valider', rejectBtn:'Refuser', statusPending:'En attente', statusRejected:'Refusé', statusApproved:'Validé', pendingTitle:'Compte en attente de validation', pendingText:'Ton compte a bien été créé. Un administrateur doit le valider avant que tu puisses accéder au registre.', rejectedText:'Ta demande d’accès a été refusée. Contacte un administrateur.', recheckBtn:'Vérifier à nouveau', stillPending:'Toujours en attente de validation.', pendingAccountsToast:'compte(s) en attente de validation', knownAccountsTitle:'Comptes récents', forgetAccount:'Oublier ce compte', participatesLabel:'Participes-tu aux rotations ?', participatesYes:'Oui', participatesNo:'Non', participatesHint:'Un administrateur reliera ton compte à ta fiche dans la liste des personnes.', participatesBadgeYes:'Participe', participatesBadgeNo:'Ne participe pas', linkPersonLabel:'Affilié à', noPerson:'— Aucune personne —', createPersonOpt:'Créer la personne', alreadyLinked:'(déjà lié)', linkSaved:'Affiliation enregistrée.', linkedAccountBadge:'Compte lié', meTag:'Moi', notLinkedLabel:'Non affilié', affilSqlHint:'Affiliation indisponible : exécute le SQL d’affiliation dans Supabase.', participatesRequired:'Indique si tu participes aux rotations.', pauseFromLabel:'Du', pauseUntilLabel:'Jusqu’au (optionnel)', pauseApplyLabel:'Réunions déjà générées', pauseApplyNow:'Appliquer tout de suite : replacer ses tours dans les réunions déjà générées', pauseApplyLater:'À la prochaine génération seulement : les réunions déjà générées ne changent pas', pauseDateError:'La date de fin doit être après la date de début.', pauseSqlHint:'Exécute le SQL « équité » dans Supabase (colonnes manquantes).', pauseReplaced:'tour(s) replacé(s)', pauseNotReplaced:'sans remplaçant disponible', pauseUntilShort:'jusqu’au', absencesLabel:'Absences prévues :', absenceDelete:'Supprimer cette absence', colTypes:'Sem. / Dim.', colSwaps:'Remplacements', swapsDid:'a remplacé', swapsGot:'remplacé', kpiBal:'Écart baladeurs', kpiPri:'Écart principal', kpiType:'Écart semaine/dimanche', kpiHint:'Plus c’est proche de 0, plus la répartition est équitable.', offlineTitle:'Hors ligne', offlineDataFrom:'données du', offlineReadonly:'lecture seule', offlineStale:'données anciennes : reconnecte-toi pour les mettre à jour', offlineBlocked:'Hors ligne : modification impossible. Reconnecte-toi pour modifier.', offlineToast:'Mode hors ligne : tu vois les dernières données enregistrées.', refreshNow:'Actualiser', stillOffline:'Toujours hors ligne.', dataUpdated:'Données mises à jour.', backOnline:'Connexion rétablie — données mises à jour.', updateAvailable:'Une nouvelle version de l’application est disponible.', updateNow:'Mettre à jour', menuDeleteAccount:'Supprimer mon compte', deleteAccountTitle:'Supprimer mon compte', deleteAccountWarn:'Cette action est définitive : ton compte sera supprimé et tu perdras l’accès au registre.', deleteTypePrompt:'Pour confirmer, tape', deleteWord:'SUPPRIMER', deleteAccountBtn:'Supprimer définitivement', accountDeleted:'Ton compte a été supprimé.', deleteWordMismatch:'Le mot saisi ne correspond pas.'
     },
     en: {
       eyebrow:'REGISTRY', appTitle:'Rotation Register',
@@ -1822,7 +1854,7 @@
       menuChangePassword:'Change my password',
       noPhoto:'No photo', roleBadgeAdmin:'Administrator', roleBadgeUser:'User',
       promoteBtn:'Promote to admin', demoteBtn:'Demote to user', editBtnShort:'Edit',
-      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', participatesLabel:'Do you take part in the rotations?', participatesYes:'Yes', participatesNo:'No', participatesHint:'An administrator will link your account to your entry in the people list.', participatesBadgeYes:'Takes part', participatesBadgeNo:'Does not take part', linkPersonLabel:'Linked to', noPerson:'— No person —', createPersonOpt:'➕ Create the person', alreadyLinked:'(already linked)', linkSaved:'Link saved.', linkedAccountBadge:'Linked account', meTag:'Me', notLinkedLabel:'Not linked', affilSqlHint:'Linking unavailable: run the linking SQL in Supabase.', participatesRequired:'Please say whether you take part in the rotations.', pauseFromLabel:'From', pauseUntilLabel:'Until (optional)', pauseApplyLabel:'Already generated meetings', pauseApplyNow:'Apply now: move their turns in already generated meetings', pauseApplyLater:'Next generation only: already generated meetings stay unchanged', pauseDateError:'The end date must be after the start date.', pauseSqlHint:'Run the “fairness” SQL in Supabase (missing columns).', pauseReplaced:'turn(s) reassigned', pauseNotReplaced:'without an available replacement', pauseUntilShort:'until', absencesLabel:'Planned absences:', absenceDelete:'Remove this absence', colTypes:'Wk / Sun', colSwaps:'Swaps', swapsDid:'covered', swapsGot:'replaced', kpiBal:'Baladeurs spread', kpiPri:'Principal spread', kpiType:'Weekday/Sunday spread', kpiHint:'The closer to 0, the fairer the distribution.', offlineTitle:'Offline', offlineDataFrom:'data from', offlineReadonly:'read-only', offlineStale:'outdated data: reconnect to update it', offlineBlocked:'Offline: editing is not possible. Reconnect to make changes.', offlineToast:'Offline mode: showing the last saved data.', refreshNow:'Refresh', stillOffline:'Still offline.', dataUpdated:'Data updated.', backOnline:'Back online — data updated.', updateAvailable:'A new version of the app is available.', updateNow:'Update', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
+      lastAdminWarning:'Not allowed: at least one administrator must remain.', accountUpdated:'Account updated.', passwordUpdated:'Password updated.', approveBtn:'Approve', rejectBtn:'Reject', statusPending:'Pending', statusRejected:'Rejected', statusApproved:'Approved', pendingTitle:'Account awaiting approval', pendingText:'Your account has been created. An administrator must approve it before you can access the register.', rejectedText:'Your access request was declined. Please contact an administrator.', recheckBtn:'Check again', stillPending:'Still awaiting approval.', pendingAccountsToast:'account(s) awaiting approval', knownAccountsTitle:'Recent accounts', forgetAccount:'Forget this account', participatesLabel:'Do you take part in the rotations?', participatesYes:'Yes', participatesNo:'No', participatesHint:'An administrator will link your account to your entry in the people list.', participatesBadgeYes:'Takes part', participatesBadgeNo:'Does not take part', linkPersonLabel:'Linked to', noPerson:'— No person —', createPersonOpt:'Create the person', alreadyLinked:'(already linked)', linkSaved:'Link saved.', linkedAccountBadge:'Linked account', meTag:'Me', notLinkedLabel:'Not linked', affilSqlHint:'Linking unavailable: run the linking SQL in Supabase.', participatesRequired:'Please say whether you take part in the rotations.', pauseFromLabel:'From', pauseUntilLabel:'Until (optional)', pauseApplyLabel:'Already generated meetings', pauseApplyNow:'Apply now: move their turns in already generated meetings', pauseApplyLater:'Next generation only: already generated meetings stay unchanged', pauseDateError:'The end date must be after the start date.', pauseSqlHint:'Run the “fairness” SQL in Supabase (missing columns).', pauseReplaced:'turn(s) reassigned', pauseNotReplaced:'without an available replacement', pauseUntilShort:'until', absencesLabel:'Planned absences:', absenceDelete:'Remove this absence', colTypes:'Wk / Sun', colSwaps:'Swaps', swapsDid:'covered', swapsGot:'replaced', kpiBal:'Baladeurs spread', kpiPri:'Principal spread', kpiType:'Weekday/Sunday spread', kpiHint:'The closer to 0, the fairer the distribution.', offlineTitle:'Offline', offlineDataFrom:'data from', offlineReadonly:'read-only', offlineStale:'outdated data: reconnect to update it', offlineBlocked:'Offline: editing is not possible. Reconnect to make changes.', offlineToast:'Offline mode: showing the last saved data.', refreshNow:'Refresh', stillOffline:'Still offline.', dataUpdated:'Data updated.', backOnline:'Back online — data updated.', updateAvailable:'A new version of the app is available.', updateNow:'Update', menuDeleteAccount:'Delete my account', deleteAccountTitle:'Delete my account', deleteAccountWarn:'This cannot be undone: your account will be deleted and you will lose access to the register.', deleteTypePrompt:'To confirm, type', deleteWord:'DELETE', deleteAccountBtn:'Delete permanently', accountDeleted:'Your account has been deleted.', deleteWordMismatch:'The word you typed does not match.'
     },
     mg: {
       eyebrow:'BOKY', appTitle:'Bokin’ny Fizarana Anjara',
@@ -1859,7 +1891,7 @@
       menuChangePassword:'Ovay ny teny miafina',
       noPhoto:'Tsy misy sary', roleBadgeAdmin:'Admin', roleBadgeUser:'Mpampiasa',
       promoteBtn:'Anondroy ho admin', demoteBtn:'Avereno ho mpampiasa', editBtnShort:'Ovay',
-      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', participatesLabel:'Mandray anjara amin’ny fihodinana ve ianao?', participatesYes:'Eny', participatesNo:'Tsia', participatesHint:'Hampifandraisin’ny administratera amin’ny fanampiny ao amin’ny lisitry ny olona ny kaontinao.', participatesBadgeYes:'Mandray anjara', participatesBadgeNo:'Tsy mandray anjara', linkPersonLabel:'Mifandray amin’i', noPerson:'— Tsy misy olona —', createPersonOpt:'➕ Forony ny olona', alreadyLinked:'(efa mifandray)', linkSaved:'Voatahiry ny fifandraisana.', linkedAccountBadge:'Kaonty mifandray', meTag:'Aho', notLinkedLabel:'Tsy mifandray', affilSqlHint:'Tsy azo ampiasaina ny fifandraisana: ampidiro ny SQL ao Supabase.', participatesRequired:'Lazao raha mandray anjara ianao.', pauseFromLabel:'Manomboka', pauseUntilLabel:'Hatramin’ny (tsy voatery)', pauseApplyLabel:'Fihaonana efa voaforona', pauseApplyNow:'Ampiharo avy hatrany: soloy ny anjarany ao amin’ny fihaonana efa voaforona', pauseApplyLater:'Amin’ny fiforonana manaraka ihany: tsy miova ny fihaonana efa voaforona', pauseDateError:'Tsy maintsy aorian’ny daty fanombohana ny daty farany.', pauseSqlHint:'Ampidiro ny SQL « fitovian-jo » ao Supabase (tsy ampy ny tsanganana).', pauseReplaced:'anjara voasoloka', pauseNotReplaced:'tsy nisy solon-tena', pauseUntilShort:'hatramin’ny', absencesLabel:'Tsy fanatrehana voalahatra:', absenceDelete:'Fafao ity tsy fanatrehana ity', colTypes:'Asa. / Alah.', colSwaps:'Fanoloana', swapsDid:'nisolo', swapsGot:'nosoloina', kpiBal:'Elanelana baladeurs', kpiPri:'Elanelana principal', kpiType:'Elanelana andro asa/Alahady', kpiHint:'Arakaraka ny akaikin’ny 0 no marina kokoa ny fizarana.', offlineTitle:'Tsy misy aterineto', offlineDataFrom:'angona tamin’ny', offlineReadonly:'famakiana fotsiny', offlineStale:'angona efa tranainy: mifandraisa mba hanavao azy', offlineBlocked:'Tsy misy aterineto: tsy azo ovaina. Mifandraisa vao manova.', offlineToast:'Tsy misy aterineto: aseho ny angona voatahiry farany.', refreshNow:'Havaozina', stillOffline:'Mbola tsy misy aterineto.', dataUpdated:'Voavao ny angona.', backOnline:'Niverina ny aterineto — voavao ny angona.', updateAvailable:'Misy dikan-teny vaovao ny rindrambaiko.', updateNow:'Havaozina', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
+      lastAdminWarning:'Tsy azo atao: tsy maintsy misy admin iray farafahakeliny.', accountUpdated:'Voavaozina ny kaonty.', passwordUpdated:'Voavaozina ny teny miafina.', approveBtn:'Ekeo', rejectBtn:'Lavina', statusPending:'Miandry', statusRejected:'Nolavina', statusApproved:'Voekena', pendingTitle:'Kaonty miandry fankatoavana', pendingText:'Voaforona ny kaontinao. Tsy maintsy ekena amin’ny administratera aloha vao afaka miditra amin’ny boky ianao.', rejectedText:'Nolavina ny fangatahanao fidirana. Mifandraisa amin’ny administratera.', recheckBtn:'Hamarino indray', stillPending:'Mbola miandry fankatoavana.', pendingAccountsToast:'kaonty miandry fankatoavana', knownAccountsTitle:'Kaonty vao nampiasaina', forgetAccount:'Hadino ity kaonty ity', participatesLabel:'Mandray anjara amin’ny fihodinana ve ianao?', participatesYes:'Eny', participatesNo:'Tsia', participatesHint:'Hampifandraisin’ny administratera amin’ny fanampiny ao amin’ny lisitry ny olona ny kaontinao.', participatesBadgeYes:'Mandray anjara', participatesBadgeNo:'Tsy mandray anjara', linkPersonLabel:'Mifandray amin’i', noPerson:'— Tsy misy olona —', createPersonOpt:'Forony ny olona', alreadyLinked:'(efa mifandray)', linkSaved:'Voatahiry ny fifandraisana.', linkedAccountBadge:'Kaonty mifandray', meTag:'Aho', notLinkedLabel:'Tsy mifandray', affilSqlHint:'Tsy azo ampiasaina ny fifandraisana: ampidiro ny SQL ao Supabase.', participatesRequired:'Lazao raha mandray anjara ianao.', pauseFromLabel:'Manomboka', pauseUntilLabel:'Hatramin’ny (tsy voatery)', pauseApplyLabel:'Fihaonana efa voaforona', pauseApplyNow:'Ampiharo avy hatrany: soloy ny anjarany ao amin’ny fihaonana efa voaforona', pauseApplyLater:'Amin’ny fiforonana manaraka ihany: tsy miova ny fihaonana efa voaforona', pauseDateError:'Tsy maintsy aorian’ny daty fanombohana ny daty farany.', pauseSqlHint:'Ampidiro ny SQL « fitovian-jo » ao Supabase (tsy ampy ny tsanganana).', pauseReplaced:'anjara voasoloka', pauseNotReplaced:'tsy nisy solon-tena', pauseUntilShort:'hatramin’ny', absencesLabel:'Tsy fanatrehana voalahatra:', absenceDelete:'Fafao ity tsy fanatrehana ity', colTypes:'Asa. / Alah.', colSwaps:'Fanoloana', swapsDid:'nisolo', swapsGot:'nosoloina', kpiBal:'Elanelana baladeurs', kpiPri:'Elanelana principal', kpiType:'Elanelana andro asa/Alahady', kpiHint:'Arakaraka ny akaikin’ny 0 no marina kokoa ny fizarana.', offlineTitle:'Tsy misy aterineto', offlineDataFrom:'angona tamin’ny', offlineReadonly:'famakiana fotsiny', offlineStale:'angona efa tranainy: mifandraisa mba hanavao azy', offlineBlocked:'Tsy misy aterineto: tsy azo ovaina. Mifandraisa vao manova.', offlineToast:'Tsy misy aterineto: aseho ny angona voatahiry farany.', refreshNow:'Havaozina', stillOffline:'Mbola tsy misy aterineto.', dataUpdated:'Voavao ny angona.', backOnline:'Niverina ny aterineto — voavao ny angona.', updateAvailable:'Misy dikan-teny vaovao ny rindrambaiko.', updateNow:'Havaozina', menuDeleteAccount:'Fafao ny kaontiko', deleteAccountTitle:'Fafao ny kaontiko', deleteAccountWarn:'Tsy azo averina intsony izany: ho voafafa ny kaontinao ary tsy hahazo miditra amin’ny boky intsony ianao.', deleteTypePrompt:'Mba hanamafisana, soraty', deleteWord:'FAFAO', deleteAccountBtn:'Fafao tanteraka', accountDeleted:'Voafafa ny kaontinao.', deleteWordMismatch:'Tsy mitovy ny teny nosoratanao.'
     }
   };
   Object.assign(I18N.fr, {
@@ -1873,7 +1905,7 @@
     moreBtn:'Plus',
     tabMessages:'Messages', chatTitle:'Discussions', chatGeneral:'Discussion générale', chatGeneralSub:'Tout le monde',
     chatSearch:'Rechercher une personne', chatType:'Écrivez un message…', chatSend:'Envoyer',
-    chatEmpty:'Aucun message pour l’instant. Dites bonjour 👋', chatPick:'Choisissez une discussion',
+    chatEmpty:'Aucun message pour l’instant. Dites bonjour', chatPick:'Choisissez une discussion',
     chatOnline:'En ligne', chatOffline:'Hors ligne', chatSeenNow:'Vu à l’instant', chatSeenAgo:'Vu il y a {d}',
     chatUnitMin:'min', chatUnitHour:'h', chatUnitDay:'j', chatToday:'Aujourd’hui', chatYesterday:'Hier',
     chatTyping:'écrit…', chatTypingMany:'Plusieurs personnes écrivent…', chatDelete:'Retirer', chatSeen:'Vu',
@@ -1891,7 +1923,7 @@
     moreBtn:'More',
     tabMessages:'Messages', chatTitle:'Chats', chatGeneral:'General chat', chatGeneralSub:'Everyone',
     chatSearch:'Search people', chatType:'Type a message…', chatSend:'Send',
-    chatEmpty:'No messages yet. Say hello 👋', chatPick:'Select a conversation',
+    chatEmpty:'No messages yet. Say hello', chatPick:'Select a conversation',
     chatOnline:'Online', chatOffline:'Offline', chatSeenNow:'Active just now', chatSeenAgo:'Active {d} ago',
     chatUnitMin:'min', chatUnitHour:'h', chatUnitDay:'d', chatToday:'Today', chatYesterday:'Yesterday',
     chatTyping:'is typing…', chatTypingMany:'Several people are typing…', chatDelete:'Unsend', chatSeen:'Seen',
@@ -1909,7 +1941,7 @@
     moreBtn:'Hafa',
     tabMessages:'Hafatra', chatTitle:'Resaka', chatGeneral:'Resaka ankapobeny', chatGeneralSub:'Ny rehetra',
     chatSearch:'Hikaroka olona', chatType:'Soraty ny hafatra…', chatSend:'Alefa',
-    chatEmpty:'Mbola tsy misy hafatra. Miarahaba 👋', chatPick:'Fidio ny resaka',
+    chatEmpty:'Mbola tsy misy hafatra. Miarahaba', chatPick:'Fidio ny resaka',
     chatOnline:'An-tserasera', chatOffline:'Tsy an-tserasera', chatSeenNow:'Hita vao izao', chatSeenAgo:'Hita {d} lasa',
     chatUnitMin:'min', chatUnitHour:'ora', chatUnitDay:'andro', chatToday:'Androany', chatYesterday:'Omaly',
     chatTyping:'manoratra…', chatTypingMany:'Maro no manoratra…', chatDelete:'Esory', chatSeen:'Hita',
@@ -1941,9 +1973,27 @@
   function frDate(d){ return frWeekdayNames[d.getDay()] + ' ' + d.getDate() + ' ' + frMonthNames[d.getMonth()]; }
   function todayStr(){ return isoDateStr(new Date()); }
 
+  var ICONS = {
+    bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+    chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    swap:'<path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/>',
+    user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    x:'<path d="M18 6L6 18M6 6l12 12"/>',
+    check:'<path d="M20 6L9 17l-5-5"/>',
+    warn:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    offline:'<path d="M1 1l22 22"/><path d="M16.7 11.1A11 11 0 0 1 21 14M5 12.5a11 11 0 0 1 5.2-2.8M8.5 16.4a6 6 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22.6 8.8"/><path d="M12 20h.01"/>'
+  };
+  function ic(name, size){
+    var z = size || 16;
+    return '<svg class="ic" viewBox="0 0 24 24" width="' + z + '" height="' + z + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.bell) + '</svg>';
+  }
   function showToast(msg){
     var el = document.getElementById('toast');
-    el.textContent = msg;
+    var m = String(msg == null ? '' : msg), lead = '';
+    if(m.charAt(0) === '✓'){ lead = ic('check', 16); m = m.slice(1).trim(); }
+    else if(m.charAt(0) === '⚠'){ lead = ic('warn', 16); m = m.slice(1).trim(); }
+    el.innerHTML = lead + (m ? '<span>' + escapeHtml(m) + '</span>' : '');
     el.classList.add('show');
     clearTimeout(el._timer);
     el._timer = setTimeout(function(){ el.classList.remove('show'); }, 2800);
@@ -2008,7 +2058,7 @@
         : '<span class="avatar avatar-sm">' + escapeHtml((label || '?').charAt(0).toUpperCase()) + '</span>';
       return '<div class="known-chip" data-i="' + i + '">' + av +
         '<span class="known-main"><strong>' + escapeHtml(label) + '</strong><small>' + escapeHtml(a.email) + '</small></span>' +
-        '<button type="button" class="known-forget" data-i="' + i + '" title="' + escapeHtml(t('forgetAccount')) + '" aria-label="' + escapeHtml(t('forgetAccount')) + '">✕</button></div>';
+        '<button type="button" class="known-forget" data-i="' + i + '" title="' + escapeHtml(t('forgetAccount')) + '" aria-label="' + escapeHtml(t('forgetAccount')) + '">' + ic('x', 14) + '</button></div>';
     }).join('');
     var emailInput = document.getElementById('signInEmail');
     if(emailInput && !emailInput.value){ emailInput.value = list[0].email; }
@@ -2187,9 +2237,9 @@
     if(offlineMode){
       var age = snapshotSavedAt ? Date.now() - new Date(snapshotSavedAt).getTime() : Infinity;
       var stale = age > STALE_MS;
-      rows.push('<div class="nb ' + (stale ? 'nb-stale' : 'nb-off') + '"><span>📴 ' + escapeHtml(t('offlineTitle')) +
+      rows.push('<div class="nb ' + (stale ? 'nb-stale' : 'nb-off') + '"><span>' + ic('offline', 14) + ' ' + escapeHtml(t('offlineTitle')) +
         (snapshotSavedAt ? ' · ' + escapeHtml(t('offlineDataFrom')) + ' ' + escapeHtml(fmtDateTime(snapshotSavedAt)) : '') +
-        ' · ' + escapeHtml(t('offlineReadonly')) + (stale ? ' ⚠ ' + escapeHtml(t('offlineStale')) : '') + '</span>' +
+        ' · ' + escapeHtml(t('offlineReadonly')) + (stale ? ' ' + ic('warn', 13) + ' ' + escapeHtml(t('offlineStale')) : '') + '</span>' +
         (navigator.onLine ? '<button type="button" class="nb-btn" data-nb="refresh">' + escapeHtml(t('refreshNow')) + '</button>' : '') + '</div>');
     }
     el.innerHTML = rows.join('');
@@ -3488,7 +3538,7 @@
     document.querySelectorAll('.more-item').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === name); });
     closeMoreSheet();
     if(name === 'messages'){ onChatTabShown(); }
-    if(name === 'accueil'){ renderAccueil(true); }
+    if(name === 'accueil'){ homeAnimated = false; renderAccueil(true); }
   }
 
   function closeMoreSheet(){
@@ -3749,7 +3799,7 @@
     var performerId = rec.performedBy[idx];
     var isSub = rec.substituted[idx];
     var html = '<div class="slot-row"><span class="slot-name">' + escapeHtml(personName(performerId)) + meTag(performerId) + '</span>';
-    if(isSub){ html += '<span class="slot-sub">↔ ' + escapeHtml(personName(ownerId)) + '</span>'; }
+    if(isSub){ html += '<span class="slot-sub">' + ic('swap', 12) + ' ' + escapeHtml(personName(ownerId)) + '</span>'; }
     html += '</div>';
     return html;
   }
@@ -3983,7 +4033,7 @@
       if(upcomingAbs.length){
         html += '<p class="person-meta">' + t('absencesLabel') + ' ' + upcomingAbs.map(function(x){
           return '<span class="abs-chip">' + escapeHtml(fmtYMD(x.a.from)) + ' → ' + (x.a.to ? escapeHtml(fmtYMD(x.a.to)) : '…') +
-            (isAdmin ? ' <button type="button" class="abs-del" data-id="' + p.id + '" data-i="' + x.i + '" title="' + escapeHtml(t('absenceDelete')) + '">✕</button>' : '') + '</span>';
+            (isAdmin ? ' <button type="button" class="abs-del" data-id="' + p.id + '" data-i="' + x.i + '" title="' + escapeHtml(t('absenceDelete')) + '">' + ic('x', 14) + '</button>' : '') + '</span>';
         }).join(' ') + '</p>';
       }
       var links = renderDebtLinks(p.id);
@@ -4685,7 +4735,7 @@
     var html = '<div class="meeting-expand-head">';
     html += '<div style="display:flex;align-items:center;gap:8px;">';
     html += '<span class="badge ' + (occ.skipped ? 'badge-skip' : (generated ? 'badge-done' : 'badge-pending')) + '">' + (occ.skipped ? t('noMeeting') : (generated ? t('assignedBadge') : t('pendingBadge'))) + '</span></div>';
-    html += '<button type="button" class="meeting-expand-close" id="meetingExpandClose" aria-label="Fermer">✕</button>';
+    html += '<button type="button" class="meeting-expand-close" id="meetingExpandClose" aria-label="Fermer">' + ic('x', 14) + '</button>';
     html += '</div>';
 
     html += '<div><h3 class="meeting-title" style="margin:0;font-size:20px;">' + meetingLabel(occ) + '</h3>';
@@ -4703,7 +4753,7 @@
             var perfId = rec.performedBy[idx];
             var isSub = rec.substituted[idx];
             html += '<div class="meeting-expand-line">' + escapeHtml(personName(perfId)) + meTag(perfId);
-            if(isSub){ html += '<span class="meeting-expand-sub">↔ ' + escapeHtml(personName(ownerId)) + '</span>'; }
+            if(isSub){ html += '<span class="meeting-expand-sub">' + ic('swap', 12) + ' ' + escapeHtml(personName(ownerId)) + '</span>'; }
             html += '</div>';
           });
         });
@@ -4722,7 +4772,7 @@
             var origs = [];
             if(rec.substituted[0]) origs.push(personName(rec.slotOwners[0]));
             if(rec.substituted[1]) origs.push(personName(rec.slotOwners[1]));
-            subNote = '<span class="meeting-expand-sub">↔ ' + escapeHtml(origs.join(', ')) + '</span>';
+            subNote = '<span class="meeting-expand-sub">' + ic('swap', 12) + ' ' + escapeHtml(origs.join(', ')) + '</span>';
           }
           html += '<div class="meeting-expand-line">' + escapeHtml(p0 + ' & ' + p1) + meTagAny(rec.performedBy) + subNote + '</div>';
         });
@@ -5016,8 +5066,8 @@
       if(chat.typing[key] && chat.typing[key][m.sender_id]){ clearTimeout(chat.typing[key][m.sender_id]); delete chat.typing[key][m.sender_id]; }
       if(chatViewing(key)){ markChatRead(key); }
       else {
-        showToast('💬 ' + chatName(chatProfile(m.sender_id)) + ' : ' + String(m.body).slice(0, 60));
-        notifAdd({ id:'msg:' + m.id, icon:'💬', tab:'messages', title:chatName(chatProfile(m.sender_id)) + (m.recipient_id ? '' : ' · ' + t('hmGeneral')), body:String(m.body).slice(0, 120) });
+        showToast(chatName(chatProfile(m.sender_id)) + ' : ' + String(m.body).slice(0, 60));
+        notifAdd({ id:'msg:' + m.id, icon:'chat', tab:'messages', title:chatName(chatProfile(m.sender_id)) + (m.recipient_id ? '' : ' · ' + t('hmGeneral')), body:String(m.body).slice(0, 120) });
       }
     }
     if(chat.active === key){ renderChatThread(true); renderChatTyping(); }
@@ -5277,7 +5327,7 @@
   var VAPID_PUBLIC_KEY = 'BCLXo9HhO0igK95_lVpUDva3Ga2utV1Z1r5gG1nxF8EXi3lQ6IZJQusB-tIO1tInmT8Uj-_e3nrbaJTg6pnhwhU';   // clé publique VAPID (notifications push, appli fermée) — voir README ; vide = alertes locales seulement
   var NOTIF_KEY = 'registre_notifs';
   var notif = { uid:null, items:[], seen:{}, ch:null };
-  var homeFilter = 'all';
+  var homeFilter = 'all', homeAnimated = false, homeAnimT = null;
 
   function timeAgo(x){
     var ms = new Date(x).getTime(), s = Math.max(0, (Date.now() - ms) / 1000);
@@ -5321,6 +5371,7 @@
     n.ts = n.ts || Date.now(); n.read = false;
     notif.items.unshift(n);
     notifSave(); notifRenderBell(); notifSystem(n);
+    var bb = document.getElementById('notifBtn'); if(bb){ bb.classList.remove('ring'); void bb.offsetWidth; bb.classList.add('ring'); }
   }
   function notifSystem(n){
     if(!('Notification' in window) || Notification.permission !== 'granted' || document.visibilityState === 'visible') return;
@@ -5338,7 +5389,7 @@
   function notifPermHtml(){
     var s = notifPermState();
     if(s === 'granted') return '';
-    if(s === 'default') return '<button type="button" class="btn btn-primary btn-small notif-enable">🔔 ' + t('hmNotifEnable') + '</button>';
+    if(s === 'default') return '<button type="button" class="btn btn-primary btn-small notif-enable">' + ic('bell', 15) + ' ' + t('hmNotifEnable') + '</button>';
     return '<p class="hm-hint" style="padding:0;">' + t(s === 'denied' ? 'hmNotifDenied' : s === 'ios' ? 'hmNotifIos' : 'hmNotifNo') + '</p>';
   }
   function b64ToU8(s){
@@ -5360,18 +5411,19 @@
     var p = await Notification.requestPermission();
     if(p === 'granted'){
       await notifSubscribePush();
-      showToast('🔔 ' + t('hmNotifOn'));
-      notifAdd({ id:'welcome:' + Date.now(), icon:'🔔', tab:'accueil', title:t('hmNotifOn'), body:t('hmNotifOnBody') });
+      showToast('✓ ' + t('hmNotifOn'));
+      notifAdd({ id:'welcome:' + Date.now(), icon:'bell', tab:'accueil', title:t('hmNotifOn'), body:t('hmNotifOnBody') });
     } else { showToast(t('hmNotifDenied')); }
     notifRenderBell(); renderAccueil(true);
   }
   function notifRenderBell(){
     var n = notifUnread(), b = document.getElementById('notifBadge');
-    if(b){ b.textContent = n > 9 ? '9+' : n; b.classList.toggle('on', n > 0); }
+    if(b){ b.textContent = n > 9 ? '9+' : n; b.classList.toggle('on', n > 0); if(n > (notif._n || 0)){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } }
+    notif._n = n;
     try{ if(n > 0 && navigator.setAppBadge){ navigator.setAppBadge(n); } else if(navigator.clearAppBadge){ navigator.clearAppBadge(); } }catch(e){}
     var l = document.getElementById('notifList'); if(!l) return;
     l.innerHTML = notif.items.length ? notif.items.slice(0, 30).map(function(it, i){
-      return '<button type="button" class="notif-item' + (it.read ? '' : ' unread') + '" data-i="' + i + '"><span class="notif-ic">' + it.icon + '</span><span class="notif-tx"><b>' + escapeHtml(it.title) + '</b><span>' + escapeHtml(it.body || '') + '</span><em>' + timeAgo(it.ts) + '</em></span></button>';
+      return '<button type="button" class="notif-item' + (it.read ? '' : ' unread') + '" data-i="' + i + '"><span class="notif-ic">' + ic(it.icon, 20) + '</span><span class="notif-tx"><b>' + escapeHtml(it.title) + '</b><span>' + escapeHtml(it.body || '') + '</span><em>' + timeAgo(it.ts) + '</em></span></button>';
     }).join('') : '<p class="notif-empty">' + t('hmNotifEmpty') + '</p>';
     var pf = document.getElementById('notifPerm'); if(pf){ pf.innerHTML = notifPermHtml(); pf.style.display = pf.innerHTML ? '' : 'none'; }
   }
@@ -5382,7 +5434,7 @@
       assignments.forEach(function(a){
         if((a.date !== ts && a.date !== tm) || a.performedBy.indexOf(pid) === -1) return;
         var d0 = a.date === ts;
-        notifAdd({ id:'rem:' + a.id + ':' + (d0 ? 0 : 1), icon:'📅', tab:'reunions',
+        notifAdd({ id:'rem:' + a.id + ':' + (d0 ? 0 : 1), icon:'calendar', tab:'reunions',
           title:(d0 ? t('hmToday') : t('hmTomorrow')) + ' · ' + (a.meetingType === 'weekend' ? t('meetingWeekend') : t('meetingMidweek')), body:taskLabelOf(a.taskType) });
       });
     }
@@ -5392,13 +5444,13 @@
       if(ms <= base) return;
       newest = Math.max(newest, ms);
       if(base && l.action !== 'AUTH' && l.actor_id !== currentUser.id && concernsMe(l)){
-        notifAdd({ id:'log:' + l.id, ts:ms, icon:'🔁', tab:'accueil', title:l.actor_name || t('hmActivity'), body:l.summary || '' });
+        notifAdd({ id:'log:' + l.id, ts:ms, icon:'swap', tab:'accueil', title:l.actor_name || t('hmActivity'), body:l.summary || '' });
       }
     });
     if(newest !== base){ notif.seen.__logs = newest; notifSave(); }
     if(isAdmin){
       var pend = profiles.filter(function(p){ return p.status === 'pending'; }).map(function(p){ return p.id; }).sort();
-      if(pend.length){ notifAdd({ id:'pend:' + pend.join(','), icon:'👤', tab:'accueil', title:pend.length + ' ' + t('pendingAccountsToast'), body:'' }); }
+      if(pend.length){ notifAdd({ id:'pend:' + pend.join(','), icon:'user', tab:'accueil', title:pend.length + ' ' + t('pendingAccountsToast'), body:'' }); }
     }
   }
   function notifRealtime(){
@@ -5478,12 +5530,12 @@
     var h = '<div class="home-grid"><div class="home-main">';
 
     if(notifPermState() !== 'granted'){
-      h += '<div class="card hm-notif"><div><b>🔔 ' + t('hmNotifTitle') + '</b><p>' + t('hmNotifDesc') + '</p></div>' + notifPermHtml() + '</div>';
+      h += '<div class="card hm-notif"><div><b>' + ic('bell', 16) + ' ' + t('hmNotifTitle') + '</b><p>' + t('hmNotifDesc') + '</p></div>' + notifPermHtml() + '</div>';
     }
 
     var unread = chat.ready ? chatTotalUnread() : 0;
     if(unread){
-      h += '<button type="button" class="card hm-msg" data-go="messages">💬 <b>' + unread + ' ' + t(unread > 1 ? 'hmUnreadN' : 'hmUnread1') + '</b><span>' + t('hmOpenChat') + ' ›</span></button>';
+      h += '<button type="button" class="card hm-msg" data-go="messages">' + ic('chat', 18) + ' <b>' + unread + ' ' + t(unread > 1 ? 'hmUnreadN' : 'hmUnread1') + '</b><span>' + t('hmOpenChat') + ' ›</span></button>';
     }
 
     h += '<p class="home-section-label">' + t('hmNext') + '</p>';
@@ -5541,6 +5593,19 @@
     }
     h += '</aside></div>';
     root.innerHTML = h;
+    if(!homeAnimated){
+      homeAnimated = true;
+      root.classList.add('hm-anim');
+      clearTimeout(homeAnimT);
+      homeAnimT = setTimeout(function(){ root.classList.remove('hm-anim'); }, 1200);
+      if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){
+        root.querySelectorAll('.hm-stats b').forEach(function(el){
+          var end = parseInt(el.textContent, 10); if(!(end > 0)) return;
+          var t0 = performance.now();
+          (function step(now){ var p = Math.min(1, (now - t0) / 700); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if(p < 1){ requestAnimationFrame(step); } })(t0);
+        });
+      }
+    }
   }
 
   // Messagerie : clavier ouvert -> barre du bas et en-tête masqués, la discussion remplit l'espace jusqu'au clavier
