@@ -1335,6 +1335,33 @@
   .pr-sub{margin:0;flex:none;}
   .pr2.open .pr-sub{margin:0;}
   .pr-sub .status-badge{display:inline-block;flex:none;max-width:none;overflow:visible;font-size:10px;padding:3px 9px;line-height:1.3;}
+
+  /* ===================== DIDACTICIEL ===================== */
+  .tour-layer{position:fixed;inset:0;z-index:500;display:none;}
+  .tour-layer.open{display:block;}
+  .tour-dim{position:absolute;inset:0;background:rgba(15,23,42,.68);}
+  .tour-spot{position:fixed;display:none;border-radius:16px;box-shadow:0 0 0 9999px rgba(15,23,42,.68),0 0 0 3px rgba(255,255,255,.9);transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;pointer-events:none;}
+  .tour-card{position:fixed;width:400px;max-width:calc(100vw - 24px);background:#fff;border-radius:20px;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(15,23,42,.35);animation:popIn .2s ease-out;}
+  .tour-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .tour-ico{width:44px;height:44px;border-radius:14px;background:#E4EBF3;display:grid;place-items:center;font-size:23px;flex-shrink:0;}
+  .tour-top h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--navy);line-height:1.25;}
+  .tour-count{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;align-self:flex-start;}
+  .tour-text{margin:0;font-size:14px;line-height:1.55;color:var(--ink);}
+  .tour-note{margin:10px 0 0;padding:9px 12px;border-radius:10px;font-size:12.5px;line-height:1.5;background:#EEF3FA;color:var(--teal-dark);}
+  .tour-note.member{background:#F5F2EA;color:var(--amber-dark);}
+  .tour-dots{display:flex;justify-content:center;gap:5px;margin:14px 0 12px;}
+  .tour-dots i{width:6px;height:6px;border-radius:50%;background:#D5DBE5;transition:all .2s;}
+  .tour-dots i.on{background:var(--teal);width:18px;border-radius:99px;}
+  .tour-actions{display:flex;align-items:center;gap:8px;}
+  .tour-actions .tour-skip{margin-right:auto;background:none;border:none;color:var(--ink-soft);font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;padding:8px 4px;}
+  .tour-actions .btn{padding:9px 16px;}
+  @media (max-width:768px){ .tour-card{width:auto;} }
+
+  /* Didacticiel : page figée + vraies icônes */
+  html.tour-lock,body.tour-lock{overflow:hidden !important;overscroll-behavior:none;}
+  html.tour-lock{scrollbar-gutter:stable;}
+  .tour-ico{color:var(--teal);}
+  .tour-ico svg{width:24px;height:24px;stroke-width:2;}
 </style>
 </head>
 <body>
@@ -1454,6 +1481,7 @@
           <div class="pm-group">
             <button data-action="accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="menuViewAccounts">Voir les comptes</span><span id="pendingCountBadge" class="status-badge status-tier2" style="display:none;margin-left:auto;"></span></button>
             <button data-action="refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg><span data-i18n="refreshNow">Actualiser</span></button>
+            <button data-action="tutorial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span data-i18n="tourMenu">Tutoriel</span></button>
           </div>
           <div class="pm-group">
             <button data-action="logout" class="pm-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span data-i18n="logoutBtn">Déconnexion</span></button>
@@ -2032,6 +2060,9 @@
   Object.assign(I18N.en, {"pSearchPh": "Search a person", "pFilterAll": "All", "pFilterActive": "Available", "pFilterPaused": "Paused", "pNoResult": "No one found.", "pPausedBadge": "Paused"});
   Object.assign(I18N.fr, {"pmAdmin": "Administrateur", "pmMember": "Membre"});
   Object.assign(I18N.en, {"pmAdmin": "Administrator", "pmMember": "Member"});
+  Object.assign(I18N.fr, {"tourMenu": "Tutoriel", "tourSkip": "Passer", "tourPrev": "Précédent", "tourNext": "Suivant", "tourDone": "Terminer", "tourStepOf": "{n} / {total}", "tourAdminTag": "Administrateur :", "tourMemberTag": "Membre :", "tourWelcomeT": "Bienvenue dans le Registre", "tourWelcomeX": "Cette appli répartit équitablement les tâches de service (Principal et Baladeurs) entre la réunion de semaine et celle du dimanche. Ce tour d’une minute vous montre l’essentiel.", "tourHomeX": "Votre fil personnel : votre prochaine tâche, les messages non lus, les rappels et tout ce qui vous concerne.", "tourBellT": "Notifications", "tourBellX": "La cloche rassemble les alertes : messages, tâches d’aujourd’hui ou de demain. Activez les notifications pour ne rien manquer.", "tourMeetX": "Les réunions à venir. Touchez une réunion pour voir qui a quelle tâche et les détails.", "tourMeetA": "« Générer les assignations » répartit automatiquement les tâches de façon équitable. Vous pouvez aussi annuler une génération.", "tourMeetM": "Seul un administrateur peut générer ou modifier les assignations.", "tourPeopleX": "La liste des membres du groupe. Touchez un nom pour voir ses tâches effectuées, ses absences et son statut. Une personne « En pause » est temporairement exclue des tirages.", "tourPeopleA": "Ajoutez des personnes avec le bouton +, cochez Baladeurs / Principal, mettez en pause, modifiez ou supprimez.", "tourChatX": "Discutez en privé ou dans la discussion générale. La pastille verte indique qui est en ligne, et « Vu » confirme la lecture.", "tourEquityX": "Le tableau qui compte les tâches de chacun, pour que la répartition reste juste dans le temps.", "tourSubstX": "Quand quelqu’un remplace une autre personne, une « dette » est créée : l’appli s’en souvient et rééquilibre ensuite.", "tourSkipT": "Réglages et activités", "tourSkipX": "Les semaines sans réunion, les changements de jour et le nombre de binômes se règlent ici. Le journal « Activités » garde l’historique de toutes les actions.", "tourSkipA": "Vous pouvez décaler le jour d’une réunion ou ajouter une semaine sans réunion.", "tourProfileT": "Votre profil", "tourProfileX": "Ici : changer votre photo et votre nom, votre mot de passe, vous déconnecter… et relancer ce tutoriel quand vous voulez.", "tourDoneT": "Vous êtes prêt !", "tourDoneX": "Vous pouvez revoir ce tutoriel à tout moment : menu du profil, puis « Tutoriel »."});
+  Object.assign(I18N.en, {"tourMenu": "Tutorial", "tourSkip": "Skip", "tourPrev": "Back", "tourNext": "Next", "tourDone": "Finish", "tourStepOf": "{n} / {total}", "tourAdminTag": "Administrator:", "tourMemberTag": "Member:", "tourWelcomeT": "Welcome to the Register", "tourWelcomeX": "This app fairly shares service tasks (Main and Roving) between the midweek and Sunday meetings. This one-minute tour shows you the essentials.", "tourHomeX": "Your personal feed: your next task, unread messages, reminders and everything that concerns you.", "tourBellT": "Notifications", "tourBellX": "The bell gathers alerts: messages, tasks for today or tomorrow. Turn on notifications so you never miss anything.", "tourMeetX": "Upcoming meetings. Tap a meeting to see who has which task and the details.", "tourMeetA": "“Generate assignments” shares the tasks automatically and fairly. You can also undo a generation.", "tourMeetM": "Only an administrator can generate or change assignments.", "tourPeopleX": "The list of group members. Tap a name to see their completed tasks, absences and status. A person “On pause” is temporarily left out of the draw.", "tourPeopleA": "Add people with the + button, tick Roving / Main, pause, edit or delete.", "tourChatX": "Chat privately or in the general chat. The green dot shows who is online, and “Seen” confirms a message was read.", "tourEquityX": "The table counting everyone’s tasks, so the sharing stays fair over time.", "tourSubstX": "When someone replaces another person, a “debt” is created: the app remembers it and rebalances afterwards.", "tourSkipT": "Settings and activity", "tourSkipX": "Weeks without a meeting, day changes and the number of pairs are set here. The “Activity” log keeps the history of every action.", "tourSkipA": "You can move a meeting to another day or add a week without a meeting.", "tourProfileT": "Your profile", "tourProfileX": "Here: change your photo and name, your password, sign out… and restart this tutorial whenever you like.", "tourDoneT": "You’re ready!", "tourDoneX": "You can replay this tutorial any time: profile menu, then “Tutorial”."});
+  Object.assign(I18N.mg, {"tourMenu": "Fampianarana", "tourSkip": "Tsy aleoko", "tourPrev": "Miverina", "tourNext": "Manaraka", "tourDone": "Vita", "tourStepOf": "{n} / {total}", "tourAdminTag": "Administratera:", "tourMemberTag": "Mpikambana:", "tourWelcomeT": "Tonga soa eto amin’ny Boky", "tourWelcomeX": "Ity fampiharana ity dia mizara mitovy ny andraikitra (Principal sy Baladeurs) eo amin’ny fivoriana andavanandro sy ny alahady. Hanehoana ny fototra ity fitsangatsanganana fohy ity.", "tourHomeX": "Ny pejinao manokana: ny andraikitrao manaraka, ny hafatra tsy voavaky ary ny mikasika anao.", "tourBellT": "Fampandrenesana", "tourBellX": "Eto ny fampitandremana: hafatra, andraikitra anio na rahampitso. Alefaso ny fampandrenesana mba tsy hanadino zavatra.", "tourMeetX": "Ny fivoriana ho avy. Tsindrio ny fivoriana iray hijery izay manao inona sy ny antsipirihany.", "tourMeetA": "Ny « Hamoronina » dia mizara ho azy sy mitovy ny andraikitra. Azonao foanana koa ny famoronana.", "tourMeetM": "Administratera ihany no afaka mamorona na manova ny fizarana.", "tourPeopleX": "Ny lisitry ny mpikambana. Tsindrio ny anarana hijery ny andraikitra efa nataony, ny tsy fahatongavany ary ny toeran’ny. Ny olona « Mijanona sata » dia tsy tafiditra vonjimaika.", "tourPeopleA": "Ampio olona amin’ny bokotra +, tsindrio ny Baladeurs / Principal, asio fiatoana, ovao na fafao.", "tourChatX": "Miresaha manokana na ao amin’ny resaka ankapobeny. Ny tondro maitso dia manondro izay an-tserasera, ary ny « Hita » dia manamafy fa voavaky ny hafatra.", "tourEquityX": "Ny tabilao mamaritra ny andraikitry ny tsirairay, mba hitoetra ho ra-drariny ny fizarana.", "tourSubstX": "Rehefa misolo olona hafa iray, dia misy « trosa » vokatra: tsaroan’ny fampiharana ary mandanjalanja avy eo.", "tourSkipT": "Fandrindrana sy hetsika", "tourSkipX": "Eto no mandamina ny herinandro tsy misy fivoriana, ny fiovan’andro ary ny isan’ny tafa. Ny tantaran’ny « Hetsika » dia mitahiry ny zavatra rehetra natao.", "tourSkipA": "Azonao ovaina ny andro fivoriana na ampiana herinandro tsy misy fivoriana.", "tourProfileT": "Ny mombamomba anao", "tourProfileX": "Eto: ovao ny sarinao sy anaranao, ny teny miafinao, mivoaha… ary avereno ity fampianarana ity rehefa tianao.", "tourDoneT": "Vonona ianao!", "tourDoneX": "Azonao jerena indray amin’ny fotoana rehetra ity fampianarana ity: menio ny mombamomba, avy eo « Fampianarana »."});
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
 
   var weekdayNameToOffset = { lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4 };
@@ -2596,6 +2627,7 @@
   });
 
   function resetToLogin(){
+    if(tour.open){ tour.open = false; if(tour.layer) tour.layer.classList.remove('open'); tourBackground(false); }
     stopMessaging();
     currentUser = null; currentProfile = null; isAdmin = false; loaded = false; document.body.classList.remove('is-admin');
     offlineMode = false; snapshotSavedAt = null; renderNetBanner();
@@ -2678,6 +2710,7 @@
       if(isAdmin){ try{ await autoReactivateExpiredPauses(); }catch(e){ console.warn('auto reactivate:', e); } }
       renderAll();
       startMessaging().catch(function(e){ console.warn('messagerie:', e); });
+      maybeStartTour();
       if(undone > 0){ showToast(undone + ' — ' + t('pendingBadge')); }
       else if(pendingAccountsCount() > 0){ showToast(pendingAccountsCount() + ' ' + t('pendingAccountsToast')); }
     }catch(err){
@@ -2689,6 +2722,160 @@
       document.getElementById('appRoot').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
     }
+  }
+
+  // =========================================================================
+  // DIDACTICIEL : tour guidé au premier lancement + menu du profil
+  // =========================================================================
+  var TOUR_KEY = 'registre_tour_done';
+  Object.assign(ICONS, {
+    sparkles:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+    home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+    users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    bars:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
+    sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    done:'<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>'
+  });
+  function tabSel(tab){ return 'nav.tabs button[data-tab="' + tab + '"], .mobile-tabbar button[data-tab="' + tab + '"]'; }
+  var TOUR_STEPS = [
+    { icon:'sparkles', title:'tourWelcomeT', text:'tourWelcomeX', tab:'accueil' },
+    { icon:'home', title:'tabAccueil',   text:'tourHomeX',    tab:'accueil',       sel:tabSel('accueil') },
+    { icon:'bell', title:'tourBellT',    text:'tourBellX',    tab:'accueil',       sel:'#notifBtn' },
+    { icon:'calendar', title:'tabReunions',  text:'tourMeetX',    tab:'reunions',      sel:tabSel('reunions'), adm:'tourMeetA', mem:'tourMeetM' },
+    { icon:'users', title:'tabPersonnes', text:'tourPeopleX',  tab:'personnes',     sel:tabSel('personnes'), adm:'tourPeopleA' },
+    { icon:'chat', title:'tabMessages',  text:'tourChatX',    tab:'messages',      sel:tabSel('messages') },
+    { icon:'bars', title:'tabEquite',    text:'tourEquityX',  tab:'equite',        sel:tabSel('equite') },
+    { icon:'swap', title:'tabSubstitutions', text:'tourSubstX', tab:'substitutions', sel:'nav.tabs button[data-tab="substitutions"], #moreTabBtn' },
+    { icon:'sliders', title:'tourSkipT',    text:'tourSkipX',    tab:'parametres',    sel:'nav.tabs button[data-tab="parametres"], #moreTabBtn', adm:'tourSkipA' },
+    { icon:'user', title:'tourProfileT', text:'tourProfileX', tab:'accueil',       sel:'#profileBtn' },
+    { icon:'done', title:'tourDoneT',    text:'tourDoneX',    tab:'accueil' }
+  ];
+  var tour = { open:false, i:0, layer:null };
+
+  function tourKeyFor(){ return TOUR_KEY + ':' + (currentUser ? currentUser.id : ''); }
+  function tourFind(sel){
+    if(!sel) return null;
+    var list = document.querySelectorAll(sel);
+    for(var i = 0; i < list.length; i++){
+      var r = list[i].getBoundingClientRect();
+      if(r.width > 0 && r.height > 0 && getComputedStyle(list[i]).visibility !== 'hidden') return list[i];
+    }
+    return null;
+  }
+  function tourBuild(){
+    if(tour.layer) return tour.layer;
+    var d = document.createElement('div');
+    d.className = 'tour-layer'; d.id = 'tourLayer';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'tourTitle');
+    d.innerHTML = '<div class="tour-dim" id="tourDim"></div><div class="tour-spot" id="tourSpot"></div><div class="tour-card" id="tourCard"></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function(e){
+      var b = e.target.closest('[data-tour]'); if(!b) return;
+      var a = b.getAttribute('data-tour');
+      if(a === 'next'){ if(tour.i >= TOUR_STEPS.length - 1){ tourClose(); } else { tour.i++; tourRender(); } }
+      else if(a === 'prev'){ if(tour.i > 0){ tour.i--; tourRender(); } }
+      else if(a === 'skip'){ tourClose(); }
+    });
+    window.addEventListener('resize', function(){ if(tour.open) tourPlace(); });
+    // Le fond ne doit ni défiler ni réagir pendant le tutoriel
+    ['touchmove', 'wheel'].forEach(function(ev){
+      d.addEventListener(ev, function(e){ e.preventDefault(); }, { passive: false });
+    });
+    window.addEventListener('scroll', function(){ if(tour.open && (window.scrollY || window.pageYOffset)){ window.scrollTo(0, 0); tourPlace(); } }, true);
+    document.addEventListener('keydown', function(e){
+      if(!tour.open) return;
+      if(e.key === 'Escape'){ tourClose(); }
+      else if(e.key === 'ArrowRight' || e.key === 'Enter'){ e.preventDefault(); d.querySelector('[data-tour="next"]').click(); }
+      else if(e.key === 'ArrowLeft'){ d.querySelector('[data-tour="prev"]').click(); }
+    });
+    tour.layer = d;
+    return d;
+  }
+  function tourRender(){
+    var st = TOUR_STEPS[tour.i], total = TOUR_STEPS.length, last = tour.i === total - 1;
+    if(st.tab) switchTab(st.tab);
+    window.scrollTo(0, 0);
+    var note = '';
+    if(isAdmin && st.adm){ note = '<p class="tour-note"><b>' + escapeHtml(t('tourAdminTag')) + '</b> ' + escapeHtml(t(st.adm)) + '</p>'; }
+    else if(!isAdmin && st.mem){ note = '<p class="tour-note member"><b>' + escapeHtml(t('tourMemberTag')) + '</b> ' + escapeHtml(t(st.mem)) + '</p>'; }
+    var dots = ''; for(var i = 0; i < total; i++){ dots += '<i class="' + (i === tour.i ? 'on' : '') + '"></i>'; }
+    document.getElementById('tourCard').innerHTML =
+      '<div class="tour-top"><span class="tour-ico">' + ic(st.icon, 24) + '</span><h3 id="tourTitle">' + escapeHtml(t(st.title)) + '</h3>' +
+      '<span class="tour-count">' + escapeHtml(t('tourStepOf').replace('{n}', tour.i + 1).replace('{total}', total)) + '</span></div>' +
+      '<p class="tour-text">' + escapeHtml(t(st.text)) + '</p>' + note +
+      '<div class="tour-dots">' + dots + '</div>' +
+      '<div class="tour-actions">' + (last ? '<span class="tour-skip"></span>' : '<button type="button" class="tour-skip" data-tour="skip">' + escapeHtml(t('tourSkip')) + '</button>') +
+      (tour.i > 0 ? '<button type="button" class="btn" data-tour="prev">' + escapeHtml(t('tourPrev')) + '</button>' : '') +
+      '<button type="button" class="btn btn-primary" data-tour="next">' + escapeHtml(last ? t('tourDone') : t('tourNext')) + '</button></div>';
+    tourPlace();
+    setTimeout(function(){ window.scrollTo(0, 0); tourPlace(); }, 160);   // après le changement d'onglet
+    var nb = document.querySelector('#tourCard [data-tour="next"]'); if(nb){ try{ nb.focus({ preventScroll: true }); }catch(e){ nb.focus(); } }
+  }
+  function tourPlace(){
+    if(!tour.open) return;
+    var st = TOUR_STEPS[tour.i], el = tourFind(st.sel);
+    var spot = document.getElementById('tourSpot'), dim = document.getElementById('tourDim'), card = document.getElementById('tourCard');
+    var vw = window.innerWidth, vh = window.innerHeight, mobile = vw <= 768, r = null;
+    if(el){
+      r = el.getBoundingClientRect(); var pad = 6;
+      spot.style.display = 'block'; dim.style.display = 'none';
+      spot.style.left = (r.left - pad) + 'px'; spot.style.top = (r.top - pad) + 'px';
+      spot.style.width = (r.width + pad * 2) + 'px'; spot.style.height = (r.height + pad * 2) + 'px';
+    } else { spot.style.display = 'none'; dim.style.display = 'block'; }
+    card.style.left = card.style.right = card.style.top = card.style.bottom = card.style.transform = '';
+    if(mobile){
+      card.style.left = '12px'; card.style.right = '12px';
+      if(!r){ card.style.top = '50%'; card.style.transform = 'translateY(-50%)'; }
+      else if(r.top + r.height / 2 > vh / 2){ card.style.top = 'calc(12px + env(safe-area-inset-top))'; }
+      else { card.style.bottom = 'calc(12px + env(safe-area-inset-bottom))'; }
+    } else {
+      var ch = card.offsetHeight, cw = card.offsetWidth;
+      if(!r){ card.style.left = Math.round((vw - cw) / 2) + 'px'; card.style.top = Math.round((vh - ch) / 2) + 'px'; }
+      else {
+        var left = Math.max(12, Math.min(r.left, vw - cw - 12)), top;
+        if(r.bottom + 16 + ch < vh){ top = r.bottom + 16; }
+        else if(r.top - ch - 16 >= 12){ top = r.top - ch - 16; }
+        else {
+          // fenêtre trop basse : on place la carte à côté de l'élément visé, sans le recouvrir
+          top = Math.max(12, Math.min(r.top, vh - ch - 12));
+          if(r.right + 16 + cw <= vw - 12){ left = r.right + 16; }
+          else if(r.left - 16 - cw >= 12){ left = r.left - 16 - cw; }
+          else { top = Math.max(12, vh - ch - 12); }
+        }
+        card.style.left = Math.round(left) + 'px'; card.style.top = Math.round(top) + 'px';
+      }
+    }
+  }
+  function tourBackground(lock){
+    ['appRoot'].forEach(function(id){ var el = document.getElementById(id); if(el){ if(lock){ el.setAttribute('inert', ''); } else { el.removeAttribute('inert'); } } });
+    var tb = document.querySelector('.mobile-tabbar-wrap'); if(tb){ if(lock){ tb.setAttribute('inert', ''); } else { tb.removeAttribute('inert'); } }
+    document.documentElement.classList.toggle('tour-lock', !!lock);
+    document.body.classList.toggle('tour-lock', !!lock);
+  }
+  function tourClose(){
+    tour.open = false;
+    if(tour.layer) tour.layer.classList.remove('open');
+    tourBackground(false);
+    switchTab('accueil');
+    window.scrollTo(0, 0);
+  }
+  function startTour(){
+    if(!currentUser || !loaded) return;
+    tourBuild();
+    tour.i = 0; tour.open = true;
+    window.scrollTo(0, 0);
+    tourBackground(true);
+    tour.layer.classList.add('open');
+    try{ localStorage.setItem(tourKeyFor(), '1'); }catch(e){}
+    tourRender();
+  }
+  // Premier lancement : une seule fois par compte et par appareil
+  function maybeStartTour(){
+    if(!currentUser || offlineMode || tour.open) return;
+    var done = false;
+    try{ done = localStorage.getItem(tourKeyFor()) === '1'; }catch(e){}
+    if(done) return;
+    setTimeout(function(){ if(currentUser && loaded && !tour.open) startTour(); }, 1100);
   }
 
   // Restauration de session au rechargement
@@ -2854,6 +3041,8 @@
       document.getElementById('editAcctLastName').value = lastVal;
       setAvatarPreviewGeneric('editAvatarPreview', 'editAvatarPreviewEmpty', editSelfPhotoData);
       document.getElementById('acctEditOverlay').classList.add('open');
+    } else if(action === 'tutorial'){
+      startTour();
     } else if(action === 'refresh'){
       refreshData(false);
     } else if(action === 'deleteaccount'){
