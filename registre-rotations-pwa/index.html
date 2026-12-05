@@ -1227,6 +1227,15 @@
   .hm-pdf{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
   .hm-pdf p{margin:4px 0 0;color:var(--ink-soft);font-size:13px;}
   .hm-pdf-btns{display:flex;gap:8px;}
+  .hm-rot-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 4px;}
+  .hm-dl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(31,45,61,.08);}
+  .a4-wrap{container-type:inline-size;--mm:.47619cqw;max-width:640px;margin:10px auto 0;}
+  .a4{position:relative;width:100%;aspect-ratio:210/297;background:#fff;color:#000;border-radius:4px;box-shadow:0 6px 22px rgba(31,45,61,.16);font-family:Helvetica,Arial,sans-serif;overflow:hidden;cursor:zoom-in;}
+  .a4-head{position:absolute;left:calc(var(--mm)*20);right:calc(var(--mm)*20);top:calc(var(--mm)*14);height:calc(var(--mm)*11);border-top:calc(var(--mm)*.4) solid #000;border-bottom:calc(var(--mm)*.4) solid #000;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--mm)*4.94);}
+  .a4-body{padding-left:calc(var(--mm)*20);padding-right:calc(var(--mm)*20);font-size:calc(var(--mm)*3.88);line-height:1;}
+  .a4-d{font-weight:700;height:calc(var(--mm)*7);line-height:calc(var(--mm)*7);}
+  .a4-r{margin-left:calc(var(--mm)*8);line-height:calc(var(--mm)*6);overflow-wrap:anywhere;}
+  .a4-e{margin-bottom:calc(var(--mm)*8);}
   body.kb-open .mobile-tabbar-wrap{display:none !important;}
   body.kb-open .home-top-utility, body.kb-open .home-greeting-hero, body.kb-open nav.tabs{display:none !important;}
   @media (max-width:600px){ .notif-panel{left:12px;width:auto;max-width:none;} }
@@ -1914,6 +1923,8 @@
   Object.assign(I18N.en, {"hmNext": "Your next task", "hmUnread1": "unread message", "hmUnreadN": "unread messages", "hmOpenChat": "Open messages", "hmYouOwe": "You owe a turn ({r}) to {n}", "hmOwesYou": "{n} owes you a turn ({r})", "hmDebtsT": "Turns to give back", "hmAboutYou": "About you", "hmDone": "Turns done", "hmRole": "Your role"});
   Object.assign(I18N.fr, {"hmPdfTitle": "Rotations en PDF", "hmPdfDesc": "{n} réunion(s) à venir avec leurs assignations.", "hmPdfNone": "Aucune rotation générée pour le moment.", "hmPdfView": "Voir le PDF", "hmPdfSave": "Télécharger"});
   Object.assign(I18N.en, {"hmPdfTitle": "Rotations as PDF", "hmPdfDesc": "{n} upcoming meeting(s) with their assignments.", "hmPdfNone": "No rotation generated yet.", "hmPdfView": "View PDF", "hmPdfSave": "Download"});
+  Object.assign(I18N.fr, {"hmRotations": "Rotations à venir"});
+  Object.assign(I18N.en, {"hmRotations": "Upcoming rotations"});
   function t(key){ var d = I18N[currentLang] || I18N.fr; return d[key] || I18N.fr[key] || key; }
 
   var weekdayNameToOffset = { lundi:0, mardi:1, mercredi:2, jeudi:3, vendredi:4 };
@@ -5425,6 +5436,29 @@
       return !o.skipped && (assignmentsForDate(o.dateStr, 'principal').length || assignmentsForDate(o.dateStr, 'baladeurs').length);
     }).map(function(o){ return o.dateStr; });
   }
+  function a4PreviewHtml(dates){
+    var pages = [[]], y = 34;
+    dates.forEach(function(ds){
+      var prin = assignmentsForDate(ds, 'principal'), bal = assignmentsForDate(ds, 'baladeurs');
+      if(!prin.length && !bal.length) return;
+      var sehatra = prin.map(function(r){ return personName(r.performedBy[0]); }).join(', ') || '—';
+      var micro = bal.map(function(r){ return personName(r.performedBy[0]) + ' & ' + personName(r.performedBy[1]); }).join(' - ') || '—';
+      var hgt = 7 + 6 + 6 * Math.max(1, Math.ceil(micro.length / 68)) + 8;
+      if(y + hgt > 277){ pages.push([]); y = 20; }
+      pages[pages.length - 1].push({ d:new Date(ds + 'T00:00:00'), sehatra:sehatra, micro:micro });
+      y += hgt;
+    });
+    return pages.map(function(list, i){
+      return '<div class="a4-wrap"><div class="a4" data-pdf="view">' +
+        (i === 0 ? '<div class="a4-head">FIZARANA ANJARA - Micro sy sehatra</div>' : '') +
+        '<div class="a4-body" style="padding-top:calc(var(--mm)*' + (i === 0 ? 34 : 20) + ');">' +
+        list.map(function(e){
+          return '<div class="a4-e"><div class="a4-d"><u>' + escapeHtml(mgDateLabel(e.d)) + ':</u></div>' +
+            '<div class="a4-r"><b><u>Sehatra</u></b>: ' + escapeHtml(e.sehatra) + '</div>' +
+            '<div class="a4-r"><b><u>Micro</u></b>: ' + escapeHtml(e.micro) + '</div></div>';
+        }).join('') + '</div></div></div>';
+    }).join('');
+  }
   function homePdf(mode){
     if(!window.jspdf || !window.jspdf.jsPDF){ showToast('Erreur PDF'); return; }
     var dates = rotationDates();
@@ -5478,7 +5512,9 @@
     }
 
     var pdfDates = rotationDates();
-    h += '<div class="card hm-pdf"><div><b>📄 ' + t('hmPdfTitle') + '</b><p>' + (pdfDates.length ? t('hmPdfDesc').replace('{n}', pdfDates.length) : t('hmPdfNone')) + '</p></div>' + (pdfDates.length ? '<div class="hm-pdf-btns"><button type="button" class="btn btn-primary btn-small" data-pdf="view">' + t('hmPdfView') + '</button><button type="button" class="btn btn-small" data-pdf="save">' + t('hmPdfSave') + '</button></div>' : '') + '</div>';
+    if(pdfDates.length){
+      h += '<div class="hm-rot-head"><p class="home-section-label" style="margin:0;">' + t('hmRotations') + '</p><button type="button" class="hm-dl" data-pdf="save" aria-label="' + t('hmPdfSave') + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 21h14"></path></svg>PDF</button></div>' + a4PreviewHtml(pdfDates);
+    }
 
     var about = activityLogs.filter(function(l){ return l.action !== 'AUTH' && concernsMe(l); }).slice(0, 4);
     if(about.length){
